@@ -321,3 +321,48 @@ $E_{\mathrm{mod}}=0$ も合同条件を満たすが、その場合は $8$ もノ
 $E_{\mathrm{mod},n}$ と $E_{\mathrm F,n}$ と書く。添字 $n$ はコピー数を表す。
 $\|Y^{\otimes n}\|_{\mathrm F}=\|Y\|_{\mathrm F}^{n}$ なので、系1.2の極限条件は
 $\|E_{\mathrm F,n}\|_{\mathrm F}/\|Y\|_{\mathrm F}^{n}\to0$ となる。
+
+\clearpage
+\subsection*{第8・9章の数体と場所}
+数体 $K$ は有理数体 $\mathbb Q$ の有限次拡大である。場所とは、同じ位相を定める非自明な絶対値を同一視したものである。どの絶対値で近さを測るかを指定するために $v\in M_K$ と書く。
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+記号 & 意味\\
+\midrule
+$\mathcal O_K$ & $K$ の整数環\\
+$\ell,\ \mathfrak p$ & 有理素数と、その上にある素イデアル $\mathfrak p\mid\ell\mathcal O_K$\\
+$M_K,\ v$ & $K$ の場所の集合とその元\\
+$|x|_v,\ K_v$ & 場所 $v$ での絶対値と、その絶対値による完備化\\
+$\sigma:K\hookrightarrow\mathbb C$ & 複素数体への埋め込み\\
+$\operatorname{Tr}_{K/\mathbb Q}$ & $K$ から $\mathbb Q$ への体のトレース\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{同じ数を二つの場所で測る}
+$K=\mathbb Q$ では、通常の絶対値による場所を $\infty$、$\ell$ 進絶対値による場所を $\ell$ と書く。$|\ell|_\ell=\ell^{-1}$ と正規化すると
+\[
+ |8|_\infty=8,\qquad |8|_2=2^{-3}=\frac18 .
+\]
+第5章の誤差の例に戻ると、整数 $m$ に対して
+\[
+ m\in 2^q\mathbb Z\quad\Longleftrightarrow\quad |m|_2\le 2^{-q}
+\]
+となる。これが $E_{\mathrm{mod}}$ の各成分の可除性を、場所 $2$ での小ささとして読む方法である。
+
+\subsection*{埋め込みと場所をどう数えるか}
+$x\in K$ のトレースでは、すべての埋め込みを一度ずつ数える。
+\[
+ \operatorname{Tr}_{K/\mathbb Q}(x)=
+ \sum_{\sigma:K\hookrightarrow\mathbb C}\sigma(x).
+\]
+例えば $K=\mathbb Q(i)$ では、$i$ を $i$ と $-i$ に送る二つの埋め込みは同じ絶対値を定め、一つの複素の場所に対応する。トレースには両方が寄与し、$x=2+i$ なら $(2+i)+(2-i)=4$ となる。
+
+\subsection*{第17章で二つの $v$ を読み分ける}
+時刻と波数を固定し、モード関数 $v_k(\eta)$ を数体の元 $c_k\in K$ で近似する場合を考える。埋め込み $\sigma$ を選んで
+\[
+ \bigl|v_k(\eta)-\sigma(c_k)\bigr|\quad\text{と}\quad |c_k|_v
+ \quad (v\in M_K)
+\]
+を比較する。左の $v_k$ はMukhanov--Sasaki変数のモード関数で、差を複素絶対値で測る。右の添字 $v$ は係数 $c_k$ を評価する場所を指定する。
