@@ -41,3 +41,47 @@ $k=|\mathbf k|$ とし、統計的に一様・等方な場の等時刻二点関�
  \qquad \mathcal P_{\mathcal R}(k)=\frac{k^3}{2\pi^2}P_{\mathcal R}(k)
 \]
 と書く。第17章の三点関数では一様密度面の $\zeta$ を用いる。二点関数では消える全体の符号が三点関数では残る。非線形の変数変換には別途、二次以上の項を含める。
+
+\clearpage
+\subsection*{第14章の一次計量摂動とSVT分解}
+平坦FLRW背景の共動直交座標で、一次の摂動をすべて含む線素を
+\[
+ ds^2=a^2\left[-(1+2\phi)d\eta^2+2B_i\,d\eta\,dx^i
+             +(\delta_{ij}+2C_{ij})dx^i dx^j\right]
+\]
+と書く。ここでは空間の摂動変数の添字を $\delta_{ij}$ と $\delta^{ij}$ で上げ下げする。
+各非零波数モードについて、スカラー・ベクトル・テンソルへの分解を
+\begin{align*}
+ B_i&=\partial_i B-S_i,\\
+ C_{ij}&=-\psi\delta_{ij}+\partial_i\partial_j E
+      +\partial_{(i}F_{j)}+\tfrac12 h_{ij}
+\end{align*}
+と定める。括弧は重み付きの対称化を表し、
+$\partial_{(i}F_{j)}=(\partial_i F_j+\partial_j F_i)/2$ とする。
+\begin{description}
+\item[スカラー] $\phi,\psi,B,E$ の四つを用いる。$S_i=F_i=0$、$h_{ij}=0$ と置けば前頁の線素に戻る。
+\item[ベクトル] $S_i,F_i$ は横波条件 $\partial^i S_i=\partial^i F_i=0$ を満たす。
+\item[テンソル] $h_{ij}=h_{ji}$ は横波かつ無跡であり、$\partial^i h_{ij}=0$、$h^i{}_i=0$ を満たす。
+\end{description}
+テンソル摂動だけを残すと $2C_{ij}=h_{ij}$ となる。したがって空間計量では
+\[
+ \boxed{g_{ij}=a^2(\delta_{ij}+h_{ij})}
+\]
+と、$h_{ij}$ の係数を1に固定する。
+
+\subsection*{第15章で導入する非線形の表記}
+インフレーションの非線形摂動では、空間計量のテンソル部分を行列指数で表す。
+スカラーの体積因子を省いた場合を考え、対称で無跡な $\gamma_{ij}$ を使って
+\[
+ g_{ij}=a^2(e^\gamma)_{ij},\qquad
+ (e^\gamma)_{ij}:=\delta_{ik}(\exp\gamma)^k{}_j
+ =\delta_{ij}+\gamma_{ij}+\tfrac12\gamma_{ik}\gamma^k{}_j+O(\gamma^3)
+\]
+と書く。指数を取る行列は $\gamma^i{}_j$ である。同じ座標で一次の横波・無跡成分を比較すると
+$\gamma^{(1)}_{ij}=h_{ij}$ を得る。二次では行列積の項も空間計量に寄与する。
+
+\paragraph{復習問題}
+$\mathbf k$ が第3軸に平行な非零モードを考える。横波条件から $h_{3j}=0$ を導き、無跡条件から独立な成分を二つ選べ。
+\paragraph{略解}
+$k^3 h_{3j}=0$ と $k^3\ne0$ より第3行が消え、対称性から第3列も消える。
+$h_{22}=-h_{11}$ なので、$h_{11}$ と $h_{12}$ が残る。
