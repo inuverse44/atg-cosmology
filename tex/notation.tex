@@ -185,3 +185,40 @@ $d\ln(aH)/dN=1-\epsilon_1>0$ なので、$(aH)^{-1}$ は減少する。
  W_{\rm phys}(N)=a_{\rm ini}e^N W_{\rm com}
 \]
 を得る。Leanの \texttt{remaining} は残りの膨張量の対数表示を、\texttt{cost\_efolds} はこのコストの等式を示す。いずれも正のスケール因子に関する恒等式で、背景の運動方程式や摂動の成長則は仮定しない。
+
+\clearpage
+\subsection*{ATGの配置点と空間座標}
+有限非空集合 $S$ の元を $p,q,r$ と書く。各配置点 $p$ に同じ体 $\mathbb K$ 上の有限次元ベクトル空間 $V_p$ を割り当てる。テンソルと平面への配置をそれぞれ
+\[
+ T\in\bigotimes_{p\in S}V_p,\qquad
+ \iota:S\hookrightarrow\mathbb R^2,\quad p\mapsto\mathbf x_p
+\]
+と書く。$\iota$ を固定して $S$ と像を同一視すれば、原論文の $S\subset\mathbb R^2$ という書き方に戻る。$V_p$ はテンソルの因子であり、その次元は平面の次元と独立に選べる。
+
+\subsection*{一つの添字を共有する}
+非空部分集合 $I\subseteq S$ の各点で $\mathbb K^d$ の標準基底を $e_j^{(p)}$ と書く。$I$ の外には一次元の自明な因子を補う。三地点の場合を右に示す。
+\[
+ D_I(d)=\sum_{j=1}^d\bigotimes_{p\in I}e_j^{(p)},\qquad
+ D_{\{p,q,r\}}(2)=\sum_{j=1}^2 e_j^{(p)}\otimes e_j^{(q)}\otimes e_j^{(r)}.
+\]
+上付きの括弧は配置点を識別する。三つの因子が同じ $j$ を使うため、右辺の和は二項である。
+
+\subsection*{独立な添字と地点ごとのまとめ方}
+共有添字を $\alpha=1,\ldots,m$ で区別し、$Y=\bigotimes_{\alpha=1}^m D_{I_\alpha}(d_\alpha)$ と置く。
+例えば $D_{\{p,q\}}(2)\otimes D_{\{q,r\}}(3)$ には独立な添字 $j,k$ がある。地点順に因子をまとめると
+\[
+ \sum_{j=1}^2\sum_{k=1}^3 e_j^{(p)}\otimes
+ \bigl(e_j^{(q,1)}\otimes e_k^{(q,2)}\bigr)\otimes e_k^{(r)}
+\]
+となる。$q$ での局所線形写像は、二つの因子をまとめた六次元空間に作用できる。
+
+\subsection*{固定時刻の空間切片への配置}
+第16章では平坦FLRWの空間切片 $\Sigma_\eta$ に配置する写像を
+$\iota_\eta:S\hookrightarrow\Sigma_\eta$ と書く。像の共動座標を $\mathbf x_p$ とし、各点を同じ共動平面内に固定すると、二地点の物理距離は
+\[
+ d_\eta(\iota_\eta(p),\iota_\eta(q))=a(\eta)\|\mathbf x_p-\mathbf x_q\|
+\]
+となる。配置点の名前と共有関係を保ったまま、距離の変化を記述できる。
+
+\paragraph{算術の記号との区別}
+配置点と同じ式に素数や合同精度が現れる場合、素数を $\ell$、合同精度を $q_n$ または $q_{\rm mod}$ と書く。
