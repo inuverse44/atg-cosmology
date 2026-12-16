@@ -1,6 +1,7 @@
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage[margin=24mm]{geometry}
 \usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage{fancyvrb}
 \DeclareSymbolFont{atgsans}{OT1}{cmss}{m}{n}
 \DeclareMathSymbol{\atgPhi}{\mathord}{atgsans}{"08}
 \DeclareMathSymbol{\atgH}{\mathord}{atgsans}{"48}
@@ -8,7 +9,7 @@
 \usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
 \setlength{\parskip}{0.4em}
 \title{『算術的テンソル幾何学』教科書設計案\\\large 一般相対論・宇宙論的摂動論との対話}
-\author{設計草案 v0.14}
+\author{設計草案 v0.15}
 \date{2026年12月16日}
 \begin{document}
 \maketitle
@@ -139,7 +140,7 @@ E_{\mathrm{mod},n}\in 2^{q_n}\mathbb Z.
 任意の配列に対角テンソル積向けの定理を直接適用することはできない。必要なテンソル制限・ターゲット・多項式証明書と各場所での評価を構成できるかを調べる。有限次元模型で得た下界を連続極限へ移す際には、カットオフに関する一様性が別途必要になる。
 
 \section{章の書き方と証明の深さ}
-各章は「問いと小例／定義と規約／主結果／計算・証明／物理との対話／演習」で構成する。全章に物理的解釈を強制せず、接続のある章で議論を十分に行う。演習は基礎計算、証明の補完、探究課題の三段階にし、未解決問題を通常の演習に混ぜない。
+各章は「動機と復習／定義と具体例／定理と数学的証明／物理的解釈／Leanによる形式証明／演習問題と略解」の順に進める。物理的解釈は接続のある章で扱う。演習は基礎計算、証明の補完、探究課題の三段階に分ける。
 
 中核となる主資料の定理1.1・系1.2・定理8.1には、完全な仮定と証明の道筋を与える。第III部の移送定理は前提となる証明書と量的条件まで示す。技術的存在証明は発展節と付録で追える構造にし、未記載の部分は出典への依存として明記する。「完全に自己完結」とは執筆・検証が済むまで標榜しない。
 
@@ -172,6 +173,8 @@ E_{\mathrm{mod},n}\in 2^{q_n}\mathbb Z.
 \end{enumerate}
 この証明では重みを任意の実数として扱う。FLRW計量からの距離の導出、一般の凸包、二誤差下界、摂動の時間発展は証明範囲に含まれない。次の演習では、頂点を固定したまま重みが変化すると最後の等式がどう変わるかを調べる。
 
+\clearpage
+\input{tex/lean-section}
 \clearpage
 \section{TeXの設計}
 本文はLuaLaTeXと\texttt{ltjsbook}、設計書は\texttt{ltjsarticle}を使う。数式は\texttt{amsmath}・\texttt{mathtools}、定理は\texttt{amsthm}、図はTikZ、文献は\texttt{biblatex}とBiberを候補とする。本文構築時に必要なパッケージから順次導入する。

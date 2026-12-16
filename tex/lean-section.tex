@@ -1,0 +1,33 @@
+\begingroup
+\setlength{\parskip}{0pt}
+\section{各章末の「Leanによる形式証明」}
+演習の直前に、本文の証明をLeanで読み直す節を置く。各節では、まず証明する命題と仮定を数式で示す。次に定理名とコードを載せ、各行で式がどう変わるかを説明する。最後に、証明に含まれる範囲を確認してから演習に進む。
+
+\subsection*{初めてLeanを読む人のために}
+第I部では命題の読み方から始める。\texttt{theorem} の後に定理名が続き、
+\texttt{(ha : 0 < a)} は仮定 $0<a$ に \texttt{ha} という名前を付ける。
+\texttt{:= by} の後が証明である。第II部では等式の書き換えと有限和、第III部では数体と仮定の扱い、第IV部では関数と微分を、各章の計算に合わせて導入する。第V部では既に示した補題を組み合わせる。
+
+\subsection*{第16章の見本　半周長から総コストへ}
+\textbf{検証済みの定理}\quad \texttt{AtgCosmology.cost\_scale}
+
+有限個の三角形を考える。第 $i$ 番目の頂点を $x_i,y_i,z_i$、固定した実数の重みを $b_i$ とする。
+$a>0$ のとき、各三角形の半周長が $a$ 倍になることから
+\[
+ \sum_i\Delta_3(ax_i,ay_i,az_i)b_i
+ =a\sum_i\Delta_3(x_i,y_i,z_i)b_i
+\]
+を示したい。Leanでは重み $b_i$ を \texttt{bits i} と書く。
+次の三行は \texttt{AtgCosmology.lean} の証明本体である。
+\VerbatimInput[firstline=31,lastline=33,frame=single,framesep=5pt,fontsize=\small]{AtgCosmology.lean}
+\begin{enumerate}
+\item \texttt{unfold cost} で両辺のコストを定義どおりの有限和に戻す。
+\item \texttt{rw} は等式を使って式を書き換える。\texttt{Finset.mul\_sum} により右辺の $a$ を和の中に入れる。
+\item \texttt{simp only} で使う補題を指定する。\texttt{triangle\_scale a ha} で左辺の半周長から $a$ を取り出し、\texttt{mul\_assoc} で $(a\Delta_3)b_i=a(\Delta_3 b_i)$ と括弧を移せば両辺が一致する。
+\end{enumerate}
+\textbf{検証の範囲}\quad 実ノルム空間での有限和の等式を証明した。これを宇宙論に用いる際は、物理配置が共動配置の一様拡大であることを別途仮定する。
+
+\subsection*{演習問題と略解}
+全ての重みも一律に2倍にしたとき、元の総コストの何倍になるか。
+\par\textbf{略解}\quad 各項で半周長に $a$、重みに $2$ が掛かる。和から $2$ を取り出して上の定理を使うと、総コストは $2a$ 倍になる。
+\par\endgroup
