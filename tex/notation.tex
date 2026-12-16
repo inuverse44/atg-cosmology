@@ -277,3 +277,47 @@ $\atgH(T)$ は配置を固定してテンソル $T$ を評価した値である�
 $\Delta(S)=3/2$、$\Delta(\{p,q\})=1$ なので、
 $1=W(Y)=\tfrac32\log_2\atgPhi_S(Y)$ より $\atgPhi_S(Y)=2^{2/3}$。
 対数の前の係数には配置全体の半周長を使い、ワイヤのコストには両端の距離を使う。
+
+\clearpage
+\subsection*{第5・6章の二種類の誤差}
+原論文の定理1.1にある $G$ を $E_{\mathrm{mod}}$、$L$ を $E_{\mathrm F}$ と書く。
+$Y$ は共有添字の積、$Z$ はその近似に用いるテンソルである。
+\[
+ \boxed{Y=Z+E_{\mathrm{mod}}+E_{\mathrm F}}
+\]
+整数 $b\ge0$、$q\ge1$ を固定し、全成分をまとめた添字を $J$ と書く。
+\begin{description}
+\item[分母の制限] $Z_J\in 2^{-b}\mathbb Z$ とする。$b$ は二進小数の小数部に使える桁数の上限である。
+\item[合同条件] $(E_{\mathrm{mod}})_J\in 2^q\mathbb Z$ とする。例えば $q=3$ なら $8$ も $8000$ も条件を満たす。絶対値に上限はない。
+\item[ノルム条件] 残りの誤差 $E_{\mathrm F}$ を全成分の二乗和で測る。相対誤差を
+\[
+ \varepsilon_{\mathrm F}=\frac{\|E_{\mathrm F}\|_{\mathrm F}}{\|Y\|_{\mathrm F}},
+ \qquad \|T\|_{\mathrm F}=\left(\sum_J|T_J|^2\right)^{1/2}
+\]
+と置く。$E_{\mathrm F}$ の各成分に $2^q$ による可除性は課さない。
+\end{description}
+
+\subsection*{計算例と復習問題}
+二地点で二値の添字を一つ共有すると、目標は単位行列 $Y=I_2$ になる。
+$b=2$、$q=3$ とし、
+\[
+ Z=\begin{pmatrix}-7&-1/4\\0&1\end{pmatrix},
+ \qquad Y-Z=\begin{pmatrix}8&1/4\\0&0\end{pmatrix}
+\]
+を考える。合同条件を満たす部分を取り出し、相対Frobenius誤差を求めよ。
+
+\paragraph{略解}
+左上の $8$ は $2^3$ の倍数なので、
+\[
+ E_{\mathrm{mod}}=\begin{pmatrix}8&0\\0&0\end{pmatrix},\qquad
+ E_{\mathrm F}=\begin{pmatrix}0&1/4\\0&0\end{pmatrix},\qquad
+ \varepsilon_{\mathrm F}=\frac{1}{4\sqrt2}.
+\]
+$E_{\mathrm{mod}}=0$ も合同条件を満たすが、その場合は $8$ もノルムに寄与する。
+この例から、分解の選び方によって相対誤差が変わることが分かる。
+
+\subsection*{テンソル冪での読み方}
+第6章では $Y^{\otimes n}$ に対して分解を選び、二つの誤差を
+$E_{\mathrm{mod},n}$ と $E_{\mathrm F,n}$ と書く。添字 $n$ はコピー数を表す。
+$\|Y^{\otimes n}\|_{\mathrm F}=\|Y\|_{\mathrm F}^{n}$ なので、系1.2の極限条件は
+$\|E_{\mathrm F,n}\|_{\mathrm F}/\|Y\|_{\mathrm F}^{n}\to0$ となる。

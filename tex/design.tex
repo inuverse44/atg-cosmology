@@ -8,7 +8,7 @@
 \usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
 \setlength{\parskip}{0.4em}
 \title{『算術的テンソル幾何学』教科書設計案\\\large 一般相対論・宇宙論的摂動論との対話}
-\author{設計草案 v0.10}
+\author{設計草案 v0.11}
 \date{2026年12月16日}
 \begin{document}
 \maketitle
@@ -102,17 +102,18 @@
 \]
 とする。$I$外の地点には自明な因子を補い、同じ地点の因子をまとめる。$\Delta$は凸包の半周長で、線分では長さ、一点ではゼロとする。二地点の二値添字のコストは距離、単位正三角形の三地点の二値添字では$3/2$になる。
 
-二誤差の漸近形は次の条件とセットで説明する。
+二誤差の漸近形では整数 $b_n\ge0$、$q_n\ge1$ を取り、各成分に次の条件を課す。
 \[
-Y^{\otimes n}=Z_n+G_n+L_n,\quad
-Z_n\in 2^{-b_n}\mathbb Z\ \text{（成分ごと）},\quad
-G_n\in 2^{q_n}\mathbb Z\ \text{（成分ごと）},
+Y^{\otimes n}=Z_n+E_{\mathrm{mod},n}+E_{\mathrm F,n},\qquad
+Z_n\in 2^{-b_n}\mathbb Z,\quad
+E_{\mathrm{mod},n}\in 2^{q_n}\mathbb Z.
 \]
+さらに、分母のビット数と相対Frobenius誤差について
 \[
-b_n\ge0,\quad q_n\ge1,\quad b_n/q_n\longrightarrow0,\qquad
-\|L_n\|_F/\|Y\|_F^n\longrightarrow0.
+ b_n/q_n\longrightarrow0,\qquad
+\|E_{\mathrm F,n}\|_{\mathrm F}/\|Y\|_{\mathrm F}^n\longrightarrow0
 \]
-さらに$Z_n$が$2^{o(n)}$個のワイヤ積のテンソル制限の和であるとき、主資料の系1.2は、少なくとも一つのワイヤ積に$nW(Y)-o(n)$以上のコストを要求する。これは和の全項のコストの総和についての主張ではない。第6章では元の有限サイズ不等式を先に示す。
+を仮定する。$Z_n$が$2^{o(n)}$個のワイヤ積のテンソル制限の和であるとき、主資料の系1.2は、少なくとも一つのワイヤ積に$nW(Y)-o(n)$以上のコストを要求する。第6章では元の有限サイズ不等式を先に示す。
 
 \subsection{平坦FLRW：成立する範囲で物理に接続する例}
 \[
