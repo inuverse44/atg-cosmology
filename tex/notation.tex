@@ -182,11 +182,14 @@ $d\ln(aH)/dN=1-\epsilon_1>0$ なので、$(aH)^{-1}$ は減少する。
 \subsection*{第16章の共有コストとの対応}
 共動配置と各添字の重みを固定し、各時刻の物理配置を $a(t)$ 倍の一様拡大で与える。三地点の半周長の有限重み付き和について
 \[
- W_{\rm phys}(N)=a_{\rm ini}e^N W_{\rm com}
+ W_{\rm phys}(Y;N)=a_{\rm ini}e^N W_{\rm com}(Y)
 \]
 を得る。Leanの \texttt{remaining} は残りの膨張量の対数表示を、\texttt{cost\_efolds} はこのコストの等式を示す。いずれも正のスケール因子に関する恒等式で、背景の運動方程式や摂動の成長則は仮定しない。
 
 \clearpage
+\begingroup
+\small
+\setlength{\parskip}{0pt}
 \subsection*{ATGの配置点と空間座標}
 有限非空集合 $S$ の元を $p,q,r$ と書く。各配置点 $p$ に同じ体 $\mathbb K$ 上の有限次元ベクトル空間 $V_p$ を割り当てる。テンソルと平面への配置をそれぞれ
 \[
@@ -212,6 +215,14 @@ $d\ln(aH)/dN=1-\epsilon_1>0$ なので、$(aH)^{-1}$ は減少する。
 \]
 となる。$q$ での局所線形写像は、二つの因子をまとめた六次元空間に作用できる。
 
+\subsection*{幾何学的コスト}
+原論文の $w(Y)$ を本書では $W(Y)$ と書く。小文字の $w$ は宇宙論の状態方程式パラメータ $w=P/\rho$ に用いる。配置を固定すると
+\[
+ W(Y)=\sum_{\alpha=1}^m\Delta(I_\alpha)\log_2 d_\alpha .
+\]
+$\Delta(I)$ は配置した点の凸包 $\operatorname{conv}(\iota(I))$ の半周長である。
+上の二つのワイヤの例で両方の長さが1なら、$W(Y)=1+\log_2 3=\log_2 6$ となる。
+
 \subsection*{固定時刻の空間切片への配置}
 第16章では平坦FLRWの空間切片 $\Sigma_\eta$ に配置する写像を
 $\iota_\eta:S\hookrightarrow\Sigma_\eta$ と書く。像の共動座標を $\mathbf x_p$ とし、各点を同じ共動平面内に固定すると、二地点の物理距離は
@@ -220,5 +231,6 @@ $\iota_\eta:S\hookrightarrow\Sigma_\eta$ と書く。像の共動座標を $\mat
 \]
 となる。配置点の名前と共有関係を保ったまま、距離の変化を記述できる。
 
-\paragraph{算術の記号との区別}
+\smallskip\noindent\textbf{算術の記号との区別}\quad
 配置点と同じ式に素数や合同精度が現れる場合、素数を $\ell$、合同精度を $q_n$ または $q_{\rm mod}$ と書く。
+\par\endgroup
