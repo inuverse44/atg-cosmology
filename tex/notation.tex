@@ -87,6 +87,8 @@ $k^3 h_{3j}=0$ と $k^3\ne0$ より第3行が消え、対称性から第3列も�
 $h_{22}=-h_{11}$ なので、$h_{11}$ と $h_{12}$ が残る。
 
 \clearpage
+\begingroup
+\small
 \subsection*{Fourier変換と周期箱の規格化}
 第15章と第17章では、共形時刻 $\eta$ を固定し、共動座標 $\mathbf x$ と共動波数 $\mathbf k$ を用いる。順変換は負の位相、逆変換は正の位相とし、$(2\pi)^{-3}$ を逆変換に置く。
 \begin{align*}
@@ -97,6 +99,17 @@ $h_{22}=-h_{11}$ なので、$h_{11}$ と $h_{12}$ が残る。
 \end{align*}
 実場なら $f_{-\mathbf k}=f_{\mathbf k}^*$ である。同じ位相で両方向に $(2\pi)^{-3/2}$ を置く文献の係数を $\widetilde f_{\mathbf k}$ とすると、
 $f_{\mathbf k}=(2\pi)^{3/2}\widetilde f_{\mathbf k}$ となる。
+
+\subsection*{パワースペクトルの二つの表記}
+$P_{\mathcal R}(k)$ を二点関数のデルタ関数に掛かるパワースペクトル、
+$\mathcal P_{\mathcal R}(k)$ を無次元パワースペクトルと呼ぶ。波数を
+$0<k_1<k_2$ の範囲に限ったとき、分散への寄与は
+\[
+ \int_{k_1}^{k_2}\frac{4\pi k^2\,dk}{(2\pi)^3}P_{\mathcal R}(k)
+ =\int_{k_1}^{k_2}\underbrace{\frac{k^3}{2\pi^2}P_{\mathcal R}(k)}_{\mathcal P_{\mathcal R}(k)}\,d\ln k .
+\]
+したがって $\mathcal P_{\mathcal R}$ は対数波数の単位幅あたりの寄与を表す。
+一様密度面の曲率摂動にも同じ規約で $P_\zeta$ と $\mathcal P_\zeta$ を用いる。
 
 \subsection*{有限体積での係数}
 一辺 $L$、共動体積 $V=L^3$ の周期箱 $\Omega_L=[0,L)^3$ を考える。
@@ -127,3 +140,4 @@ $V^{-1}\sum_{\mathbf m}V\delta_{\mathbf n,\mathbf m}F(\mathbf k_{\mathbf m})=F(\
  B^{(L)}_\zeta(\mathbf n_1,\mathbf n_2,\mathbf n_3).
 \end{align*}
 有限体積でもモードは無限個ある。第17章ではさらに有限集合を選び、保存条件を表す配列と振幅を分けて扱う。空間を格子化した離散Fourier変換では、モード番号の和が格子点数を法としてゼロになる場合も含むため、上の等式による保存条件と区別する。
+\par\endgroup

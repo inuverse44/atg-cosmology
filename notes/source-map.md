@@ -36,4 +36,6 @@
 
 ## 第15章と第17章の記号
 
+David H. Lyth and Andrew R. Liddle, *The Primordial Density Perturbation: Cosmology, Inflation and the Origin of Structure*（Cambridge University Press、初版2009年）。[出版社の前付](https://assets.cambridge.org/97805218/28499/frontmatter/9780521828499_frontmatter.pdf)の記号表 p. xv で通常の P と花文字の P の併記を確認。参照先は同書 p. 89。§6.2 の Fourier 変換の係数は本文未照合。
+
 [Malik & Wands, §§2, 7.5–7.6](https://arxiv.org/pdf/0809.4944) の一次の曲率摂動と符号を採用。式 (7.63) の共動密度摂動による補正を参照。単一の正準スカラー場に限定した表記は tex/notation.tex に集約した。非線形のゲージ変換は別途検証する。
