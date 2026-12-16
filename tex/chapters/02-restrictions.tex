@@ -1,0 +1,420 @@
+\chapter{テンソルの変換と情報の共有}
+\label{ch:restriction}
+
+二つの封筒が届いた。中にはそれぞれ1か2の書かれた紙が入っている。番号が同じならその番号を残し、違えばその組を捨てたい。二通とも開けてよいなら、これは簡単である。では、二人が一通ずつ開けて、相手の番号を知らずに自分の紙を残すかどうか決めるとしたらどうだろうか。
+
+前章の式\eqref{eq:match}で、地点 $q$ に置いた写像は二つの番号を同時に読んでいた。この章では、\textbf{どの入力を一緒に扱ってよいか}を数式にする。まず単純な可否の判定から始め、最後には、二つのワイヤをつないで離れた両端に一つの添字を共有させる。
+
+\section{二つの番号を別々に調べられるか}
+\label{sec:split}
+最初の問いを少し簡単にして、一致した番号そのものを残す代わりに、一致なら1、不一致なら0を出すことにしよう。出力の表は
+\begin{equation}
+ C_{ij}=\delta_{ij},\qquad C=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+ \label{eq:match-table}
+\end{equation}
+一人目が番号 $i$ に応じて数 $a_i$ を、二人目が番号 $j$ に応じて数 $b_j$ を出し、最終的な係数を積 $a_i b_j$ とする。各自が0か1を出すなら、二人とも残すと決めたときだけ積は1になる。もっと自由に、負の数や複素数を出してもよいことにしよう。
+
+\lead{命題2.1}
+体 $\mathbb K$ の元 $a_1,a_2,b_1,b_2$ をどう選んでも、全ての $i,j\in\{1,2\}$ について $a_i b_j=\delta_{ij}$ とすることはできない。
+
+\lead{証明}
+表の左上と右下が1になるには
+\[
+ a_1 b_1=1,\qquad a_2 b_2=1
+\]
+が必要である。一つ目から $a_1\ne0$、二つ目から $b_2\ne0$ が従う。従って右上の $a_1 b_2$ もゼロにはならない。これは式\eqref{eq:match-table}に反する。\hfill$\square$
+
+二つの入力を一緒に扱える場合は、
+\begin{equation}
+ C(e_i\otimes e_j)=\delta_{ij}
+ \label{eq:joint-functional}
+\end{equation}
+と四つの基底ベクトル上で指定し、線形に延長すればよい。$C$ は $\mathbb K^2\otimes\mathbb K^2$ から $\mathbb K$ への線形写像である。第1章の $M$ の後に、どちらの基底も1に送る線形関数を作用させても同じ $C$ が得られる。
+
+ここで除外したのは、独立に選んだ係数の積\textbf{一つ}で表す方法である。積を二つ足してよければ
+\[
+ \delta_{ij}=\delta_{i1}\delta_{j1}+\delta_{i2}\delta_{j2}
+\]
+と書ける。和を許したとたんにできることが増える。この違いが第\ref{sec:sum}節で直和を導入する動機となる。
+
+\section{テンソル制限}
+\label{sec:restriction}
+同じ地点集合 $S$ 上に入力と出力を用意する。地点 $p$ の入力空間を $V_p$、出力空間を $U_p$ と書く。以後、全ての空間は共通の体 $\mathbb K$ 上の有限次元空間とする。
+
+\lead{定義2.1}
+$Y\in\bigotimes_{p\in S}V_p$ と $X\in\bigotimes_{p\in S}U_p$ に対し、各地点に線形写像 $A_p:V_p\to U_p$ が存在して
+\begin{equation}
+ X=\left(\bigotimes_{p\in S}A_p\right)Y
+ \label{eq:restriction}
+\end{equation}
+となるとき、$X$ は $Y$ の\textbf{制限}であるといい、原論文の第3.1節に従って $X\le Y$ と書く。
+\[
+ \underbrace{Y}_{\text{出発点}}
+ \ \xrightarrow{\ \bigotimes_p A_p\ }\space{}
+ \underbrace{X}_{\text{作りたいもの}}
+ \qquad\Longleftrightarrow\qquad X\le Y .
+\]
+矢印の始点が不等号の右側に来る。迷ったら「$Y$ があれば $X$ を作れる」と読むとよい。成分一つずつの大小を比べるわけではない。
+
+写像のテンソル積はまず単純テンソル上で
+\[
+ \left(\bigotimes_p A_p\right)\left(\bigotimes_p v_p\right)
+ =\bigotimes_p A_p(v_p)
+\]
+と定め、線形に延長する。右辺が各 $v_p$ に関して線形であるため、第1章の普遍性を繰り返し使える。和に作用させるとき、各 $A_p$ は全ての項に共通である。
+
+\lead{例2.1　共有先を一つ減らす}
+三地点の対角テンソルから二地点のワイヤを作る。$r$ で $\lambda(e_j)=1$ と定め、$p,q$ では恒等写像を使うと
+\begin{align*}
+ (\mathrm{id}\otimes\mathrm{id}\otimes\lambda)D_{\{p,q,r\}}(d)
+ &=\sum_{j=1}^d e_j^{(p)}\otimes e_j^{(q)}\otimes 1\\
+ &=D_{\{p,q\}}(d)\otimes 1_r .
+\end{align*}
+最後の $1_r$ は $r$ の一次元因子を明示したものである。以後、式が煩雑になるときはこれを省く。$\lambda(e_j)=1$ は基底上の指定であり、一般の入力では $\lambda(\sum_j c_j e_j)=\sum_j c_j$ である。どんな入力にも1を返す定数関数は線形ではない。
+
+逆に二地点の一本のワイヤからは $d\ge2$ の三地点の対角テンソルを作れない。第\ref{sec:three-halves}節の切片の議論である。従って、ある方向に制限できても逆方向に制限できるとは限らない。
+
+\lead{命題2.2　操作をつなぐ}
+$X\le X$ が成り立つ。また、$X\le Y$ かつ $Y\le Z$ なら $X\le Z$ である。
+
+\lead{証明}
+前者は各地点で恒等写像を選べばよい。後者で $Z$ から $Y$ への写像を $B_p$、$Y$ から $X$ への写像を $A_p$ とすれば
+\[
+ X=\left(\bigotimes_p A_p\right)
+   \left(\bigotimes_p B_p\right)Z
+  =\left(\bigotimes_p(A_p\circ B_p)\right)Z .
+\]
+二番目の等号は、単純テンソルで確かめて線形に延長できる。\hfill$\square$
+
+この二つの性質を反射性と推移性という。両方を満たす関係を\textbf{前順序}と呼ぶ。例えば実数上で $X$ と $2X$ は、一地点で2倍したり半分にしたりして互いに作れる。$X\ne0$ なら二つの配列は異なるため、相互に制限できることと等しいことは区別する。
+
+\section{二地点での計算と転置}
+\label{sec:two-sites}
+抽象的な定義を、手元の行列で使える形に直そう。二地点のテンソル $Y$ の係数行列を $T$ とする。左の地点では $m$ 成分を $p$ 成分に、右の地点では $n$ 成分を $q$ 成分に変換する。ここでは行列のサイズを $m,n,p,q$ で表す。
+\[
+ T\in\mathbb K^{m\times n},\qquad
+ A\in\mathbb K^{p\times m},\qquad
+ B\in\mathbb K^{q\times n}.
+\]
+入力側の基底を $e_i,f_j$、出力側を $u_a,v_b$ とする。出力の係数行列を $T'$ と書けば
+\begin{align*}
+ (A\otimes B)Y
+ &=\sum_{i,j}T_{ij}(Ae_i)\otimes(Bf_j)\\
+ &=\sum_{i,j}T_{ij}\left(\sum_a A_{ai}u_a\right)
+                    \otimes\left(\sum_b B_{bj}v_b\right)\\
+ &=\sum_{a,b}\left(\sum_{i,j}A_{ai}T_{ij}B_{bj}\right)u_a\otimes v_b .
+\end{align*}
+ここで $B_{bj}=(B^{\mathsf T})_{jb}$ と読み替えると
+\begin{equation}
+ T'_{ab}=\sum_{i,j}A_{ai}T_{ij}B_{bj},
+ \qquad \boxed{T'=ATB^{\mathsf T}} .
+ \label{eq:two-sites}
+\end{equation}
+右端に転置が必要な理由は、もとは $B$ の列を選ぶ添字だった $j$ を、積の右側の行を選ぶ添字にするためである。複素数上でもここでは複素共役を取らない。二つの因子に線形写像を作用させただけで、内積を使っていないからである。
+
+\lead{例2.2　右側で二つの番号をまとめる}
+$T=I_3$ とし、右側で $f_1,f_3$ をともに $v_1$ へ、$f_2$ を $v_2$ へ送る。左側では何もしない。
+\[
+ B=\begin{pmatrix}1&0&1\\0&1&0\end{pmatrix},
+ \qquad
+ T'=I_3 I_3 B^{\mathsf T}
+ =\begin{pmatrix}1&0\\0&1\\1&0\end{pmatrix}.
+\]
+右側の入力が1だったか3だったかは、変換後の右側だけを見ても分からない。左側にはその区別が残っており、出力テンソルは
+$(e_1+e_3)\otimes v_1+e_2\otimes v_2$ となる。
+
+\lead{二回の変換を一回にまとめる}
+次に $C,D$ を両側で作用させる。計算の途中で右側の行列の順序に注意すると、
+\begin{align}
+ T''&=C(ATB^{\mathsf T})D^{\mathsf T}\notag\\
+    &=(CA)T(B^{\mathsf T}D^{\mathsf T})\notag\\
+    &=(CA)T(DB)^{\mathsf T}.
+ \label{eq:two-trans}
+\end{align}
+右の地点で最初に $B$、次に $D$ を使ったので、合成は $DB$ になる。第\ref{sec:lean-two}節で、この式をそのままLeanに移す。
+
+\section{テンソル積を地点ごとに組み直す}
+\label{sec:grouping}
+二つのワイヤを同じ両端 $p,q$ の間に置く。一方は二値、他方は三値である。二つを使えるとき、一つの六値ワイヤと何が違うだろうか。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \x/\lab in {0/p,3.6/q}{
+ \draw (\x-.34,-.86) rectangle (\x+.34,.86);
+ \node at (\x,1.15) {$\lab$};
+ \foreach \y in {-.48,.48} \fill (\x,\y) circle (1.6pt);}
+\draw (0,.48)--(3.6,.48) node[midway,above] {$i=1,2$};
+\draw (0,-.48)--(3.6,-.48) node[midway,below] {$j=1,2,3$};
+\node at (5.25,0) {$\longleftrightarrow$};
+\draw (6.8,0)--(10.4,0) node[midway,above] {$s=1,\ldots,6$};
+\foreach \x/\lab in {6.8/p,10.4/q} \fill (\x,0) circle(1.6pt) node[below] {$\lab$};
+\end{tikzpicture}
+\caption{左の枠は同じ地点に属する二つの因子を囲む。両端で同じ順序で組 $(i,j)$ に番号を付けると右のワイヤになる。}
+\label{fig:paired}
+\end{figure}
+
+図\ref{fig:paired}の左の積を展開し、因子を $p,q,p,q$ から $p,p,q,q$ の順に並べ直すと
+\begin{equation}
+ \sum_{i=1}^2\sum_{j=1}^3
+ (e_i^{(p)}\otimes f_j^{(p)})\otimes
+ (e_i^{(q)}\otimes f_j^{(q)}).
+ \label{eq:regroup}
+\end{equation}
+各地点の空間は二次元と三次元のテンソル積だから六次元である。
+$s=3(i-1)+j$ と置く。組 $(1,1),(1,2),(1,3),(2,1),(2,2),(2,3)$ に順に $1,\ldots,6$ が割り当てられる。$e_i\otimes f_j$ を $g_s$ に送る写像は基底を基底に一対一に送るため、逆写像をもつ。式\eqref{eq:regroup}は $\sum_{s=1}^6g_s^{(p)}\otimes g_s^{(q)}$ に移る。
+
+\lead{命題2.3}
+同一の非空な地点集合 $I$ で共有する二つの独立な添字について
+\begin{equation}
+ D_I(d_1)\otimes D_I(d_2)\ \simeq\ D_I(d_1d_2)
+ \label{eq:fuse}
+\end{equation}
+が成り立つ。ここで $\simeq$ は各地点の可逆な線形写像で移り合うことを表す。
+
+\lead{証明}
+各地点で $s=d_2(i-1)+j$ と置く。$s-1$ を $d_2$ で割った商は $i-1$、余りは $j-1$ なので、組は一意に復元できる。全地点が同じ組を持つことから、変換後の番号も全地点で一致する。\hfill$\square$
+
+第1章のコストもこの変換と整合する。
+\[
+ \Delta(I)\log_2(d_1d_2)
+ =\Delta(I)\log_2 d_1+\Delta(I)\log_2 d_2 .
+\]
+ただし、一方の添字が $p,q$、もう一方が $q,r$ で共有されていれば、両方を持つのは $q$ だけである。第1章の二本のワイヤでは $q$ に六通りの記録があっても、$p$ が三値の番号を知るわけではない。
+
+\lead{複数コピーを扱う理由}
+$Y^{\otimes n}$ では、地点 $p$ に $V_p^{\otimes n}$ が置かれる。ここに許す線形写像はコピーごとに独立な操作より広い。例えば二つの二値添字を比較する式\eqref{eq:match}も使える。従って、一コピーで必要なコストを単に $n$ 倍した値が、まとめて処理する場合にも必要かどうかは改めて証明しなければならない。
+
+\section{足し算と直和}
+\label{sec:sum}
+二つの式から得た結果を足したい。何を覚えておく必要があるだろうか。まず行列で比べよう。
+\[
+ T=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ U=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+通常の和 $T+U=I_2$ は二行二列のままである。直和は
+\[
+ T\oplus U=
+ \left(\begin{array}{cc|cc}
+ 1&0&0&0\\0&0&0&0\\\hline 0&0&0&0\\0&0&0&1
+ \end{array}\right)
+\]
+となる。左上のブロックと右下のブロックは別々に読み出せる。各地点の座標に、どちらのブロックに属するかという情報が付いたのである。
+
+\lead{定義2.2　全地点での直和}
+各地点に $V_p\oplus U_p$ を用意し、標準的な埋め込みを
+$\iota_p(v)=(v,0)$、$\jmath_p(u)=(0,u)$ とする。$T\in\bigotimes_p V_p$ と $U\in\bigotimes_p U_p$ の直和を
+\begin{equation}
+ T\oplus U=
+ \left(\bigotimes_p\iota_p\right)T+
+ \left(\bigotimes_p\jmath_p\right)U
+ \label{eq:direct}
+\end{equation}
+と定める。全地点で第一ブロックを選ぶ項と、全地点で第二ブロックを選ぶ項だけが入る。三地点ならブロックの組は八通りあるが、$112$ や $212$ のように選択が混じる部分はゼロである。
+
+\lead{命題2.4}
+各地点で $V_p=U_p$ ならば $T+U\le T\oplus U$ である。
+
+\lead{証明}
+各地点の写像を $F_p(v,w)=v+w$ とする。
+$F_p\iota_p=F_p\jmath_p=\mathrm{id}$ なので、式\eqref{eq:direct}の二項にそれぞれ $\bigotimes_p F_p$ を作用させれば $T$ と $U$ が残る。線形性により出力は $T+U$ となる。\hfill$\square$
+
+最初の行列例なら $F=(I_2\ I_2)$ と横に並べればよい。
+\[
+ (I_2\ I_2)
+ \begin{pmatrix}T&0\\0&U\end{pmatrix}
+ \begin{pmatrix}I_2\\I_2\end{pmatrix}
+ =(T\ U)\begin{pmatrix}I_2\\I_2\end{pmatrix}=T+U .
+\]
+逆向きの操作が常にできるわけではない。例えば $T\ne0$、$U=-T$ なら、和はゼロだが直和はゼロではない。線形写像はゼロをゼロに送るため、失ったブロックを復元できない。
+
+\lead{直和と共有添字の関係}
+同じテンソル $T$ の直和を $m$ 個とると、全地点で同じブロック番号を持つ。従って
+\begin{equation}
+ \underbrace{T\oplus\cdots\oplus T}_{m\text{ 個}}
+ \simeq D_S(m)\otimes T .
+ \label{eq:sum-label}
+\end{equation}
+実際、各地点で $e_j\otimes v$ を、第 $j$ ブロックだけが $v$ で他はゼロのベクトルに送る。これが基底の付け替えになっている。
+
+ここで第\ref{sec:split}節の一致判定に戻ろう。二つの積を足す式では、両側で同じ項の番号を選ぶ必要があった。式\eqref{eq:sum-label}は、この選択を共有添字として取り出せることを示している。序章の下界に和の項数 $m_n$ が登場した理由の一端がここにある。
+
+\section{縮約でワイヤをつなぐ}
+\label{sec:contract}
+第1章では中央の地点で $M(e_i\otimes e_j)=\delta_{ij}e_j$ として、番号を一つ残した。今度は式\eqref{eq:joint-functional}の $C$ を使い、一致した項に係数1を付けて、中央の番号を消してみよう。
+\begin{align}
+ (\mathrm{id}\otimes C\otimes\mathrm{id})
+ \sum_{i,j}e_i^{(p)}\otimes(e_i\otimes e_j)^{(q)}\otimes e_j^{(r)}
+ &=\sum_{i,j}\delta_{ij}\,e_i^{(p)}\otimes e_j^{(r)}\notag\\
+ &=\sum_i e_i^{(p)}\otimes e_i^{(r)} .
+ \label{eq:join}
+\end{align}
+出力は $p,r$ を直接結ぶワイヤになった。$q$ には一次元の因子だけが残る。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw (0,0)--(2,1.35) node[midway,above left] {$i$}
+ --(4,0) node[midway,above right] {$j$};
+\draw[->] (4.6,.6)--(6.4,.6) node[midway,above] {$C$};
+\draw (7,0)--(11,0) node[midway,above] {$i$};
+\foreach \x in {0,7}{
+ \fill (\x,0) circle(1.7pt) node[below] {$p$};
+ \fill (\x+4,0) circle(1.7pt) node[below] {$r$};}
+\fill (2,1.35) circle(1.7pt) node[above] {$q$};
+\draw (9,1.35) circle(2pt) node[above=2pt] {$q$};
+\end{tikzpicture}
+\caption{中央で二つの添字を縮約する。白丸の地点には共有する番号が残らない。}
+\label{fig:contract}
+\end{figure}
+
+\lead{何と何を組にするのか}
+一般のベクトル空間 $V$ では、双対空間と元の空間の間に自然な評価写像がある。
+\[
+ \operatorname{ev}: V^*\otimes V\longrightarrow\mathbb K,\qquad
+ \lambda\otimes v\longmapsto\lambda(v).
+\]
+基底 $e_j$ とその双対基底 $e^i$ は $e^i(e_j)=\delta^i{}_j$ を満たす。この二因子を評価写像で消す操作を\textbf{縮約}という。式\eqref{eq:join}では標準基底を固定し、片方の $e_i$ を $e^i$ に対応させた。この対応を選ばずに、一般の二つのベクトルから自然に数が得られるわけではない。
+
+\lead{行列積としての検算}
+左のワイヤの係数を $A_{ai}$、右のワイヤの係数を $B_{jb}$ に変えてみる。外に残る番号 $a,b$ を固定すれば、出力の係数は
+\begin{equation}
+ \sum_{i,j}A_{ai}\delta_{ij}B_{jb}
+ =\sum_i A_{ai}B_{ib}=(AB)_{ab}.
+ \label{eq:contraction-matrix}
+\end{equation}
+例えば $A=\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)$、
+$B=\left(\begin{smallmatrix}3&0\\4&5\end{smallmatrix}\right)$ なら、
+左上の値は $1\cdot3+2\cdot4=11$ になる。内部の番号の候補が二つあり、どちらの経路も同じ出力成分に寄与する。
+
+\lead{幾何との接点}
+両方のワイヤが同じ $d$ 値を運ぶとき、この操作の前後のコストは
+\begin{align*}
+ W_{\rm in}&=(L_{pq}+L_{qr})\log_2 d,\\
+ W_{\rm out}&=L_{pr}\log_2 d .
+\end{align*}
+三角不等式より $W_{\rm out}\le W_{\rm in}$ である。さらに $q$ で番号を一つ残す場合のコストを $W_{\rm keep}$ と書くと、三地点の半周長の定義から
+\begin{equation}
+ W_{\rm keep}=\frac{W_{\rm in}+W_{\rm out}}2 .
+ \label{eq:cost-mid}
+\end{equation}
+単位正三角形で $d=2$ とすれば、入力は2、番号を残すと $3/2$、消すと1になる。第1章の $3/2$ が、今度は二つのワイヤをどう扱うかという計算の中に現れた。
+
+\section{物理で使う縮約と、地点の選び方}
+\label{sec:trace}
+一般相対論で混合テンソル $T^\mu{}_\nu$ のトレースを取るとき、同じ時空点 $P$ で接空間と余接空間を組にする。基底と双対基底を使って
+\begin{align*}
+ T&=T^\mu{}_\nu\,e_\mu\otimes e^\nu,\\
+ \operatorname{tr}T&=T^\mu{}_\nu\,e^\nu(e_\mu)
+ =T^\mu{}_\nu\delta^\nu{}_\mu=T^\mu{}_\mu .
+\end{align*}
+ここでは時空添字にアインシュタインの縮約規則を使った。上付きと下付きが一つずつなので、計量を選ばずに縮約できる。これに対して二つとも下付きの $T_{\mu\nu}$ から $g^{\mu\nu}T_{\mu\nu}$ を作るときには、逆計量を使っている。
+
+ATGで同じ成分計算を行うときは、入力の二つの因子がどこにあるかも指定する。次の小さな例で違いを確かめよう。$V$ を二次元として、一つの行列 $T$ のトレースを求めたい。
+\[
+ \operatorname{tr}T=T_{11}+T_{22}.
+\]
+二つの添字が同じ地点にあれば、$T$ の四つの成分を一度に受け取る局所線形関数である。では、行の因子を $p$、列の因子を $q$ に置き、両地点の出力を一次元としよう。二つの局所線形関数の積で得る数は
+\[
+ \sum_{i,j=1}^2 a_i b_j T_{ij}.
+\]
+これが\textbf{全ての行列}でトレースに一致するなら、一成分だけが1の行列を入れることで $a_i b_j=\delta_{ij}$ が従う。これは命題2.1で不可能と分かった。章の冒頭の封筒の問題が、トレースの局所性の問題として戻ってきた。
+
+\lead{一つの既知の行列ではどうか}
+$T=I_2$ に限れば $a=(2,0)$、$b=(1,0)$ で数2を返せる。しかし $T_{22}$ だけが1の行列を入れると、この方法は0を返す。決まった入力から一つの出力を作る問題と、全入力に正しく働く写像を実現する問題では、要求の強さが異なる。前者が式\eqref{eq:restriction}の問いである。
+
+\section{Leanによる形式証明}
+\label{sec:lean-two}
+本章のファイルは \texttt{Restriction.lean} である。二地点の場合に絞り、テンソルを係数行列で表す。まず変換を一つ見つければよいという条件を、数学の記号で書いておく。
+\[
+ \mathrm{CanMake}(T,U)
+ \quad\Longleftrightarrow\quad
+ \exists A,B,\quad U=ATB^{\mathsf T}.
+\]
+\texttt{CanMake T U} の順は「$T$ から $U$ を作れる」と読む順であり、本文の不等号では $U\le T$ である。
+
+\lead{行列の寸法も仮定の一部である}
+\VerbatimInput[firstline=10,lastline=11,fontsize=\small,xleftmargin=1em]{Restriction.lean}
+\texttt{Fin m} は $0$ から $m-1$ までの番号をもつ型である。従って一行目の $T$ は $m$ 行 $n$ 列の行列で、二行目の $U$ は $p$ 行 $q$ 列の行列である。末尾の \texttt{Prop} は、この定義が真偽を問える命題を返すことを表す。$A$ と $B$ の寸法はそれぞれ $p\times m$ と $q\times n$ である。
+
+\lead{存在を示すには何を渡せばよいか}
+定理 \texttt{make\_refl} では、$A$ と $B$ としてそれぞれのサイズの単位行列を渡す。次に行列の積を簡約して $T=T$ を得る。推移性を述べる定理 \texttt{make\_trans} では、次の二つの仮定を受け取る。
+\VerbatimInput[firstline=21,lastline=21,fontsize=\small,xleftmargin=1em]{Restriction.lean}
+仮定 \texttt{h} を開くと行列 $A,B$ と等式 $h_U:U=ATB^{\mathsf T}$ が得られる。同様に \texttt{g} を開くと $C,D$ と $h_V:V=CUD^{\mathsf T}$ が得られる。ここでの $V$ は出力行列の名前である。
+
+式\eqref{eq:two-trans}で計算した $CA$ と $DB$ を解として指定した後、残る目標は $V=(CA)T(DB)^{\mathsf T}$ である。証明の最後の二行を読もう。
+\VerbatimInput[firstline=25,lastline=26,fontsize=\small,xleftmargin=1em]{Restriction.lean}
+一行目の \texttt{rw} で左辺の $V$、続いて $U$ を置き換える。右辺では \texttt{Matrix.transpose\_mul} によって転置の順番が入れ替わる。ここで残る等式は
+\[
+ C(ATB^{\mathsf T})D^{\mathsf T}=(CA)T(B^{\mathsf T}D^{\mathsf T})
+\]
+である。二行目は結合法則だけで両辺の括弧の位置を揃える。行列の積の順序を交換した箇所は一つもない。
+
+\lead{不可能性を示す}
+最後の定理 \texttt{no\_split\_match} では、$a,b,c,d$ を順に $a_1,a_2,b_1,b_2$ と読み替える。
+\VerbatimInput[firstline=28,lastline=30,fontsize=\small,xleftmargin=1em]{Restriction.lean}
+結論の \texttt{False} は三つの仮定から矛盾を導くという意味である。
+\texttt{mul\_eq\_zero.mp h12} は $ad=0$ から $a=0$ または $d=0$ を得る。前者なら $ac=1$ に、後者なら $bd=1$ に反する。この証明では、四つの係数のうち左下の条件を使わずに済んだ。
+
+以上で二地点の制限の反射性・推移性と、分離した係数一組による一致判定の不可能性を確かめた。任意の地点数での議論、直和や縮約の性質は本文の証明に基づく。
+
+\section{演習問題と略解}
+\label{sec:ex-two}
+\lead{問1　どの写像が線形か}
+$\mathbb K^2$ の標準基底を $e_1,e_2$ とする。$\lambda(e_1)=\lambda(e_2)=1$ と定めて線形に延長したとき、$\lambda(2e_1-3e_2)$ を求めよ。また、全ての非零ベクトルに1を、零ベクトルに0を割り当てる関数が実数上で線形でないことを示せ。
+
+\lead{問2　転置を確かめる}
+実数上で
+\[
+ T=\begin{pmatrix}1&2\\3&4\end{pmatrix},\quad
+ A=\begin{pmatrix}1&-1\end{pmatrix},\quad
+ B=\begin{pmatrix}1&0\\1&1\\0&1\end{pmatrix}
+\]
+とする。出力の大きさを先に答え、その後に $ATB^{\mathsf T}$ を計算せよ。式\eqref{eq:two-sites}の成分表示を使って、出力の第二成分を検算せよ。
+
+\lead{問3　独立な二つの番号}
+三地点全てで二値添字と三値添字を独立に共有する。$s=3(i-1)+j$ で $s=5$ に対応する組を求めよ。また、この配置が単位正三角形のときコストを求めよ。
+
+\lead{問4　直和から差を作る}
+同じ空間にある三地点のテンソル $T,U$ に対し、$T-U\le T\oplus U$ を示せ。全ての地点で $F(v,w)=v-w$ を使う方法は、地点数を四に増やしてもうまくいくだろうか。実数上で考えよ。
+
+\lead{問5　縮約の前後}
+$L_{pq}=3,L_{qr}=4,L_{pr}=5$ とする。二本の四値ワイヤを $pq,qr$ に置く。$q$ で番号を照合して残す場合と、縮約して消す場合のコストを求め、式\eqref{eq:cost-mid}を確認せよ。
+
+\lead{問6　追加のワイヤでトレースを取る}
+行と列が別々の地点にある $d\times d$ 行列 $T$ を考える。二地点で新たに $D_{\{p,q\}}(d)$ を一つ共有し、各地点で元の番号とワイヤの番号の一致判定を行う。この方法なら全ての $T$ についてトレースを計算できることを示せ。
+
+\subsection*{略解}
+\lead{1}
+線形性より $2-3=-1$。後半の関数を $f$ とすれば、$f(2e_1)=1$ だが $2f(e_1)=2$ である。
+
+\lead{2}
+左で一成分、右で三成分に写すので、出力は一行三列である。
+\[
+ AT=(-2,-2),\qquad ATB^{\mathsf T}=(-2,-4,-2).
+\]
+$B$ の第二行が $(1,1)$ なので、第二成分は $(1+2)-(3+4)=-4$ となる。
+
+\lead{3}
+$5-1=3\cdot1+1$ より $(i,j)=(2,2)$。コストは
+$\tfrac32(\log_2 2+\log_2 3)=\tfrac32\log_2 6$ である。
+
+\lead{4}
+一地点だけで差を取り、残りの地点では和を取る。第一ブロックの係数は1、第二ブロックの係数は $-1$ になる。全地点で差を取ると、第二ブロックの係数は地点数 $m$ に対し $(-1)^m$ となる。四地点では $T+U$ が出力される。
+
+\lead{5}
+入力のコストは $(3+4)\log_2 4=14$。照合して残すと
+$\tfrac12(3+4+5)\log_2 4=12$、縮約すると $5\log_2 4=10$ である。確かに $(14+10)/2=12$ となる。
+
+\lead{6}
+ワイヤの番号を $s$ とする。二地点の写像を、各地点の基底上でそれぞれ $\delta_{is}$ と $\delta_{js}$ を返すように定めれば、出力は
+\[
+ \sum_{i,j,s=1}^d T_{ij}\delta_{is}\delta_{js}
+ =\sum_{s=1}^d T_{ss}=\operatorname{tr}T .
+\]
+一地点で比較する二つの番号のうち、一方は元の行または列の番号で、他方は追加したワイヤの番号である。命題2.1のときには両地点に共通の番号 $s$ がなかった。この追加の入力が何を可能にしたかを確認してほしい。
+
+\lead{次章へ}
+第1章では三地点の一つを選び、残りの二地点を一組として扱うことで、ワイヤ一本では作れないテンソルがあると分かった。次章では、地点を二組に分けて行列を作る操作に名前を付け、そのランクが制限の前後でどう変化するかを調べる。
+
+\lead{文献}
+制限の向き、積の因子のまとめ方、全地点での直和の規約は OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{\emph{Arithmetic tensor geometry}} 第1.1節および第3.1節に従った。
