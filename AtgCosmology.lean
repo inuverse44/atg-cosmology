@@ -1,4 +1,5 @@
 module
+public import Parity
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 

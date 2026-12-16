@@ -39,3 +39,9 @@
 David H. Lyth and Andrew R. Liddle, *The Primordial Density Perturbation: Cosmology, Inflation and the Origin of Structure*（Cambridge University Press、初版2009年）。[出版社の前付](https://assets.cambridge.org/97805218/28499/frontmatter/9780521828499_frontmatter.pdf)の記号表 p. xv で通常の P と花文字の P の併記を確認。参照先は同書 p. 89。§6.2 の Fourier 変換の係数は本文未照合。
 
 [Malik & Wands, §§2, 7.5–7.6](https://arxiv.org/pdf/0809.4944) の一次の曲率摂動と符号を採用。式 (7.63) の共動密度摂動による補正を参照。単一の正準スカラー場に限定した表記は tex/notation.tex に集約した。非線形のゲージ変換は別途検証する。
+
+## 序章の出典と検証範囲
+
+- pp. 1–3 の背景は [Baumann](https://arxiv.org/abs/0907.5424)、[Malik–Wands](https://arxiv.org/abs/0809.4944)、[Maldacena](https://arxiv.org/abs/astro-ph/0210603) を参照。規格化は本書に合わせた。
+- pp. 4–5 の二点格子は本書の計算例。Parity.lean の parity_identity は指示配列の成分恒等式を検証する。可逆性の議論は本文で示した。宇宙論の振幅を含む一般の三点関数への適用は未証明。
+- p. 6 の下界は基準版の系1.2を単位正三角形に特殊化した。系そのものの Lean 証明は含まない。

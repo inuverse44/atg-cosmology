@@ -2,7 +2,11 @@
 
 大学院初年度の知識から読み進める日本語教科書の設計と Lean 4 による証明。各章の冒頭で前提を復習し、手計算と形式証明を対応させます。
 
-[設計書 PDF](output/design.pdf) · [TeX](tex/design.tex) · [出典と検証範囲](notes/source-map.md)
+**[教科書を読む（PDF）](output/main.pdf)** · [序章の原稿](tex/chapters/00-introduction.tex) · [設計書 PDF](output/design.pdf) · [出典と検証範囲](notes/source-map.md)
+
+## 序章　なぜ算術的テンソル幾何学と宇宙論なのか
+
+インフレーションによる波長の変化から、三点関数の選択則と共有添字へ進みます。[二点周期格子の Lean 証明](Parity.lean)では、三つのモード番号の和が偶数になる条件を積の和で表す恒等式を検証します。連続系のバイスペクトルへの下界は研究課題です。
 
 ## 最初の命題
 
@@ -19,12 +23,12 @@ lake exe cache get
 bash check.sh
 ```
 
-[公理の確認](Audit.lean)では五定理の依存先を表示します。検査スクリプトは propext、Classical.choice、Quot.sound 以外の公理を検出すると失敗します。
+[公理の確認](Audit.lean)では六定理の依存先を表示します。検査スクリプトは propext、Classical.choice、Quot.sound 以外の公理を検出すると失敗します。
 
 日本語の組版には LuaLaTeX、LuaTeX-ja、latexmk を使います。
 
 ```sh
 mkdir -p tmp/tex-cache output
 TEXMFVAR="$PWD/tmp/tex-cache" TEXMFCACHE="$PWD/tmp/tex-cache" \
-  latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output tex/design.tex
+  latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=output tex/main.tex tex/design.tex
 ```
