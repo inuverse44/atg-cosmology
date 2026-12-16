@@ -4,7 +4,7 @@
 \usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
 \setlength{\parskip}{0.4em}
 \title{『算術的テンソル幾何学』教科書設計案\\\large 一般相対論・宇宙論的摂動論との対話}
-\author{設計草案 v0.4}
+\author{設計草案 v0.5}
 \date{2026年12月16日}
 \begin{document}
 \maketitle
@@ -123,9 +123,9 @@ b_n\ge0,\quad q_n\ge1,\quad b_n/q_n\longrightarrow0,\qquad
 一般の摂動計量では拡大が一様でなく、曲がった空間上の測地的凸包・経路選択にも追加の定義が必要になる。ユークリッド配置に対する定理の一般化は別の研究課題とする。ローレンツ間隔を正の距離としてそのまま代入しない。
 
 \subsection{三点相関：適用の可否を調べる例}
-有限周期箱とモードカットオフを固定し、曲率摂動$\zeta$の三点相関を
+有限周期箱でモードを有限個選び、曲率摂動$\zeta$の連結三点関数を
 \[
- C_{ijk}=\langle\zeta_{\mathbf k_i}\zeta_{\mathbf k_j}\zeta_{\mathbf k_k}\rangle
+ C_{rst}=\langle\zeta^{(L)}_{\mathbf n_r}\zeta^{(L)}_{\mathbf n_s}\zeta^{(L)}_{\mathbf n_t}\rangle_c
 \]
 という有限配列にする。運動量保存の制約と、相関の振幅・形状を区別する。運動量保存の指示配列は共有添字の対角テンソルと同一とは限らない。
 

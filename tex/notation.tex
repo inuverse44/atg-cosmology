@@ -85,3 +85,45 @@ $\mathbf k$ が第3軸に平行な非零モードを考える。横波条件か�
 \paragraph{略解}
 $k^3 h_{3j}=0$ と $k^3\ne0$ より第3行が消え、対称性から第3列も消える。
 $h_{22}=-h_{11}$ なので、$h_{11}$ と $h_{12}$ が残る。
+
+\clearpage
+\subsection*{Fourier変換と周期箱の規格化}
+第15章と第17章では、共形時刻 $\eta$ を固定し、共動座標 $\mathbf x$ と共動波数 $\mathbf k$ を用いる。順変換は負の位相、逆変換は正の位相とし、$(2\pi)^{-3}$ を逆変換に置く。
+\begin{align*}
+ f_{\mathbf k}(\eta)&=\int_{\mathbb R^3}d^3x\,f(\eta,\mathbf x)
+                         e^{-i\mathbf k\cdot\mathbf x},\\
+ f(\eta,\mathbf x)&=\int_{\mathbb R^3}\frac{d^3k}{(2\pi)^3}
+                         f_{\mathbf k}(\eta)e^{i\mathbf k\cdot\mathbf x}.
+\end{align*}
+実場なら $f_{-\mathbf k}=f_{\mathbf k}^*$ である。同じ位相で両方向に $(2\pi)^{-3/2}$ を置く文献の係数を $\widetilde f_{\mathbf k}$ とすると、
+$f_{\mathbf k}=(2\pi)^{3/2}\widetilde f_{\mathbf k}$ となる。
+
+\subsection*{有限体積での係数}
+一辺 $L$、共動体積 $V=L^3$ の周期箱 $\Omega_L=[0,L)^3$ を考える。
+$\mathbf n\in\mathbb Z^3$ に対し $\mathbf k_{\mathbf n}=2\pi\mathbf n/L$ とし、時間引数を省略する。
+\[
+ f^{(L)}_{\mathbf n}=\int_{\Omega_L}d^3x\,f(\mathbf x)e^{-i\mathbf k_{\mathbf n}\cdot\mathbf x},
+ \qquad f(\mathbf x)=\frac1V\sum_{\mathbf n\in\mathbb Z^3}
+ f^{(L)}_{\mathbf n}e^{i\mathbf k_{\mathbf n}\cdot\mathbf x}.
+\]
+波数空間の一セルの体積は $(2\pi/L)^3=(2\pi)^3/V$ である。したがって和を積分で近似できる極限では
+\[
+ \frac1V\sum_{\mathbf n}\ \longrightarrow\ \int\frac{d^3k}{(2\pi)^3},
+ \qquad V\delta_{\mathbf n,\mathbf m}\ \longleftrightarrow\
+ (2\pi)^3\delta^{(3)}(\mathbf k-\mathbf q).
+\]
+右の対応は、左の測度で試験関数に作用させて読む。例えば
+$V^{-1}\sum_{\mathbf m}V\delta_{\mathbf n,\mathbf m}F(\mathbf k_{\mathbf m})=F(\mathbf k_{\mathbf n})$
+となり、連続系でも同じ評価を得る。
+
+\subsection*{三点関数から有限配列へ}
+統計的に一様な場について、同時刻の連結三点関数からバイスペクトルを定義する。
+\begin{align*}
+ \langle\zeta_{\mathbf k_1}\zeta_{\mathbf k_2}\zeta_{\mathbf k_3}\rangle_c
+ &= (2\pi)^3\delta^{(3)}(\mathbf k_1+\mathbf k_2+\mathbf k_3)
+ B_\zeta(\mathbf k_1,\mathbf k_2,\mathbf k_3),\\
+ \langle\zeta^{(L)}_{\mathbf n_1}\zeta^{(L)}_{\mathbf n_2}\zeta^{(L)}_{\mathbf n_3}\rangle_c
+ &= V\delta_{\mathbf n_1+\mathbf n_2+\mathbf n_3,\mathbf 0}
+ B^{(L)}_\zeta(\mathbf n_1,\mathbf n_2,\mathbf n_3).
+\end{align*}
+有限体積でもモードは無限個ある。第17章ではさらに有限集合を選び、保存条件を表す配列と振幅を分けて扱う。空間を格子化した離散Fourier変換では、モード番号の和が格子点数を法としてゼロになる場合も含むため、上の等式による保存条件と区別する。
