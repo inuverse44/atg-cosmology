@@ -234,3 +234,46 @@ $\iota_\eta:S\hookrightarrow\Sigma_\eta$ と書く。像の共動座標を $\mat
 \smallskip\noindent\textbf{算術の記号との区別}\quad
 配置点と同じ式に素数や合同精度が現れる場合、素数を $\ell$、合同精度を $q_n$ または $q_{\rm mod}$ と書く。
 \par\endgroup
+
+\clearpage
+\subsection*{第4章のスペクトル汎関数}
+ATGの三つの記号をサンセリフ体で組む。例えば $H$ はハッブルパラメータ、
+$\atgH(T)$ は配置を固定してテンソル $T$ を評価した値である。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+対象 & 原論文（定理1.1） & 本書 \\
+\midrule
+配置 $S$ のスペクトル点 & $\varphi_S$ & $\atgPhi_S$ \\
+対数スペクトル汎関数 & $H(T)$ & $\atgH(T)$ \\
+平面上の系にわたる上限 & $P(T)$ & $\atgP(T)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{対数を取る前と後}
+平面上の配置 $S$ を固定し、$\Delta(S)>0$ とする。原論文の定理1.1に現れる整合的な系を一つ選ぶ。対応するスペクトル点 $\atgPhi_S$ は、各地点でブロックを分けた直和に対して加法的で、テンソル積に対して乗法的である。非零の複素テンソルについて
+\[
+ \atgH(T)=\Delta(S)\log_2\atgPhi_S(T),\qquad
+ \atgH(T\otimes U)=\atgH(T)+\atgH(U).
+\]
+零テンソルには $\atgH(0)=-\infty$ を割り当てる。一地点だけの配置では非零テンソルの値を $0$ とする。
+
+\subsection*{何を動かして上限を取るか}
+配置と $T$ を固定し、平面全体で整合し、二値ワイヤの値がその長さに等しい原論文の複素スペクトル汎関数の系すべてにわたり
+\[
+ \atgP(T)=\sup_{\atgH}\atgH(T)
+\]
+と定める。配置の拡大に関する斉次性は課さない。共有添字の積 $Y$ では、各因子の値が系の選び方によらないため、
+\[
+ \boxed{\atgH(Y)=\atgP(Y)=W(Y)}
+ \qquad\left(Y=\bigotimes_\alpha D_{I_\alpha}(d_\alpha)\right)
+\]
+となる。一般の近似テンソル $Z$ については、この一致を仮定しない。
+
+\paragraph{復習問題}
+単位正三角形の頂点を $S=\{p,q,r\}$ とする。$Y=D_{\{p,q\}}(2)$ に地点 $r$ の自明な因子を補うとき、$\atgPhi_S(Y)$ を求めよ。
+\paragraph{略解}
+$\Delta(S)=3/2$、$\Delta(\{p,q\})=1$ なので、
+$1=W(Y)=\tfrac32\log_2\atgPhi_S(Y)$ より $\atgPhi_S(Y)=2^{2/3}$。
+対数の前の係数には配置全体の半周長を使い、ワイヤのコストには両端の距離を使う。
