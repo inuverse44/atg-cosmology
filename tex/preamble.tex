@@ -1,13 +1,14 @@
-\usepackage[b5paper,margin=20mm,top=22mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage[b5paper,inner=22mm,outer=20mm,top=22mm,bottom=22mm,headheight=16pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,fancyvrb,tikz}
 \usetikzlibrary{arrows.meta}
-\definecolor{ink}{HTML}{144E64}
-\definecolor{clay}{HTML}{AC481F}
-\usepackage[unicode,colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={算術的テンソル幾何学と宇宙論}]{hyperref}
+\usepackage[unicode,hidelinks,pdftitle={算術的テンソル幾何学と宇宙論}]{hyperref}
 \pagestyle{plain}
 \raggedbottom
-\setlength{\parskip}{.32em}
-\newcommand{\topic}[1]{\clearpage\section*{\color{ink}#1}}
-\newcommand{\lead}[1]{\par\noindent{\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\quad\ignorespaces}
 \newcommand{\bk}{\mathbf k}
 \newcommand{\bx}{\mathbf x}

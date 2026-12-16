@@ -1,41 +1,38 @@
-\pdfbookmark[0]{序章　なぜ算術的テンソル幾何学と宇宙論なのか}{intro}
-\noindent{\sffamily\color{ink} 算術的テンソル幾何学と宇宙論\hfill 序章}
-\par\noindent{\color{ink}\rule{\linewidth}{1pt}}
-\begin{flushleft}\LARGE\bfseries
-なぜ算術的テンソル幾何学と\\宇宙論なのか
-\end{flushleft}
+\chapter*{\Large 序章　なぜ算術的テンソル幾何学と宇宙論なのか}
+\addcontentsline{toc}{chapter}{序章　なぜ算術的テンソル幾何学と宇宙論なのか}
 
+\section{宇宙の膨張と波長}
 インフレーションの間に宇宙のスケール因子が2倍になったとしよう。ある揺らぎの山から次の山まで、同じ時刻の空間に沿って測った距離も2倍になる。では、この揺らぎを記述するのに必要な情報は、どれだけ増えるだろうか。
 
-まず、波を一本だけ描いてみよう。空間的に平坦な宇宙の中で、共動座標 $x$ に沿って $\cos(kx)$ と変化するモードを考える。共動波数 $k>0$ を固定すれば、隣り合う山の座標の差はいつも $2\pi/k$ である。時刻 $t$ の物理距離は、この差にスケール因子 $a(t)$ を掛けたものになる。
-\[
- \lambda_{\rm phys}(t)=a(t)\frac{2\pi}{k}.
-\]
-\begin{center}
+図\ref{fig:waves}の波を考えよう。空間的に平坦な宇宙の中で、共動座標 $x$ に沿って $\cos(kx)$ と変化するモードを考える。共動波数 $k>0$ を固定すれば、隣り合う山の座標の差はいつも $2\pi/k$ である。時刻 $t$ の物理距離は、この差にスケール因子 $a(t)$ を掛けたものになる。
+\begin{equation}
+ \lambda_{\mathrm{phys}}(t)=a(t)\frac{2\pi}{k}.
+\end{equation}
+\begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
 \foreach \y/\period/\lab in {1.9/2.2/{a=a_0},0/4.4/{a=2a_0}}{
  \node[left] at (-.4,\y) {$\lab$};
  \draw[->,gray] (-.3,\y)--(8.05,\y);
- \draw[ink,thick,samples=160,domain=0:7.7] plot (\x,{\y+.36*cos(360*\x/\period)});
- \draw[clay,<->] (0,{\y+.65})--(\period,{\y+.65}) node[midway,above] {$\ifdim\period pt<3pt\lambda_0\else 2\lambda_0\fi$};
- \foreach \u in {0,\period} \draw[dotted,clay] (\u,{\y+.36})--(\u,{\y+.7});
+ \draw[semithick,samples=160,domain=0:7.7] plot (\x,{\y+.36*cos(360*\x/\period)});
+ \draw[<->] (0,{\y+.65})--(\period,{\y+.65}) node[midway,above] {$\ifdim\period pt<3pt\lambda_0\else 2\lambda_0\fi$};
+ \foreach \u in {0,\period} \draw[dotted] (\u,{\y+.36})--(\u,{\y+.7});
 }
 \node[below left] at (8.05,-.36) {\small 物理距離};
 \end{tikzpicture}
 
-{\small 図0.1　同じ共動モードを同じ長さの物差しで見る。振幅は比較のために揃えた。}
-\end{center}
+\caption{同じ共動モードを同じ長さの物差しで見る。振幅は比較のために揃えた。}\label{fig:waves}
+\end{figure}
 
 この計算に使ったのは、時刻ごとに距離を測る規則だけである。波の振幅がどう変わるかはまだ一度も問うていない。まして、一本の波を指定することと、何本もの波の間にある相関を指定することは別の仕事である。
 
 本書では最初の問いを次のように絞り込む。\textbf{複数のモードが一緒に現れる規則を、いくつの独立な添字を使って表せるか。さらに、近似を許すと、その表現をどこまで簡単にできるか。}
 
-\topic{一本のモードから、三つのモードの相関へ}
+\section{ハッブル半径と二点関数}
 膨張する宇宙で波長が伸びること自体は、インフレーションに特有の現象ではない。インフレーションの特徴は、膨張が加速するとき、波長がハッブル半径 $H^{-1}$ に比べて長くなっていくことにある。自然単位系 $c=\hbar=1$ で、$H=\dot a/a$ とすると
 \[
- \frac{\lambda_{\rm phys}}{H^{-1}}
+ \frac{\lambda_{\mathrm{phys}}}{H^{-1}}
  =\frac{2\pi}{k}aH=\frac{2\pi}{k}\dot a,\qquad
- \frac{d}{dt}\frac{\lambda_{\rm phys}}{H^{-1}}
+ \frac{d}{dt}\frac{\lambda_{\mathrm{phys}}}{H^{-1}}
  =\frac{2\pi}{k}\ddot a>0 .
 \]
 ドットは宇宙時刻 $t$ による微分を表す。文献でよく見る通過条件 $k=aH$ は、波長を $2\pi$ で割った長さ $a/k$ と $H^{-1}$ が等しくなる時刻を指す。
@@ -44,14 +41,14 @@
 
 \lead{二点関数が同じなら、何が同じか}
 一様密度面の曲率摂動を $\zeta$ と書く。密度が同じになるよう時刻を選んでも、空間の幾何には場所による違いが残る。$\zeta$ はその違いを記述するスカラー量である。ある時刻を固定して
-\[
+\begin{equation}
  \zeta(\bx)=\int\frac{d^3k}{(2\pi)^3}\,\zeta_{\bk}\,e^{i\bk\cdot\bx}
-\]
+\end{equation}
 と展開する。統計的に一様・等方な、平均ゼロの場なら、二点関数は
-\[
+\begin{equation}
  \langle\zeta_{\bk}\zeta_{\mathbf q}\rangle
  =(2\pi)^3\delta^{(3)}(\bk+\mathbf q)P_\zeta(|\bk|)
-\]
+\end{equation}
 の形になる。実場では $\zeta_{-\bk}=\zeta_\bk^*$ なので、反対向きのモードを組に取ると各波数の強さが分かる。
 
 この強さを対数波数の単位幅あたりに直すと、無次元パワースペクトル
@@ -64,48 +61,50 @@ $\mathcal P_\zeta$ が一定なら、波数が $k$ から $2k$ までの帯域�
 
 ガウス場なら平均と二点関数で統計が決まる。では、同じパワースペクトルをもつ二つの場のうち、一方にだけ三つのモードの相関があるとすれば、どの三つを選んで調べればよいだろうか。
 
-\topic{三角形はどこに現れるか}
+\pagebreak
+\section{三点関数と並進対称性}
 座標の原点をずらしても統計が変わらない、という条件を使う。場を $\zeta(\bx+\mathbf b)$ に置き換えると、各Fourier係数には $e^{i\bk\cdot\mathbf b}$ が掛かる。したがって三つの係数の積の期待値 $C$ は、任意の並進 $\mathbf b$ に対して
-\[
+\begin{equation}
  C=e^{i(\bk_1+\bk_2+\bk_3)\cdot\mathbf b}C
-\]
+\end{equation}
 を満たす。まず周期箱の離散モードで考えると、$C\ne0$ なら位相因子は常に1である。波数の和がゼロでなければ、その方向に少しだけずらして位相を変えられる。ゆえに
-\[
+\begin{equation}
  \bk_1+\bk_2+\bk_3=0 .
-\]
+\end{equation}
 連続系では、この選択則をDiracのデルタ関数で表す。
-\begin{align*}
+\begin{equation}\begin{aligned}
  &\langle\zeta_{\bk_1}\zeta_{\bk_2}\zeta_{\bk_3}\rangle\\
  &\qquad=(2\pi)^3\delta^{(3)}(\bk_1+\bk_2+\bk_3)
  B_\zeta(\bk_1,\bk_2,\bk_3).
-\end{align*}
+\end{aligned}\end{equation}
 残った振幅 $B_\zeta$ をバイスペクトルという。三角形が閉じても、振幅がゼロなら相関は現れない。
 
-\begin{center}
+\begin{figure}[htbp]\centering
 \begin{tikzpicture}[>=Stealth,scale=.95]
-\draw[->,ink,thick] (0,0)--(3.5,0) node[midway,below] {$\bk_1$};
-\draw[->,ink,thick] (3.5,0)--(1,1.7) node[midway,above right] {$\bk_2$};
-\draw[->,ink,thick] (1,1.7)--(0,0) node[midway,left] {$\bk_3$};
-\draw[clay,dashed] (6,0)--(9,0)--(7.5,2.598)--cycle;
+\draw[->,semithick] (0,0)--(3.5,0) node[midway,below] {$\bk_1$};
+\draw[->,semithick] (3.5,0)--(1,1.7) node[midway,above right] {$\bk_2$};
+\draw[->,semithick] (1,1.7)--(0,0) node[midway,left] {$\bk_3$};
+\draw[dashed] (6,0)--(9,0)--(7.5,2.598)--cycle;
 \foreach \x/\y/\lab in {6/0/p,9/0/q,7.5/2.598/r}
- \fill[clay] (\x,\y) circle (2pt) node[right=2pt] {$\lab$};
-\node at (1.75,-.9) {\small 波数空間の三つのベクトル};
-\node at (7.5,-.9) {\small 補助平面の三つの配置点};
+ \fill (\x,\y) circle (2pt) node[right=2pt] {$\lab$};
 \end{tikzpicture}
-\end{center}
+\caption{波数空間で閉じる三つのベクトル（左）と、補助平面上の配置点（右）。}
+\label{fig:triangles}
+\end{figure}
 
-右の図は算術的テンソル幾何学（ATG）で使う配置である。三点関数を有限個のモードに制限し、三つの引数をそれぞれ $p,q,r$ に割り当てた。左では矢印を足す。右では各頂点にどの添字を渡すかを考える。右の三角形の辺長は、左の波数からは決まらない。
+図\ref{fig:triangles}の右は算術的テンソル幾何学（ATG）で使う配置である。三点関数を有限個のモードに制限し、三つの引数をそれぞれ $p,q,r$ に割り当てた。左では矢印を足す。右では各頂点にどの添字を渡すかを考える。右の三角形の辺長は、左の波数からは決まらない。
 
-\topic{足してゼロになることと、同じ値をとること}
+\section{二点周期格子と共有添字}
 二つの規則を全成分が書ける大きさで比べよう。一次元の二点周期格子では、モード番号は $0,1$ の二つであり、足し算は2を法とする。例えば格子点 $s=0,1$ で波 $(-1)^{is}$ と $(-1)^{js}$ を掛けると $(-1)^{(i+j)s}$ になる。番号が2だけ違う波は両方の格子点で同じ値をとる。
 
 三つのモード番号を $i,j,k$ とする。三波の積を格子上で平均すると
-\[
+\begin{equation}
  C_{ijk}=\frac12\sum_{s=0}^1(-1)^{(i+j+k)s}
  =\frac{1+(-1)^i(-1)^j(-1)^k}{2}.
-\]
+\end{equation}
 これは和が偶数なら1、奇数なら0になる。ここで $C$ は選択則だけを取り出した配列で、相関の振幅は含めていない。一方、一つの二値添字を三地点で共有する対角テンソル $D$ は、$i=j=k$ のときだけ1になる。
-\begin{center}
+\begin{table}[htbp]\centering
+\caption{二つの選択則の比較。列の $ijk$ は三つのモード番号を並べたもの。}\label{tab:parity}
 \begin{tabular}{c@{\quad}cccccccc}
 \toprule
 $ijk$ &000&001&010&011&100&101&110&111\\
@@ -114,22 +113,23 @@ $C_{ijk}$ &1&0&0&1&0&1&1&0\\
 $D_{ijk}$ &1&0&0&0&0&0&0&1\\
 \bottomrule
 \end{tabular}
-\end{center}
-$011$ と $111$ の列を見れば、二つの規則の違いが分かる。ところが、$s$ を足し上げる前の式を見ると、三因子には同じ $s$ が現れている。
+\end{table}
 
-\lead{命題　この二つの配列は実数上で局所的に変換し合える}
+表\ref{tab:parity}の $011$ と $111$ の列を見れば、二つの規則の違いが分かる。ところが、$s$ を足し上げる前の式を見ると、三因子には同じ $s$ が現れている。
+
+\lead{命題}この二つの配列は実数上で局所的に変換し合える。\par\noindent\textbf{証明}\quad
 標準基底を $e_0,e_1$ とし、$u=(1,1)^{\mathsf T}$、$w=(1,-1)^{\mathsf T}$ と置く。成分の式をテンソルに戻すと
 \[
  D=e_0^{\otimes3}+e_1^{\otimes3},\qquad
  C=\tfrac12(u^{\otimes3}+w^{\otimes3}).
 \]
 実際、$A=(u\ \ w)$ とすれば $Ae_0=u$、$Ae_1=w$ なので
-\[
+\begin{equation}
  C=(\tfrac12 A\otimes A\otimes A)D .
-\]
+\end{equation}
 $\det A=-2$ だから三地点の写像はどれも可逆である。これで逆向きの変換も得られた。\hfill$\square$
 
-\topic{分母の2を見落とさない}
+\section{基底変換と幾何学的コスト}
 先ほどの変換を整数の世界で使おうとすると、二つのことが起こる。第一に、$A$ を2を法として見ると、$-1$ と $1$ は等しい。したがって
 \[
  A=\begin{pmatrix}1&1\\1&-1\end{pmatrix}
@@ -149,30 +149,30 @@ $Q=A/\sqrt2$ と置けば $Q^{\mathsf T}Q=I_2$ となり、長さを保つ変換
  W(D_{\{p,q\}}(2))=1,\qquad
  W(D_{\{p,q,r\}}(2))=\frac{1+1+1}{2}=\frac32 .
 \]
-右辺の $3/2$ は一つの添字を三地点に渡すコストである。三辺に独立な二値ワイヤを一本ずつ置けば、コストは $1+1+1=3$ になる。図が同じ三角形でも、共有している添字の数が違う。
+この $3/2$ は一つの添字を三地点に渡すコストである。三辺に独立な二値ワイヤを一本ずつ置けば、コストは $1+1+1=3$ になる。図が同じ三角形でも、共有している添字の数が違う。
 
 定義を置くだけでは、近似を許したときにも $3/2$ が下界として残るかどうかは分からない。とくに、二点格子で用いた変換を $n$ 回そのまま繰り返すと、式の前には $2^{-n}$ が現れる。しかし最終的な $C^{\otimes n}$ の成分は整数である。途中の係数と出力の分母を区別する必要がある。
 
-\topic{一つの誤差を二つに分ける理由}
+\section{二種類の誤差とコストの下界}
 $8$ は実数の絶対値では $8$ だが、2進絶対値では $|8|_2=2^{-3}$ である。$2^q$ の倍数は、実数としてどれだけ大きくても、2進絶対値が $2^{-q}$ 以下になる。逆に $1/8$ は実数では小さく、2進絶対値では $8$ である。
 
 そこで目標 $Y$ と近似 $Z$ の差を
-\[
- Y-Z=E_{\rm mod}+E_{\rm F}
-\]
+\begin{equation}
+ Y-Z=E_{\mathrm{mod}}+E_{\mathrm{F}}
+\end{equation}
 と分ける。例えば一成分の差が $8+1/8$ なら、$8$ に可除性を、$1/8$ に通常の絶対値での小ささを受け持たせられる。テンソル全体では、後者を全成分の絶対値の二乗和の平方根、すなわちFrobeniusノルムで測る。
 
 \lead{正三角形での下界を先取りする}
 原論文の系1.2を先ほどの単位正三角形に限って読もう。
 $Y=D_{\{p,q,r\}}(2)$ とし、独立な $n$ ビットを共有する目標を
-\[
- Y^{\otimes n}=Z_n+E_{\rm mod,n}+E_{\rm F,n}
-\]
-と書く。整数 $b_n\ge0$、$q_n\ge1$ を取り、$Z_n$ の全成分は $2^{-b_n}$ の整数倍、$E_{\rm mod,n}$ の全成分は $2^{q_n}$ の整数倍とする。さらに
-\[
+\begin{equation}
+ Y^{\otimes n}=Z_n+E_{\mathrm{mod},n}+E_{\mathrm{F},n}
+\end{equation}
+と書く。整数 $b_n\ge0$、$q_n\ge1$ を取り、$Z_n$ の全成分は $2^{-b_n}$ の整数倍、$E_{\mathrm{mod},n}$ の全成分は $2^{q_n}$ の整数倍とする。さらに
+\begin{equation}
  \frac{b_n}{q_n}\longrightarrow0,\qquad
- \frac{\|E_{\rm F,n}\|_{\rm F}}{\|Y\|_{\rm F}^n}\longrightarrow0
-\]
+ \frac{\|E_{\mathrm{F},n}\|_{\mathrm{F}}}{\|Y\|_{\mathrm{F}}^n}\longrightarrow0
+\end{equation}
 を仮定する。$Z_n$ を、ワイヤの積に各地点で線形写像を施したものの和で表そう。項数 $m_n$ が $\log_2 m_n/n\to0$ を満たすなら、少なくとも一項のもとになるワイヤの積には
 \[
  \frac32 n-o(n)
@@ -181,7 +181,7 @@ $Y=D_{\{p,q,r\}}(2)$ とし、独立な $n$ ビットを共有する目標を
 
 先ほどの $\sqrt2$ に戻ろう。数体 $\mathbb Q(\sqrt2)$ の元 $3+2\sqrt2$ には、もう一つの実数としての姿 $3-2\sqrt2$ がある。後者は約 $0.17$ だが、両者を加えると整数 $6$ を得る。この和を体のトレースという。第III部では成分ごとにこうした和を取り、ある埋め込みでの表現の簡単さが、別の埋め込みでの近似精度をどう制限するかを調べる。
 
-\topic{Leanによる形式証明}
+\section{Leanによる形式証明}
 ここで一度、議論の出発点まで戻ろう。二点格子の計算のうち、選択則を二つの積の和に直した等式は、整数だけで書ける。
 \[
  2\,\mathbf 1_{\{i+j+k\equiv0\pmod 2\}}
@@ -189,7 +189,7 @@ $Y=D_{\{p,q,r\}}(2)$ とし、独立な $n$ ビットを共有する目標を
 \]
 左辺は、和が偶数なら2、奇数なら0である。右辺では、三因子のうち負のものが偶数個なら積が $+1$、奇数個なら $-1$ になる。この対応をLeanに確かめさせよう。
 
-\VerbatimInput[firstline=5,lastline=13,fontsize=\small,frame=single,framesep=5pt]{Parity.lean}
+\VerbatimInput[firstline=5,lastline=13,fontsize=\small,xleftmargin=1em]{Parity.lean}
 \texttt{Fin 2} は $0$ と $1$ を要素にもつ型である。この型の足し算は2を法とする。一方、\texttt{Int} は整数の型なので、右辺では $-1$ と $1$ が区別される。この二つの型の使い分けが証明の要点である。
 
 \texttt{def} で二つの関数を定義した。\texttt{signBit} は $(-1)^i$ を、
@@ -204,21 +204,22 @@ $Y=D_{\{p,q,r\}}(2)$ とし、独立な $n$ ビットを共有する目標を
 
 さらに、連続空間を周期箱に入れるだけならモード番号は整数のままで、和が厳密にゼロになる。ここで和を2で割った余りが現れたのは、空間を二点に格子化したからである。第17章で有限配列を作るときは、この違いに立ち戻る。
 
-\topic{演習問題と略解}
+\clearpage
+\section{演習問題と略解}
 \lead{問1　加速しない宇宙}
 $t>0$、$a(t)=a_0(t/t_0)^s$、$s>0$ とする。波長が伸びているにもかかわらず、ハッブル半径に対する波長の比が減少するのはどの範囲か。
 
-\textbf{略解}\quad $H=s/t$ より $\lambda_{\rm phys}H=(2\pi a_0s/kt_0^s)t^{s-1}$。
+\textbf{略解}\quad $H=s/t$ より $\lambda_{\mathrm{phys}}H=(2\pi a_0s/kt_0^s)t^{s-1}$。
 したがって $0<s<1$ である。$s=1$ なら比は一定になる。
 
 \lead{問2　選択則に振幅を掛ける}
 二点格子の $C_{ijk}$ に振幅 $A_{ijk}=f_i g_j h_k$ を掛ける。得られた配列を、各添字だけに依存する三因子の積二つの和で表せ。
 
 \textbf{略解}\quad $2C_{ijk}=1+(-1)^i(-1)^j(-1)^k$ に代入すると
-\[
+\begin{equation}
  A_{ijk}C_{ijk}=\tfrac12 f_i g_j h_k+
  \tfrac12\bigl((-1)^if_i\bigr)\bigl((-1)^jg_j\bigr)\bigl((-1)^kh_k\bigr).
-\]
+\end{equation}
 各地点の因子に振幅を吸収できた。任意の三点関数の振幅がこの形になるとは限らない。
 
 \lead{問3　相対誤差の分母}
@@ -226,7 +227,7 @@ $Y=e_0^{\otimes3}+e_1^{\otimes3}$ とする。$Y^{\otimes n}$ の非零成分を
 
 \textbf{略解}\quad 各コピーで三地点が共有する値を二通りから選ぶので、値1の成分が $2^n$ 個ある。したがってノルムは $2^{n/2}$ である。絶対誤差が一定でも、相対誤差はゼロへ近づき得る。
 
-\lead{文献案内}
+\section{文献案内}
 {\small
 膨張と量子揺らぎは D. Baumann, \href{https://arxiv.org/abs/0907.5424}{\emph{TASI Lectures on Inflation}}、曲率摂動の規約は K. A. Malik と D. Wands, \href{https://arxiv.org/abs/0809.4944}{\emph{Cosmological perturbations}} 第7節を参照。三点関数の計算例には J. Maldacena, \href{https://arxiv.org/abs/astro-ph/0210603}{\emph{Non-Gaussian features of primordial fluctuations in single field inflation}} 第4節がある。
 

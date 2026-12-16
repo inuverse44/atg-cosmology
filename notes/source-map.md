@@ -42,6 +42,6 @@ David H. Lyth and Andrew R. Liddle, *The Primordial Density Perturbation: Cosmol
 
 ## 序章の出典と検証範囲
 
-- pp. 1–3 の背景は [Baumann](https://arxiv.org/abs/0907.5424)、[Malik–Wands](https://arxiv.org/abs/0809.4944)、[Maldacena](https://arxiv.org/abs/astro-ph/0210603) を参照。規格化は本書に合わせた。
-- pp. 4–5 の二点格子は本書の計算例。Parity.lean の parity_identity は指示配列の成分恒等式を検証する。可逆性の議論は本文で示した。宇宙論の振幅を含む一般の三点関数への適用は未証明。
-- p. 6 の下界は基準版の系1.2を単位正三角形に特殊化した。系そのものの Lean 証明は含まない。
+- §§0.1–0.3 の背景は [Baumann](https://arxiv.org/abs/0907.5424)、[Malik–Wands](https://arxiv.org/abs/0809.4944)、[Maldacena](https://arxiv.org/abs/astro-ph/0210603) を参照。規格化は本書に合わせた。
+- §§0.4–0.5 の二点格子は本書の計算例。Parity.lean の parity_identity は指示配列の成分恒等式を検証する。可逆性の議論は本文で示した。宇宙論の振幅を含む一般の三点関数への適用は未証明。
+- §0.6 の下界は基準版の系1.2を単位正三角形に特殊化した。系そのものの Lean 証明は含まない。
