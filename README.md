@@ -19,7 +19,7 @@ lake exe cache get
 bash check.sh
 ```
 
-[公理の確認](Audit.lean)では三定理の依存先を表示します。検査スクリプトは propext、Classical.choice、Quot.sound 以外の公理を検出すると失敗します。
+[公理の確認](Audit.lean)では五定理の依存先を表示します。検査スクリプトは propext、Classical.choice、Quot.sound 以外の公理を検出すると失敗します。
 
 日本語の組版には LuaLaTeX、LuaTeX-ja、latexmk を使います。
 

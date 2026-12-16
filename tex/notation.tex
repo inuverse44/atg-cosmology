@@ -141,3 +141,47 @@ $V^{-1}\sum_{\mathbf m}V\delta_{\mathbf n,\mathbf m}F(\mathbf k_{\mathbf m})=F(\
 \end{align*}
 有限体積でもモードは無限個ある。第17章ではさらに有限集合を選び、保存条件を表す配列と振幅を分けて扱う。空間を格子化した離散Fourier変換では、モード番号の和が格子点数を法としてゼロになる場合も含むため、上の等式による保存条件と区別する。
 \par\endgroup
+
+\clearpage
+\subsection*{膨張を数える向きと残りの e-fold 数}
+第15章では $a(t)>0$、$H(t)>0$ の膨張期を扱う。基準時刻 $t_{\rm ini}$ を固定し、
+$a_{\rm ini}=a(t_{\rm ini})$ と置く。時間とともに増える量を $N$ と書く。
+\[
+ \boxed{N(t)=\ln\frac{a(t)}{a_{\rm ini}}},\qquad
+ dN=H\,dt=\mathcal H\,d\eta,\qquad
+ \frac{d}{dN}=\frac1H\frac{d}{dt}=\frac1{\mathcal H}\frac{d}{d\eta}.
+\]
+$N$ が1増えるとスケール因子は $e$ 倍になる。初期時刻を変えると $N$ の原点が移るが、二時刻の差は変わらない。
+
+\subsection*{終了時刻とピボット波数}
+インフレーションの終了時刻を $t_{\rm end}$、そのときの値を $a_{\rm end},N_{\rm end}$ とする。終了までに残る膨張量は
+\[
+ N_{\rm rem}(t)=N_{\rm end}-N(t)=\ln\frac{a_{\rm end}}{a(t)},
+ \qquad dN_{\rm rem}=-dN .
+\]
+ピボット波数 $k_*$ がハッブル半径を出る時刻 $t_*$ を $k_*=a_*H_*$ で定める。
+星印はその時刻での評価を表す。
+\[
+ N_*=\ln\frac{a_*}{a_{\rm ini}},\qquad
+ N_{\rm rem,*}=N_{\rm end}-N_*=\ln\frac{a_{\rm end}}{a_*}.
+\]
+例えば $N_{\rm end}=70$、$N_*=15$ なら、通過から終了までは $55$ e-folds である。文献の $N_*$ が残りの膨張量を指す場合、本書では $N_{\rm rem,*}$ と読み替える。
+
+\subsection*{微分の符号を確かめる}
+ハッブルパラメータの変化を二つの変数で書くと
+\[
+ \epsilon_1=-\frac{\dot H}{H^2}
+ =-\frac{d\ln H}{dN}
+ =+\frac{d\ln H}{dN_{\rm rem}} .
+\]
+\paragraph{復習問題}
+$\ln(aH)$ を $N$ で微分し、加速膨張中に共動ハッブル半径が縮むことを確かめよ。
+\paragraph{略解}
+$d\ln(aH)/dN=1-\epsilon_1>0$ なので、$(aH)^{-1}$ は減少する。
+
+\subsection*{第16章の共有コストとの対応}
+共動配置と各添字の重みを固定し、各時刻の物理配置を $a(t)$ 倍の一様拡大で与える。三地点の半周長の有限重み付き和について
+\[
+ W_{\rm phys}(N)=a_{\rm ini}e^N W_{\rm com}
+\]
+を得る。Leanの \texttt{remaining} は残りの膨張量の対数表示を、\texttt{cost\_efolds} はこのコストの等式を示す。いずれも正のスケール因子に関する恒等式で、背景の運動方程式や摂動の成長則は仮定しない。
