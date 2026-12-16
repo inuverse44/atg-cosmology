@@ -1,0 +1,42 @@
+\section{インフレーションまでの記号規約}
+\subsection*{背景と時間変数}
+計量の符号は $(-,+,+,+)$、単位は $c=\hbar=1$、換算プランク質量は
+$M_{\rm Pl}=(8\pi G)^{-1/2}$ とする。宇宙時刻 $t$ と共形時刻 $\eta$ を
+$dt=a\,d\eta$ で結び、ドットとプライムをそれぞれの時間微分に用いる。
+\[
+ H=\dot a/a,\qquad \mathcal H=a'/a=aH,\qquad
+ \epsilon_1=-\dot H/H^2,\qquad \ddot a/a=H^2(1-\epsilon_1).
+\]
+膨張中の加速膨張は $\epsilon_1<1$ に対応する。スローロール近似を使う箇所では、さらに必要な小ささを記す。ポテンシャルの微分は $V_{,\varphi}$ と書く。
+
+\subsection*{どの空間切片の曲率か}
+平坦FLRW背景で一次のスカラー摂動に限り、Malik--Wands の第2、7節に従う。空間座標は共動座標で、$\partial_i$ はその偏微分を表す。
+\[
+ ds^2=a^2\bigl[-(1+2\phi)d\eta^2+2\partial_i B\,d\eta\,dx^i
+ +\{(1-2\psi)\delta_{ij}+2\partial_i\partial_j E\}dx^i dx^j\bigr].
+\]
+計量摂動 $\phi$ とインフラトン $\varphi=\bar\varphi+\delta\varphi$ を区別する。単一の正準スカラー場で $\bar\varphi'\ne0$、$\bar\rho'\ne0$ として
+\[
+ \mathcal R=\psi+\mathcal H\frac{\delta\varphi}{\bar\varphi'},
+ \qquad \zeta=-\psi-\mathcal H\frac{\delta\rho}{\bar\rho'} .
+\]
+共動面では $\delta\varphi=0$ なので $\mathcal R=\psi$、一様密度面では $\delta\rho=0$ なので $\zeta=-\psi$ となる。二つの面のずれは
+\[
+ \delta\rho_{\rm com}=\delta\rho-\frac{\bar\rho'}{\bar\varphi'}\delta\varphi,
+ \qquad \boxed{\zeta=-\mathcal R-\mathcal H\frac{\delta\rho_{\rm com}}{\bar\rho'}}
+\]
+で追える。右辺の補正が無視できる場合に $\zeta\simeq-\mathcal R$ とする。復習問題として、二つの定義を足してこの関係を確かめよ。
+
+\subsection*{モード方程式から三点関数へ}
+第15章では $H>0$ とし、$z=a\bar\varphi'/\mathcal H$、$v_{\rm MS}=z\mathcal R$ と定義する。線形のモード方程式とFourier規約は
+\[
+ v_{{\rm MS},k}''+(k^2-z''/z)v_{{\rm MS},k}=0,\qquad
+ f(\mathbf x)=\int\frac{d^3k}{(2\pi)^3} f_{\mathbf k}e^{i\mathbf k\cdot\mathbf x}.
+\]
+$k=|\mathbf k|$ とし、統計的に一様・等方な場の等時刻二点関数を
+\[
+ \langle\mathcal R_{\mathbf k}\mathcal R_{\mathbf q}\rangle
+ =(2\pi)^3\delta^{(3)}(\mathbf k+\mathbf q)P_{\mathcal R}(k),
+ \qquad \mathcal P_{\mathcal R}(k)=\frac{k^3}{2\pi^2}P_{\mathcal R}(k)
+\]
+と書く。第17章の三点関数では一様密度面の $\zeta$ を用いる。二点関数では消える全体の符号が三点関数では残る。非線形の変数変換には別途、二次以上の項を含める。

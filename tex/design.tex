@@ -4,7 +4,7 @@
 \usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
 \setlength{\parskip}{0.4em}
 \title{『算術的テンソル幾何学』教科書設計案\\\large 一般相対論・宇宙論的摂動論との対話}
-\author{設計草案 v0.2}
+\author{設計草案 v0.3}
 \date{2026年12月16日}
 \begin{document}
 \maketitle
@@ -77,7 +77,7 @@
 \item \textbf{テンソル場・接続・曲率。} ローレンツ計量、共変微分、測地線、曲率、Einstein方程式。第I部のテンソルとの関係をファイバーごとに説明する。
 \item \textbf{空間切片とFLRW宇宙。} 空間計量、宇宙時刻・共形時刻、Friedmann方程式。補助平面から空間幾何へ移る際の追加構造を整理する。
 \item \textbf{ゲージ変換とSVT分解。} 線形のスカラー・ベクトル・テンソル摂動、Bardeenポテンシャル、曲率摂動。背景・境界条件と符号規約を固定する。
-\item \textbf{モードと二点・三点相関。} 単一の正準スカラー場によるインフレーションを代表例に、Mukhanov--Sasaki変数とパワースペクトルへ進む。有限体積・有限モードで相関配列を定義する。
+\item \textbf{インフレーションと原始揺らぎ。} 単一の正準スカラー場によるインフレーションを代表例に、加速膨張、スローロール、Mukhanov--Sasaki方程式、初期真空、地平線通過、原始パワースペクトルの順に進む。有限体積・有限モードで相関配列を定義する。
 \end{enumerate}
 
 \subsection*{第V部　接続を検証する（約40--55頁）}
@@ -141,6 +141,8 @@ b_n\ge0,\quad q_n\ge1,\quad b_n/q_n\longrightarrow0,\qquad
 数学側の読者は第I--III部から第IV部へ、物理側の読者は第I部から第IV部へ進み、第V部に向けて第II--III部を学ぶ。第V部の下界を理解するには両方の準備が必要である。
 
 \clearpage
+\input{tex/notation}
+\clearpage
 \section{成分表示とLeanによる検証}
 \subsection*{何を足し合わせるのか}
 時空添字は $0,\ldots,3$、空間添字は $1,\ldots,3$ を走る。同じ項に上と下で一度ずつ現れる成分添字にはアインシュタインの縮約規則を用いる。例えば
@@ -154,13 +156,13 @@ b_n\ge0,\quad q_n\ge1,\quad b_n/q_n\longrightarrow0,\qquad
 
 固定時刻で $a=a(\eta)>0$ と置き、物理配置を $x\mapsto ax$ とする。有限個の独立な共有添字を $r$ で区別し、各添字を使う三地点を $x_r,y_r,z_r$、重みを $b_r$ と書く。平面で $b_r=\log_2 d_r$ とすれば第1章の例になる。実ノルム空間で
 \[
- H(x,y,z)=\frac{\|x-y\|+\|y-z\|+\|z-x\|}{2},
- \qquad W=\sum_r b_r H(x_r,y_r,z_r)
+ \Delta_3(x,y,z)=\frac{\|x-y\|+\|y-z\|+\|z-x\|}{2},
+ \qquad W=\sum_r b_r \Delta_3(x_r,y_r,z_r)
 \]
 と置く。次の三段階を \texttt{AtgCosmology.lean} に収録する。
 \begin{enumerate}
 \item \texttt{edge\_scale} は $\|ax-ay\|=a\|x-y\|$ を示す。
-\item \texttt{triangle\_scale} は三辺の式から $H(ax,ay,az)=aH(x,y,z)$ を導く。
+\item \texttt{triangle\_scale} は三辺の式から $\Delta_3(ax,ay,az)=a\Delta_3(x,y,z)$ を導く。
 \item \texttt{cost\_scale} は固定した重みを掛けて足し、$W_{\rm phys}=aW_{\rm com}$ を示す。
 \end{enumerate}
 この証明では重みを任意の実数として扱う。FLRW計量からの距離の導出、一般の凸包、二誤差下界、摂動の時間発展は証明範囲に含まれない。次の演習では、頂点を固定したまま重みが変化すると最後の等式がどう変わるかを調べる。
@@ -179,14 +181,14 @@ tex/design.tex            この設計書
 notes/source-map.md       定理・仮定・検証状況の台帳
 output/                   ビルド成果物
 \end{verbatim}
-定理環境は定理・命題・補題・系・定義に加えて、模型・条件付き命題・予想・研究課題を用意する。時空計量の符号は$(-,+,+,+)$を初期案とし、曲率・Fourier変換・$\zeta$の符号規約は物理章執筆時に一括定義する。物理単位では$c=1$を基本とし、幾何学的コストの単位は別途明記する。
+定理環境は定理・命題・補題・系・定義に加えて、模型・条件付き命題・予想・研究課題を用意する。第7節の記号規約を各章で共有し、幾何学的コストの単位は別途明記する。
 
 \section{執筆順と確認事項}
 \begin{enumerate}
 \item \textbf{出典台帳を固める。} 基準版を固定し、依存する先行論文と主資料の命題の仮定を点検する。公開版への追随は自動で行わず差分を確認する。
 \item \textbf{第1章と第16章の試作。} 三角形と平坦FLRWの例で、数学と物理の説明密度・記法・図版の方針を確かめる。
 \item \textbf{第I--III部を執筆。} 二誤差下界と算術的移送の依存関係を確定する。
-\item \textbf{第IV部を執筆。} ゲージ変換と相関関数の規約を統一し、式の整合性を検算する。
+\item \textbf{第IV部を執筆。} 第7節の規約に従い、式の整合性を検算する。
 \item \textbf{第V部を検証。} 例ごとに適用条件を照合する。得られた結果に合わせて接続章の主張を確定する。
 \item \textbf{通読と組版。} 演習を解き、参照・文献・記号を確認し、PDFで図と数式のはみ出しを確認する。
 \end{enumerate}
