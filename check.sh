@@ -5,7 +5,8 @@ python3 - <<'PY'
 import re
 from pathlib import Path
 report = Path('.lake/audit.txt').read_text()
-for name in ['parity_identity', 'edge_scale', 'triangle_scale', 'cost_scale', 'remaining', 'cost_efolds']:
+for name in ['match_diagonal', 'wire_le_triangle', 'unit_triangle',
+             'parity_identity', 'edge_scale', 'triangle_scale', 'cost_scale', 'remaining', 'cost_efolds']:
     if f"'AtgCosmology.{name}' does not depend on any axioms" in report:
         continue
     match = re.search(r"'AtgCosmology\." + name + r"' depends on axioms:\s*\[([^\]]*)\]", report)

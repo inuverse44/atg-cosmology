@@ -9,7 +9,7 @@ public section
 namespace AtgCosmology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-noncomputable def halfPerimeter (x y z : E) : ℝ :=
+@[expose] noncomputable def halfPerimeter (x y z : E) : ℝ :=
   (‖x - y‖ + ‖y - z‖ + ‖z - x‖) / 2
 
 theorem edge_scale (a : ℝ) (ha : 0 < a) (x y : E) :
