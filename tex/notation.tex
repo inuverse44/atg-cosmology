@@ -366,3 +366,47 @@ $x\in K$ のトレースでは、すべての埋め込みを一度ずつ数え�
  \quad (v\in M_K)
 \]
 を比較する。左の $v_k$ はMukhanov--Sasaki変数のモード関数で、差を複素絶対値で測る。右の添字 $v$ は係数 $c_k$ を評価する場所を指定する。
+
+\clearpage
+\subsection*{全章共通の対数規約}
+自然対数は $\ln x$、二進対数は $\log_2 x$、常用対数は $\log_{10}x$ と書く。
+その他の底も $\log_b x$ のように明示する。原論文で底を省略した対数を引用するときは、原文の規約を確かめて本書の表記に直す。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+用途 & 定義の例 & 読み方\\
+\midrule
+共有添字 & $\log_2 d$ & $d$ 通りの値を区別するビット数\\
+スペクトル汎関数 & $\atgH(T)=\Delta(S)\log_2\atgPhi_S(T)$ & 二進対数で評価\\
+膨張量 & $N=\ln(a/a_{\rm ini})$ & e-fold 数\\
+桁数の目安 & $\log_{10}1000=3$ & 10の何乗か\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{共有する情報量と宇宙の膨張量}
+正の実数 $x$ に対して、底の変換は
+\[
+ \log_2 x=\frac{\ln x}{\ln 2},\qquad
+ \ln x=(\ln 2)\log_2 x
+\]
+である。第16章の例として、共動距離 $L$ の二地点で一つの $d$ 値添字を共有する。配置と $d$ を固定すると、9頁の一様拡大則は
+\[
+ W_{\rm phys}(Y;N)=a_{\rm ini}e^N L\log_2 d
+                  =a_{\rm ini}e^N L\frac{\ln d}{\ln 2}
+\]
+となる。$N$ はスケール因子の変化を、$\log_2 d$ は添字の情報量を測る。
+\paragraph{復習問題}
+$d=8$ とし、スケール因子が初期値の2倍になったときの $N$ と共有コストを求めよ。
+\paragraph{略解}
+$N=\ln 2$、$\log_2 8=3$ より、$W_{\rm phys}=6a_{\rm ini}L$ である。
+物理距離が2倍になっても、共有する添字の情報量は3ビットのままである。
+
+\subsection*{スカラーのスペクトル指数}
+正の基準波数 $k_*$ を固定し、$\mathcal P_{\mathcal R}(k)>0$ で微分可能な範囲では
+\[
+ n_s(k)-1=\frac{d\ln\mathcal P_{\mathcal R}(k)}{d\ln(k/k_*)}.
+\]
+本文の $d\ln k$ は $d\ln(k/k_*)$ の略記とする。例えば
+$\mathcal P_{\mathcal R}(k)=A(k/k_*)^\beta$ なら $n_s-1=\beta$ となる。
+分子と分母の対数を同じ底に変えると、換算係数が相殺されて傾きは変わらない。
