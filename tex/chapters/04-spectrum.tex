@@ -1,0 +1,297 @@
+\chapter{漸近スペクトルと幾何学的コスト}
+\label{ch:spectrum}
+
+一本のワイヤを二本に増やす。二本が独立に番号を運べるなら、幅2のワイヤ二本で四通りを区別できる。一方、二本のうち一方だけを使い、どちらを使ったかも両端で読めるようにしても、やはり四通りである。では三本ならどうか。前者は八通り、後者は六通りになる。
+
+この違いを数式にすると、積では値を掛け、直和では値を足すという規則に行き着く。第3章のカットランクはこの規則を満たす。今回は同じ規則を満たす関数を広く考え、その中から地点間の距離を反映するものを選ぶ。
+
+\section{二地点での出発点}
+\label{sec:matrix-spectrum}
+複素数体上で考える。二地点のテンソルを行列で書くと、制限は $M\mapsto AMB^{\mathsf T}$ だった。ランク $r$ の行列は、可逆な行操作と列操作で
+\[
+ \begin{pmatrix}I_r&0\\0&0\end{pmatrix}
+\]
+にできる。零の行と列を落とす射影と、それを補う埋め込みがあるから、この行列と $I_r$ は互いに制限できる。従って二地点では
+\begin{equation}
+ X\le Y \quad\Longleftrightarrow\quad
+ \operatorname{rank}X\le\operatorname{rank}Y .
+ \label{eq:matrix-order}
+\end{equation}
+右から左へは、大きい方の単位行列から必要な行と列を残せばよい。
+
+幅 $d$ のワイヤを $D(d)$ と略記する。二本の番号を組にすれば $ab$ 通りになり、二つのブロックを並べれば $a+b$ 通りになる。基底の並べ替えを同一視して
+\begin{equation}
+ D(a)\otimes D(b)\simeq D(ab),\qquad
+ D(a)\oplus D(b)\simeq D(a+b).
+ \label{eq:wire-arithmetic}
+\end{equation}
+ここで $\simeq$ は互いに制限できることを表す。例えば $a=2,b=3$ のとき、左の演算では $(1,1)$ から $(2,3)$ までの六組を数える。右の演算では第一ブロックの二つと第二ブロックの三つを数える。番号の意味を先に決めれば、どちらの演算を使うかも決まる。
+
+\section{スペクトル点の定義}
+\label{sec:spectral-point}
+二地点以上からなる有限集合 $S$ を固定する。まだ各地点の座標は必要ない。零テンソルを $0$、各地点に一次元空間を置いた積の単位元を $\mathbf1=D_S(1)$ と書く。
+
+\lead{定義4.1}
+$S$ 上のテンソルに非負の実数を対応させ、次の条件を満たす関数 $\atgPhi_S$ を\textbf{スペクトル点}という\cite[第3.1節]{OpenAI2026ATG}。
+\begin{align}
+ \atgPhi_S(0)&=0,\qquad \atgPhi_S(\mathbf1)=1,
+ \label{eq:spec-unit}\\
+ X\le Y&\ \Longrightarrow\ \atgPhi_S(X)\le\atgPhi_S(Y),
+ \label{eq:spec-mono}\\
+ \atgPhi_S(X\otimes Y)&=\atgPhi_S(X)\atgPhi_S(Y),
+ \label{eq:spec-product}\\
+ \atgPhi_S(X\oplus Y)&=\atgPhi_S(X)+\atgPhi_S(Y).
+ \label{eq:spec-add}
+\end{align}
+積では同じ地点の因子をまとめ、直和では全ての地点でブロックを分ける。式\eqref{eq:spec-mono}を両方向に使うと、互いに制限できるテンソルの値は等しい。
+
+一つのカットを選んで $\atgPhi_S(T)=r_A(T)$ と置いてみよう。規格化と単調性、積の規則は第3章で確認した。直和を行列化すると、行と列を並べ替えた後の形は
+\[
+ \begin{pmatrix}M_X&0&0\\0&M_Y&0\\0&0&0\end{pmatrix}
+\]
+となる。最後の零の部分は、同じ側に属する地点が異なるブロックを選んだ行や列であり、存在しない場合もある。従ってランクは足し算になる。こうして一つのカットから一つのスペクトル点が得られた。
+
+全てのスペクトル点を集めたものを\textbf{漸近スペクトル}という。ここでの「点」は関数一つを指す。序章で使ったパワースペクトル $\mathcal P_\zeta(k)$ は波数ごとに揺らぎの強さを与える量であり、両者は定義も引数も異なる。
+
+\section{どのスペクトル点でも決まる値}
+\label{sec:spec-diagonal}
+全地点で共有する番号には、すぐに答えが出る。$D_S(d)$ は $\mathbf1$ を $d$ 個直和したものだから
+\begin{equation}
+ \atgPhi_S(D_S(d))=d.
+ \label{eq:spec-diagonal}
+\end{equation}
+二地点なら第\ref{sec:matrix-spectrum}節の行列の標準形により、これだけで全ての値が決まる。二地点のスペクトル点は行列ランクただ一つである。
+
+三地点では既に事情が違う。$T=D_{\{p,q\}}(2)\otimes 1_r$ と置こう。$p|qr$ のカットランクは2、$r|pq$ のカットランクは1である。式\eqref{eq:spec-diagonal}をここに適用できないのは、$r$ では二つのブロックを区別できないからだ。
+
+\lead{テンソルランクによる上界}
+一般の $T$ を単純テンソルの和として書くのに必要な最小項数を $R(T)$ とする。$R(0)=0$ と約束する。非零の $T$ に対して
+\begin{equation}
+ R(T)=\min\{m:T\le D_S(m)\},\qquad
+ 1\le\atgPhi_S(T)\le R(T).
+ \label{eq:spec-rank-bound}
+\end{equation}
+実際、$T=\sum_{j=1}^m\bigotimes_{p\in S}u_{p,j}$ なら各地点で $e_j\mapsto u_{p,j}$ とすればよい。逆に $D_S(m)$ に局所写像を施せば、そのまま $m$ 項の表示になる。これで最初の等号が示せた。上界は単調性から従う。下界には非零成分を一つ選び、各地点で該当する座標を取り出す。得られた非零の数で一地点の出力を割ると $\mathbf1\le T$ が分かる。
+
+\section{なぜ漸近と呼ぶのか}
+\label{sec:spec-asymptotic}
+$X$ を一つ作る仕事を $n$ 回まとめて行う。入力は $Y^{\otimes n}$ とし、さらに全地点で読める幅 $m_n$ の補助番号を許す。第\ref{sec:spec-diagonal}節と同じブロック分けにより、
+\begin{equation}
+ X^{\otimes n}\le D_S(m_n)\otimes Y^{\otimes n}
+ \simeq \bigoplus_{j=1}^{m_n} Y^{\otimes n}
+ \label{eq:spec-overhead}
+\end{equation}
+が実現可能性の条件になる。右端では、各地点が同じブロック番号 $j$ を知っている。$Y$ を独立に $nm_n$ 個使えるわけではない。
+
+非零の $X,Y$ と一つのスペクトル点を固定する。両辺を評価し、二進対数を取って $n$ で割ると
+\begin{align}
+ \atgPhi_S(X)^n&\le m_n\,\atgPhi_S(Y)^n,\notag\\
+ \log_2\atgPhi_S(X)&\le\log_2\atgPhi_S(Y)+\frac{\log_2 m_n}{n}.
+ \label{eq:spec-rate}
+\end{align}
+$m_n=n^2$ なら最後の項は $2\log_2 n/n\to0$ である。$m_n=2^n$ なら常に1が残る。一般に $\log_2 m_n=o(n)$ であれば、どのスペクトル点についても $\atgPhi_S(X)\le\atgPhi_S(Y)$ が必要になる。一つの点で逆の厳密な不等式が出れば、コピー数を増やしてもこの条件では変換できない。
+
+\lead{逆向きの比較}
+原論文の命題3.1\cite{OpenAI2026ATG}から一つ結果を引用する。全てのスペクトル点で $\atgPhi_S(X)<\atgPhi_S(Y)$ が成り立つなら、ある正整数 $C$ が存在して、全ての $n\ge1$ で式\eqref{eq:spec-overhead}の $m_n$ を $C$ にできる。この十分条件では不等号が厳密であり、比較する相手は全てのスペクトル点である。第3章で調べた三つのカットだけを代入して使うことはできない。
+
+この引用から、等号を許す場合も導ける。全ての点で $\atgPhi_S(X)\le\atgPhi_S(Y)$ とし、任意の正整数 $k$ を固定する。$X^{\otimes k}$ と $D_S(2)\otimes Y^{\otimes k}$ を比較すれば、右辺の値には係数2が付き、必ず厳密な不等号になる。従って $n=kq+r$、$0\le r<k$ と分けると、$q$ 組の処理に幅 $C_k2^q$ で足りる。余りの $r$ 個は $Y$ から $\mathbf1$ を取り出し、幅 $R(X)^r$ の番号から作ればよい。
+
+必要な最小幅を $m_n^*$ とすると、固定した $k$ に対して
+\[
+ 0\le\frac{\log_2 m_n^*}{n}
+ \le\frac{\log_2 C_k+q+r\log_2 R(X)}{n}
+ \qquad(n\ge k).
+\]
+まず $n\to\infty$ とすると上極限は $1/k$ 以下になる。次に $k$ をいくらでも大きく取れるから、極限は0である。$C_k$ の増え方を知らなくてもよい理由は、この極限の順序にある。
+
+\section{一ビットに長さを与える}
+\label{sec:spec-length}
+二地点 $p,q$ の距離を $L>0$ とする。幅2のワイヤに値 $L$ を与え、独立なワイヤの積に対して値を足したい。例えば幅8は幅2のワイヤ三本分なので $3L$ になる。二地点のスペクトル点はランクだったから
+\[
+ \atgH(T)=L\log_2\operatorname{rank}T
+\]
+と置けばよい。$\log_2$ は区別できる番号の数をビット数に換算し、$L$ は一ビット当たりの長さを与える。
+
+この考えを多地点に広げる。まず $S$ 上で一つのスペクトル点と正の尺度 $a$ を選び、
+\begin{equation}
+ \atgH(T)=a\log_2\atgPhi_S(T)\quad(T\ne0),\qquad
+ \atgH(0)=-\infty
+ \label{eq:log-spectrum}
+\end{equation}
+とする。ここでの $a$ は尺度を表す定数である。式\eqref{eq:spec-product}より
+\begin{equation}
+ \atgH(X\otimes Y)=\atgH(X)+\atgH(Y),\qquad
+ \atgH(T^{\otimes n})=n\atgH(T)\quad(n\ge1).
+ \label{eq:spec-powers}
+\end{equation}
+全地点で一ビットを共有すると $\atgH(D_S(2))=a$ になる。
+
+\lead{二地点の値が満たす条件}
+$d_{\atgH}(p,q)=\atgH(D_{\{p,q\}}(2))$ と置く。第2章のワイヤの縮約により、$p,q$ と $q,r$ の二本から $p,r$ の一本を作れる。従って
+\begin{equation}
+ d_{\atgH}(p,r)\le d_{\atgH}(p,q)+d_{\atgH}(q,r).
+ \label{eq:spec-triangle}
+\end{equation}
+対称性と非負性もあり、同一点の値を0とすれば擬距離になる。「擬」が付くのは、異なる二点でも距離が0になりうるからである。例えばカットランクを使えば、同じ側にある二地点のワイヤのランクは1であり、対数を取れば0になる。正三角形の三辺を同時に長さ1にするには、一つのカットでは足りない。
+
+\section{配置を広げたときの整合性}
+\label{sec:spec-compatible}
+ここからはユークリッド平面に地点を置く。有限集合 $I$ の凸包の半周長を $\Delta(I)$ とする。線分なら長さ、一点なら0とする。$I\subseteq S$ 上のテンソル $V$ に対し、新しい各地点に一次元空間とその基底ベクトルを補ったものを $\widetilde V$ と書く。追加した地点では何の番号も読めない。そこで
+\begin{equation}
+ \atgH(\widetilde V)=\atgH(V)
+ \label{eq:spec-compatible}
+\end{equation}
+を要求する。これは異なる配置に対する評価を結び付ける条件である。
+
+\lead{平面についての定理（引用）}
+原論文の定理1.1の前半\cite{OpenAI2026ATG}によると、平面全体の有限配置にわたり、式\eqref{eq:spec-compatible}を満たし、二値ワイヤの値がユークリッド距離に一致する複素テンソルのスペクトル汎関数の系が存在する。そのような系では、全ての空でない $I\subseteq S$ について
+\begin{equation}
+ \atgH(D_I(d))=\Delta(I)\log_2 d,\qquad d\ge1 .
+ \label{eq:spec-planar}
+\end{equation}
+特に式\eqref{eq:log-spectrum}の尺度は $a=\Delta(S)$ である。一地点だけなら非零テンソルに値0を与える。ここで引用した深い部分は、平面全体にわたる系の存在と、二地点の距離から多地点の半周長が決まることである。三角不等式\eqref{eq:spec-triangle}だけからこの結論を導いたわけではない。
+
+\lead{幅が2の冪でないとき}
+二値の場合を知っていれば、幅 $d$ への拡張は自分で証明できる。$k=\lfloor n\log_2 d\rfloor$ と置く。番号の切り捨てによって
+\[
+ D_I(2^k)\le D_I(d)^{\otimes n}\le D_I(2^{k+1}).
+\]
+三つの値を $n$ で割ると
+\[
+ \frac{k}{n}\Delta(I)\le\atgH(D_I(d))
+ \le\frac{k+1}{n}\Delta(I).
+\]
+両端は同じ値に収束する。これで幅3でも、二値のワイヤを何本使うか毎回整数に丸めずに評価できる。
+
+\lead{整合するのはどの値か}
+$\Delta(I)>0$、$V\ne0$ とする。式\eqref{eq:spec-compatible}を書き下すと
+\begin{align}
+ \Delta(S)\log_2\atgPhi_S(\widetilde V)
+ &=\Delta(I)\log_2\atgPhi_I(V),\notag\\
+ \atgPhi_S(\widetilde V)
+ &=\atgPhi_I(V)^{\Delta(I)/\Delta(S)} .
+ \label{eq:spec-renorm}
+\end{align}
+単位正三角形の二頂点を $I=\{p,q\}$、全頂点を $S$ とし、$V=D_I(2)$ としよう。二地点なら $\atgPhi_I(V)=2$ である。第三頂点を補うと
+\begin{equation}
+ \atgPhi_S(\widetilde V)=2^{2/3},\qquad
+ \atgH(\widetilde V)=\tfrac32\log_2 2^{2/3}=1 .
+ \label{eq:spec-example}
+\end{equation}
+整数でないスペクトル値が現れた。ワイヤの長さは変わらず、全地点で一ビットを共有するコストが1から $3/2$ に変わったためである。
+
+ここで二地点で直和を取ってから第三頂点を補う場合と、補ってから三地点で直和を取る場合を比べる。入力を二つの $\mathbf1$ とすれば、前者は今計算したワイヤ、後者は $D_S(2)$ である。後者では第三頂点にもブロック番号が届く。この違いが、式\eqref{eq:spec-renorm}の分数冪と直和の加法性が両立する理由である。
+
+\section{直和と通常の和の上界}
+\label{sec:spec-sum}
+同じ平面配置 $S$ 上で系を一つ固定し、$\Delta=\Delta(S)>0$ と略記する。非零のテンソル $T_1,\ldots,T_m$ に対して直和の値を計算すると
+\begin{equation}
+ \atgH\left(\bigoplus_{j=1}^m T_j\right)
+ =\Delta\log_2\left(\sum_{j=1}^m 2^{\atgH(T_j)/\Delta}\right).
+ \label{eq:spec-logsum}
+\end{equation}
+各項の値が同じ $h$ なら、右辺は $h+\Delta\log_2 m$ である。$h$ を $m$ 倍するのは独立に積を取るときだった。
+
+値が異なるときは $h_*=\max_j\atgH(T_j)$ と置く。対数の中に最大項が少なくとも一つあり、どの項もその値以下だから
+\begin{equation}
+ h_*\le\atgH\left(\bigoplus_jT_j\right)
+ \le h_*+\Delta\log_2 m .
+ \label{eq:spec-block-bound}
+\end{equation}
+さらに各 $T_j$ の出力空間が共通なら、第\ref{sec:sum}節のブロックを足す写像により
+\begin{equation}
+ \atgH\left(\sum_j T_j\right)
+ \le\atgH\left(\bigoplus_jT_j\right)
+ \le\max_j\atgH(T_j)+\Delta\log_2 m .
+ \label{eq:spec-sum}
+\end{equation}
+和の値には同じ下界は付かない。$T_1=T,\ T_2=-T$ では和が零になり、左端は $-\infty$ になるからである。零の項が混じる場合も $2^{-\infty}=0$ と読めばよい。
+
+例えば単位正三角形で幅2と幅4のワイヤを一つずつ直和すると、値は $\tfrac32\log_2(2^{2/3}+2^{4/3})$ となる。二本を同じ辺に置いても、三地点で直和を取った以上、第三頂点はどちらのワイヤかを区別できる。二地点だけで作った幅6のワイヤとの違いを確認してほしい。
+
+\section{一つの系から全ての系へ}
+\label{sec:spec-sup}
+配置とテンソルを固定する。第\ref{sec:spec-compatible}節の条件を満たす平面全体の系にわたって
+\begin{equation}
+ \atgP(T)=\sup_{\atgH}\atgH(T)
+ \label{eq:spec-sup}
+\end{equation}
+と定める。非零なら式\eqref{eq:spec-rank-bound}より $0\le\atgP(T)\le\Delta(S)\log_2 R(T)$ である。ここでの上限は、地点を動かして取るものではない。
+
+まず共有添字の積 $Y=\bigotimes_\alpha D_{I_\alpha}(d_\alpha)$ については、式\eqref{eq:spec-planar}と積の加法性により、どの系でも
+\begin{equation}
+ \atgH(Y)=\sum_\alpha\Delta(I_\alpha)\log_2 d_\alpha
+ =W(Y),\qquad \atgP(Y)=W(Y).
+ \label{eq:spec-W}
+\end{equation}
+これで第1章の半周長の計算が、一般のテンソルにも定義された評価とどうつながるかが分かった。
+
+一般の $T,U$ については上限を取る順序に気を付ける。どの系にも $\atgH(T)+\atgH(U)\le\atgP(T)+\atgP(U)$ が成り立つので
+\begin{equation}
+ \atgP(T\otimes U)\le\atgP(T)+\atgP(U),\qquad
+ \atgP(T^{\otimes n})=n\atgP(T)\quad(n\ge1).
+ \label{eq:spec-sup-product}
+\end{equation}
+最初の式を等号にするには、両方の上限に同時に近づけることが必要である。二番目では同じ $T$ の値を $n$ 倍するだけなので、この問題は起きない。片方が式\eqref{eq:spec-W}の $Y$ なら、$\atgH(Y)$ は一定だから、やはり等号が成り立つ。
+
+\lead{第3章の上界を導く}
+式\eqref{eq:spec-block-bound}の右辺で各 $\atgH(T_j)$ を $\atgP(T_j)$ に置き換えてから、左辺の直和の値について上限を取る。従って
+\begin{equation}
+ \atgP\left(\sum_j T_j\right)
+ \le\atgP\left(\bigoplus_j T_j\right)
+ \le\max_j\atgP(T_j)+\Delta(S)\log_2 m .
+ \label{eq:spec-final}
+\end{equation}
+$m=3$ が式\eqref{eq:cut-direct-bound}である。特に第\ref{sec:cut-gap}節の三つのワイヤの値は全ての系で等しいので、直和の値は上界に一致する。通常の和 $U$ に移る段階で不等号が残る。
+
+\lead{誤差がない場合の一コピー当たりの下界}
+共有添字の積 $Y$ を $n$ 個、$m_n$ 項の和で正確に作れたとする。各項 $T_j$ がワイヤの積 $Z_j$ の制限なら、
+\begin{equation}
+ nW(Y)\le\max_{1\le j\le m_n}W(Z_j)+\Delta(S)\log_2 m_n .
+ \label{eq:spec-exact}
+\end{equation}
+ここで $S$ は出力の地点集合である。補助地点があれば、各項の出力に残る自明な因子を取り除いてから直和を取ればよい。$m_n=2^{o(n)}$ なら、少なくとも一項は一コピー当たり $W(Y)-o(1)$ 以上を負担する。次の課題は、左辺のテンソルを近似したときにもこの結論が残るかどうかである。
+
+\section{Leanによる形式証明}
+\label{sec:lean-four}
+\texttt{Spectrum.lean} では、スペクトル点で評価した後の実数の計算を切り出した。正の入力 $x$ に対し
+\[
+ \operatorname{score}(\delta,x)=
+ \delta\,\frac{\ln x}{\ln 2}
+\]
+と置く。Lean の \texttt{Real.log} は自然対数なので分母が要る。\texttt{score\_mul} と \texttt{score\_pow} は式\eqref{eq:spec-powers}の対数の計算に対応する。
+
+\texttt{score\_sum\_bound} では、有限集合の各元 $i$ に実数 $f_i$ を割り当て、$0<z\le\sum_i f_i$、$f_i\le M$、$M>0$、$\delta\ge0$ を仮定する。要素数を $m$ とすると、結論は
+\[
+ \operatorname{score}(\delta,z)\le
+ \operatorname{score}(\delta,M)+\operatorname{score}(\delta,m)
+\]
+である。式\eqref{eq:spec-sum}の和が非零のとき、$z=\atgPhi_S(\sum_jT_j)$、$f_i=\atgPhi_S(T_i)$、$M=\max_i f_i$ を代入すればよい。$z=0$ の場合は本文の $-\infty$ の規約で別に扱う。この形式証明は、和から直和への評価の不等式を仮定した後の部分を検査している。
+
+\section{演習問題と略解}
+\label{sec:ex-four}
+\begin{enumerate}
+\item 三地点で $D_S(2)\oplus D_S(3)$ と $D_S(2)\otimes D_S(3)$ のスペクトル値を求めよ。単位正三角形ではそれぞれの $\atgH$ はいくつか。
+\item 一つのスペクトル点で $\atgPhi_S(X)=3$、$\atgPhi_S(Y)=2$ とする。式\eqref{eq:spec-overhead}が成立するのに必要な $m_n$ の下界を求めよ。
+\item 単位正三角形の一辺に幅8のワイヤを置く。第三頂点に自明な因子を補ったとき、平面上で整合する系の $\atgPhi_S$ を求めよ。第三頂点をその辺の中点に移すとどうなるか。
+\item 非零の $T$ を $m$ 個直和したとき、$\atgP$ の値を $\atgP(T)$ で表せ。上限を達成する系の存在は必要か。
+\item 単位正三角形で $Y=D_S(2)$ とする。$Y^{\otimes 100}$ を高々16項の和で正確に作るとき、式\eqref{eq:spec-exact}から一項のワイヤの総コストにどんな下界が付くか。
+\end{enumerate}
+
+\lead{1}
+値は順に $2+3=5$、$2\cdot3=6$。対数を取ると $\tfrac32\log_2 5$ と $\tfrac32\log_2 6$ になる。
+
+\lead{2}
+$3^n\le m_n2^n$ より $m_n\ge\lceil(3/2)^n\rceil$。補助番号に必要なビット数は少なくとも $n\log_2(3/2)$ である。
+
+\lead{3}
+式\eqref{eq:spec-renorm}より $8^{2/3}=4$。中点に移すと凸包は長さ1の線分で、$8^{1/1}=8$ になる。どちらも $\atgH=3$ である。
+
+\lead{4}
+式\eqref{eq:spec-logsum}で各項を $T$ とすれば $\atgH(T)+\Delta(S)\log_2 m$ になる。第二項は系によらないので、上限は $\atgP(T)+\Delta(S)\log_2 m$ である。最大値の存在は使わない。
+
+\lead{5}
+少なくとも一項のコストは $100\cdot(3/2)-(3/2)\log_2 16=144$ 以上である。この評価は全ての項に144以上を要求するものではない。
+
+\lead{次章へ}
+式\eqref{eq:spec-exact}では目標と出力が等しいことを使った。例えば行列の一成分が $2^{-20}$ だけ違う場合と、$2^{20}$ だけ違う場合を考えよう。絶対値では前者が小さい。ところが $2^{20}$ を法として整数の差を調べると、後者は見えなくなる。次章ではこの二種類の誤差を同じ等式に書き込む。

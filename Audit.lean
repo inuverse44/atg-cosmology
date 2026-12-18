@@ -2,6 +2,10 @@ import AtgCosmology
 import SharedIndex
 import Restriction
 import CutRank
+import Spectrum
+#print axioms AtgCosmology.score_mul
+#print axioms AtgCosmology.score_pow
+#print axioms AtgCosmology.score_sum_bound
 #print axioms AtgCosmology.rank_mono_make
 #print axioms AtgCosmology.diag_cut_rank
 #print axioms AtgCosmology.cw_cut_rank
