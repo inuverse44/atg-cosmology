@@ -7,7 +7,7 @@ namespace AtgCosmology
 variable {K : Type*} [Field K]
 variable {m n p q r s : Nat}
 
-def CanMake (T : Matrix (Fin m) (Fin n) K)
+@[expose] def CanMake (T : Matrix (Fin m) (Fin n) K)
     (U : Matrix (Fin p) (Fin q) K) : Prop :=
   ∃ (A : Matrix (Fin p) (Fin m) K) (B : Matrix (Fin q) (Fin n) K),
     U = A * T * B.transpose

@@ -1,0 +1,252 @@
+\chapter{行列化が見抜くもの、見落とすもの}
+\label{ch:cut}
+三人が一つずつ番号を持っている。二人に同じ部屋で相談することを許し、残る一人との間で何通りの番号を共有できるかを調べよう。一人になる役を順に交代すれば、三人の間の情報の共有の仕方は分かるだろうか。
+
+この問いには、二人を一組にするたびに、もとの問題にあった制約を一つ外しているという落とし穴がある。本章ではまず、この簡略化が役に立つ例を計算する。次に、三通りの検査を全て通り抜ける例を作る。
+
+\section{三つの添字を行と列に分ける}
+\label{sec:flatten}
+三地点 $p,q,r$ の基底を固定し、テンソル $T$ の成分を $T_{ijk}$ と書く。
+$i$ を行番号に、組 $(j,k)$ を列番号にする。各番号が1と2を走るとき、得られる行列は
+\begin{equation}
+ M_{p|qr}(T)=
+ \begin{pmatrix}
+ T_{111}&T_{112}&T_{121}&T_{122}\\
+ T_{211}&T_{212}&T_{221}&T_{222}
+ \end{pmatrix}.
+ \label{eq:flat}
+\end{equation}
+この操作を\textbf{行列化}という。第1章で使った切片 $T_{i,:,:}$ を一枚ずつ横一列に並べたものが各行である。成分の和は一度も取っていない。列の順序さえ記録すれば元に戻せる。
+
+例えば $Y=D_{\{p,q,r\}}(2)$ では、三つの番号が全て一致するときだけ成分が1になる。従って
+\begin{equation}
+ M_{p|qr}(Y)=
+ \begin{pmatrix}1&0&0&0\\0&0&0&1\end{pmatrix}.
+ \label{eq:diag-flat}
+\end{equation}
+行は二本とも必要である。一方、$q,r$ の間だけにワイヤを置き、$p$ には一定のベクトル $e_1$ を置くと、
+\[
+ Z=e_1\otimes D_{\{q,r\}}(2),\qquad
+ M_{p|qr}(Z)=\begin{pmatrix}1&0&0&1\\0&0&0&0\end{pmatrix}.
+\]
+今度は一行で足りる。二つのテンソルで非零成分の個数は同じである。違いは、その二成分を地点 $p$ の番号で区別できるかどうかにある。
+
+\lead{定義3.1}
+有限な地点集合 $S$ を空でない二組 $A$ と $\bar A=S\setminus A$ に分けることを\textbf{カット}という。$A$ 側の全添字を行に、$\bar A$ 側の全添字を列にまとめ、
+\begin{equation}
+ r_A(T)=\operatorname{rank}M_{A|\bar A}(T)
+ \label{eq:cut-rank}
+\end{equation}
+をこのカットの\textbf{カットランク}と呼ぶ。添字の並べ替えは行または列の置換であり、両側の交換は転置である。従って $r_A=r_{\bar A}$ であり、三地点で調べるべきカットは三つである。集合が一点のときは $r_{\{p\}}$ を $r_p$ と略記する。
+
+\section{ランクが数えるもの}
+\label{sec:cut-terms}
+二組の空間をそれぞれ $V_A=\bigotimes_{p\in A}V_p$ と $V_{\bar A}$ と書く。カットランクが $s$ であることは、
+\begin{equation}
+ T=\sum_{\alpha=1}^s u_\alpha\otimes v_\alpha,\qquad
+ u_\alpha\in V_A,\quad v_\alpha\in V_{\bar A}
+ \label{eq:cut-sum}
+\end{equation}
+と書けて、これより少ない項では書けないことを意味する。
+
+実際、一項 $u_\alpha\otimes v_\alpha$ の行列は $u_\alpha v_\alpha^{\mathsf T}$ で、その各列は $u_\alpha$ の定数倍である。従って $s$ 項の和の列空間の次元は高々 $s$。逆にランクが $s$ なら、列空間の基底 $u_1,\ldots,u_s$ を選び、第 $J$ 列を $\sum_\alpha (v_\alpha)_J u_\alpha$ と展開する。全ての列を並べれば式\eqref{eq:cut-sum}を得る。零行列では空の和を使う。
+
+二組をそれぞれ一地点とみなせば、共有した番号 $\alpha$ から一方で $u_\alpha$、他方で $v_\alpha$ を出力すればよい。ここで $A=\{p\}$ のとき、$v_\alpha$ は $q,r$ の二地点にまたがる任意のベクトルである。例えば $v_1=D_{\{q,r\}}(2)$ と選んでもよい。二地点が別々に操作する場合には、この $v_1$ を作ること自体が一つの課題だった。
+
+\section{制限でカットランクは増えない}
+\label{sec:cut-mono}
+\lead{命題3.1}
+$X\le Y$ ならば、どのカットについても $r_A(X)\le r_A(Y)$ である。
+
+\lead{証明}
+式\eqref{eq:restriction}の局所写像をカットの両側でまとめて
+$L=\bigotimes_{p\in A}A_p$、$R=\bigotimes_{p\in\bar A}A_p$ とする。
+行列化した二つの行列を $M_X,M_Y$ と書けば、式\eqref{eq:two-sites}より
+\begin{equation}
+ M_X=L M_Y R^{\mathsf T},\qquad
+ \operatorname{rank} M_X
+ \le \operatorname{rank}(L M_Y)
+ \le \operatorname{rank} M_Y .
+ \label{eq:cut-mono}
+\end{equation}
+右から掛けると元の列の線形結合ができる。左から掛けると列空間を線形写像で送った像ができる。どちらも次元は増えない。\hfill$\square$
+
+基底変換なら逆方向にも同じ議論ができる。従って式\eqref{eq:cut-rank}は基底によらない。第\ref{sec:flatten}節では $r_p(Y)=2>1=r_p(Z)$ だったから、$Y\le Z$ は成立しない。このように、不可能性を証明するには一つでも不等式が破れればよい。
+
+\lead{何本のワイヤがカットを横切るか}
+一本のワイヤ $D_{\{p,q\}}(d)$ の両端が別の組にあれば、行列化は単位行列でランクは $d$。同じ組にあれば、他方に一次元の因子を補うと一列または一行になり、ランクは1である。一般の共有添字 $D_I(d)$ でも、$I$ が両側にまたがれば、各側で全番号が等しい行と列を抜き出した部分が単位行列となり、残りはゼロになる。
+
+地点ごとのテンソル積を行列化すると、行と列の置換を除いて行列のクロネッカー積になる。各行列を可逆な行・列操作で単位行列と零のブロックに直せば、積のランクは二つのランクの積だと分かる。従って
+\begin{equation}
+ \log_2 r_A\left(\bigotimes_\alpha D_{I_\alpha}(d_\alpha)\right)
+ =\sum_{\substack{\alpha:\ I_\alpha\cap A\ne\varnothing\\
+                         I_\alpha\cap\bar A\ne\varnothing}}\log_2 d_\alpha .
+ \label{eq:cut-bits}
+\end{equation}
+例えば $p,q$ 間に幅2、$q,r$ 間に幅3のワイヤを置くと、$(r_p,r_q,r_r)=(2,6,3)$ となる。中央の地点だけが二つの番号を同時に読める。
+
+\section{特異値と小さな誤差}
+\label{sec:cut-svd}
+ここでは体を $\mathbb C$ とし、各空間に内積を入れて正規直交基底を使う。行列 $M$ の共役転置を $M^\dagger$ と書く。$MM^\dagger$ の固有値の非負の平方根を大きい順に並べたものが特異値である。行数が列数より多い場合は余分な零を除く。正の特異値の個数がランクになるのは、
+\[
+ x^\dagger MM^\dagger x=\|M^\dagger x\|^2
+\]
+より $MM^\dagger$ と $M^\dagger$ の核が一致するからである。
+
+例えば実数 $\epsilon$ に対して
+\begin{equation}
+ M_\epsilon=\begin{pmatrix}1&0\\0&\epsilon\end{pmatrix},\qquad
+ M_\epsilon M_\epsilon^\dagger=
+ \begin{pmatrix}1&0\\0&|\epsilon|^2\end{pmatrix}.
+ \label{eq:epsilon-rank}
+\end{equation}
+$0<|\epsilon|<1$ なら特異値は $1,|\epsilon|$ である。$\epsilon$ がいくら小さくてもランクは2だが、右下を捨てればランク1の行列が得られる。このときの誤差を全成分の二乗和の平方根で測ると $|\epsilon|$ である。一般にも
+\begin{equation}
+ \|M\|_F^2=\sum_{i,j}|M_{ij}|^2
+ =\operatorname{tr}(MM^\dagger)=\sum_\alpha\sigma_\alpha^2
+ \label{eq:cut-frob}
+\end{equation}
+が成り立つ。これをフロベニウスノルムの二乗という。行列化の仕方を変えても、左辺は同じ成分を並べ直しただけなので変わらない。
+
+特異値を比較するときには使った内積に注意しよう。式\eqref{eq:epsilon-rank}は $\epsilon\ne0$ なら可逆な行操作で単位行列に戻る。一般の可逆な局所写像でも特異値は変わりうる。従って特異値が違うという理由だけで、制限の可否を判定することはできない。
+
+\section{全てのカットでランクが一致する例}
+\label{sec:cw}
+ここからは原論文\cite[第1.2節、3頁]{OpenAI2026ATG}の比較を追う。単位正三角形の頂点を $p,q,r$ とし、各地点に同じ次元 $d\ge2$ の空間を置く。積の順は常に $p,q,r$ とする。
+\begin{align}
+ Y&=\sum_{j=1}^d e_j\otimes e_j\otimes e_j ,
+ \label{eq:cut-y}\\
+ U&=\sum_{j=2}^d\bigl(
+ e_1\otimes e_j\otimes e_j+
+ e_j\otimes e_1\otimes e_j+
+ e_j\otimes e_j\otimes e_1\bigr).
+ \label{eq:cut-u}
+\end{align}
+$Y$ では全員が同じ番号を持つ。$U$ では一人だけが1を持ち、残りの二人が2以上の同じ番号を持つ。1を持つ人は三通りあり、それらを足している。$d\ge3$ の $U$ を little Coppersmith--Winograd テンソルと呼ぶ。
+
+まず $d=3$ とし、列を $11,12,13,21,22,23,31,32,33$ の順に取ろう。例えば第2行は $i=2$ なので、$(j,k)=(1,2),(2,1)$ の二か所に1が入る。
+\begin{equation}
+ M_{p|qr}(U)=
+ \left(\begin{array}{ccc|ccc|ccc}
+ 0&0&0&0&1&0&0&0&1\\
+ 0&1&0&1&0&0&0&0&0\\
+ 0&0&1&0&0&0&1&0&0
+ \end{array}\right).
+ \label{eq:cw-matrix}
+\end{equation}
+列 $22,12,13$ をこの順に抜き出すと単位行列になる。従ってランクは少なくとも3で、行数も3だからちょうど3である。
+
+\lead{命題3.2}
+任意の体上で、式\eqref{eq:cut-y}、\eqref{eq:cut-u}の両テンソルは、三つのカット全てでランク $d$ を持つ。
+
+\lead{証明}
+$Y$ では列 $(j,j)$ を $j=1,\ldots,d$ の順に取る。$U$ では
+\begin{equation}
+ (2,2),\ (1,2),\ (1,3),\ldots,(1,d)
+ \label{eq:cw-columns}
+\end{equation}
+を取る。最初の列は $i=1$ でだけ1となり、以降の列 $(1,j)$ は $i=j$ でだけ1となる。どちらも $d$ 次の単位行列が得られる。両テンソルは地点の置換に対して対称だから、他のカットでも同じ証明が通る。\hfill$\square$
+
+複素数に戻り、表示した基底を正規直交基底とする。$U$ の異なる行で1の位置が重なることはない。第1行には $d-1$ 個、残る各行には2個の1がある。行どうしの内積を取ると
+\begin{equation}
+ M_Y M_Y^\dagger=I_d,\qquad
+ M_U M_U^\dagger=\operatorname{diag}(d-1,2,\ldots,2).
+ \label{eq:cw-gram}
+\end{equation}
+特に $d=3$ では、$U$ を $\sqrt2$ で割るだけで、全てのカットの特異値が $Y$ と同じ $(1,1,1)$ になる。この定数倍は一地点の可逆な写像で実現できる。
+
+\section{切片を行列のまま調べる}
+\label{sec:slice-obstruction}
+$d=3$ で $Y$ と $U$ は互いに変換できるだろうか。行列化の各行をもう一度正方行列に戻してみよう。地点 $p$ に線形汎関数 $\ell$ を作用させ、$\ell(e_1)=x,\ell(e_2)=y,\ell(e_3)=z$ とする。残る二地点の係数行列はそれぞれ
+\begin{equation}
+ S_Y(\ell)=\begin{pmatrix}x&0&0\\0&y&0\\0&0&z\end{pmatrix},
+ \qquad
+ S_U(\ell)=\begin{pmatrix}0&y&z\\y&x&0\\z&0&x\end{pmatrix}.
+ \label{eq:cut-slices}
+\end{equation}
+$Y$ なら $(x,y,z)=(1,0,0)$ でランク1になる。$U$ ではどうか。ランクが高々1なら二次小行列式は全てゼロである。右下の二行二列から $x^2=0$、第1行・列と第2行・列から $-y^2=0$、同様に第1行・列と第3行・列から $-z^2=0$ を得る。従って零行列しか残らない。
+
+この差が制限を妨げる理由を確かめよう。もし $X=(A\otimes B\otimes C)T$ で、出力の三つのカットランクが全て3なら、式\eqref{eq:cut-mono}の左端の因子から $3=r_p(X)\le\operatorname{rank}A$ である。$B,C$ についても同様だから、三つの $3\times3$ 行列は全て可逆である。ところが
+\begin{equation}
+ S_X(\ell)=B\,S_T(\ell\circ A)\,C^{\mathsf T}
+ \label{eq:slice-action}
+\end{equation}
+であり、$\ell\circ A$ は全ての線形汎関数を走り、左右の可逆行列はランクを保つ。従ってランク1の切片の有無は一致するはずである。矛盾により $Y\le U$ も $U\le Y$ も成立しない。
+
+行列化した配列には切片を復元する情報が残っていた。ランクや特異値だけを記録したときに、各行が二地点の積に分かれるかどうかが分からなくなったのである。
+
+\section{単位正三角形でのコストの差}
+\label{sec:cut-gap}
+次に $d$ を大きくしてみよう。ここだけは次章で扱う原論文の結果を先に使う。平面上での幾何学的コストを $\atgP$ と書く。共有添字の積に対しては $\atgP(Y)=W(Y)$ であり、制限で値は増えない。また同じ配置 $S$ にある三つのテンソルの直和には
+\begin{equation}
+ \atgP(T_1\oplus T_2\oplus T_3)
+ \le\max_i\atgP(T_i)+\Delta(S)\log_2 3
+ \label{eq:cut-direct-bound}
+\end{equation}
+という上界がある。ここではこの三性質を仮定して計算する。
+
+式\eqref{eq:cut-u}の三種類の項を、固定される地点ごとに足し合わせる。例えば第一の和は
+\[
+ T_1=e_1\otimes\sum_{j=2}^d e_j\otimes e_j
+\]
+である。使う基底を $e_2,\ldots,e_d$ に取り直せば、これは $q,r$ 間の幅 $d-1$ のワイヤに固定ベクトルを添えたものである。部分空間への埋め込みと座標の射影で両方向に制限できるから、コストは $\log_2(d-1)$ である。他の二つも同じ値を持つ。
+
+三本を同時に使う積と、三通りの寄与を足す和を区別しよう。第\ref{sec:sum}節で見たように、直和の各ブロックを共通の空間に写せば
+$U=T_1+T_2+T_3\le T_1\oplus T_2\oplus T_3$ となる。
+単位正三角形の半周長は $3/2$ なので
+\begin{align}
+ \atgP(Y)&=\tfrac32\log_2 d,\notag\\
+ \atgP(U)&\le \log_2(d-1)+\tfrac32\log_2 3 .
+ \label{eq:cut-cost}
+\end{align}
+例えば $d=64$ では前者は9、後者の上界は約8.355である。さらに
+\[
+ \atgP(Y)-\atgP(U)
+ \ge \tfrac12\log_2 d-\tfrac32\log_2 3+\log_2\frac{d}{d-1}
+\]
+の右辺は無限大に発散する。カットランクを三つとも指定しても、コストの差には次元によらない上限さえ付けられない。
+
+$d=3$ では式\eqref{eq:cut-cost}の上界は $\atgP(Y)$ より大きい。従って前節の変換不可能性と、この節で大きな $d$ について示したコストの差は、別々の結論である。
+
+\section{Leanによる形式証明}
+\label{sec:lean-three}
+\texttt{CutRank.lean} では、まず第2章の \texttt{CanMake T U}、すなわち入力 $T$ から出力 $U$ が作れるという仮定を使う。式\eqref{eq:cut-mono}の二つの不等式をつなぐ証明は次の二行である。
+\begin{Verbatim}[fontsize=\small,commandchars=\\\{\}]
+  obtain \ensuremath{\langle}A, B, rfl\ensuremath{\rangle} := h
+  exact (Matrix.rank_mul_le_left _ _).trans (Matrix.rank_mul_le_right _ _)
+\end{Verbatim}
+一行目で出力を $ATB^{\mathsf T}$ に置き換える。二行目の \texttt{left} は積の左因子のランクで上から抑えることを表す。次の \texttt{right} で $AT$ の右因子 $T$ まで戻る。
+
+\texttt{diag\_cut\_rank} と \texttt{cw\_cut\_rank} では番号の集合に任意の有限型を使った。後者では番号1の役を $a$、番号2の役を $b\ne a$ が担う。式\eqref{eq:cw-columns}の列を選ぶ関数は
+\begin{Verbatim}[fontsize=\small]
+  fun j => if j = a then (b, b) else (a, j)
+\end{Verbatim}
+である。抜き出した行列が単位行列に等しいことを成分ごとに示す。ここで形式化したのは一つのカットの係数行列についての主張である。地点の置換、特異値、切片による判定は紙上で扱い、幾何学的コストの性質は原論文から引用した。
+
+\section{演習問題と略解}
+\label{sec:ex-three}
+\begin{enumerate}
+\item 第\ref{sec:flatten}節の $Z$ を $q|pr$ で行列化し、三つのカットランクを答えよ。
+\item 三辺 $pq,qr,rp$ にそれぞれ幅 $a,b,c$ のワイヤを置き、積を取る。三つのカットランクから $a$ を復元せよ。どのカットでもランク2となる整数幅の組はあるか。
+\item 式\eqref{eq:cw-gram}から $\|U\|_F^2$ を計算し、成分を直接数えた結果と照合せよ。
+\item 式\eqref{eq:cut-slices}の議論を $d=2$ に適用すると何が変わるか。
+\item 式\eqref{eq:cut-cost}だけから $\atgP(Y)>\atgP(U)$ が従う最小の整数 $d\ge2$ を求めよ。
+\end{enumerate}
+
+\lead{1}
+列を $11,12,21,22$ の順に取ると $M_{q|pr}(Z)=(I_2\ \ 0)$ となる。$q,r$ の対称性より答えは $(1,2,2)$。
+
+\lead{2}
+式\eqref{eq:cut-bits}より $(r_p,r_q,r_r)=(ac,ab,bc)$。従って $a=\sqrt{r_p r_q/r_r}$ である。全て2なら $a=\sqrt2$ となり、整数幅では実現できない。
+
+\lead{3}
+対角和は $(d-1)+2(d-1)=3(d-1)$。番号1を置く三通りと残りの共通番号の $d-1$ 通りを掛けた数に等しい。
+
+\lead{4}
+$S_U$ は左上の二行二列だけになる。$y=0$、$x=1$ でランク1となる。従ってランク1の切片の有無だけでは区別できない。
+
+\lead{5}
+必要な比較は $d^3>27(d-1)^2$。$d=2,3$ では成立せず、実数 $t>3$ で $t^3/(t-1)^2$ の導関数は $t^2(t-3)/(t-1)^3>0$ である。$24^3=13824<14283=27\cdot23^2$、$25^3=15625>15552=27\cdot24^2$ より答えは25。
+
+\lead{次章へ}
+カットランクには、制限で増えず、積で掛け合わされるという便利な性質があった。次章では直和に対する加法性も加え、この三性質を持つ関数を考える。式\eqref{eq:cut-direct-bound}に $\log_2 3$ が現れた理由もそこで分かる。

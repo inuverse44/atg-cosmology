@@ -1,6 +1,10 @@
 import AtgCosmology
 import SharedIndex
 import Restriction
+import CutRank
+#print axioms AtgCosmology.rank_mono_make
+#print axioms AtgCosmology.diag_cut_rank
+#print axioms AtgCosmology.cw_cut_rank
 #print axioms AtgCosmology.make_refl
 #print axioms AtgCosmology.make_trans
 #print axioms AtgCosmology.no_split_match
