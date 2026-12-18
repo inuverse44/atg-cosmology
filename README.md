@@ -22,6 +22,10 @@ ATGを初めて学ぶ読者のための日本語教科書と Lean 4 による証
 
 このモデルの仮定には、時刻と重みの固定が含まれます。一般の宇宙論的相関関数への算術的下界の適用は研究課題です。新たな接続を定理として掲載する際は、仮定を明記し Lean 証明を添えます。
 
+## 参考文献
+
+本文と設計書で [BibTeX の文献データ](tex/references.bib) を共有します。原稿では `\cite[第3.1節]{OpenAI2026ATG}` のように引用します。下記の latexmk コマンドで BibTeX も実行され、各 PDF の巻末には、その原稿で引用した文献が引用順に並びます。
+
 ## 再現手順
 
 Elan と Python 3 を用意し、リポジトリ直下で実行します。Lean と Mathlib は v4.35.0 に固定しています。
@@ -33,7 +37,7 @@ bash check.sh
 
 [公理の確認](Audit.lean)では12定理の依存先を表示します。検査スクリプトは propext、Classical.choice、Quot.sound 以外の公理を検出すると失敗します。
 
-日本語の組版には LuaLaTeX、LuaTeX-ja、latexmk を使います。
+組版には LuaLaTeX、LuaTeX-ja、BibTeX、latexmk を使います。
 
 ```sh
 mkdir -p tmp/tex-cache output

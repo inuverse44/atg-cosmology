@@ -28,7 +28,7 @@
 本書では最初の問いを次のように絞り込む。\textbf{複数のモードが一緒に現れる規則を、いくつの独立な添字を使って表せるか。さらに、近似を許すと、その表現をどこまで簡単にできるか。}
 
 \section{ハッブル半径と二点関数}
-膨張する宇宙で波長が伸びること自体は、インフレーションに特有の現象ではない。インフレーションの特徴は、膨張が加速するとき、波長がハッブル半径 $H^{-1}$ に比べて長くなっていくことにある。自然単位系 $c=\hbar=1$ で、$H=\dot a/a$ とすると
+膨張する宇宙で波長が伸びること自体は、インフレーションに特有の現象ではない。インフレーションの特徴は、膨張が加速するとき、波長がハッブル半径 $H^{-1}$ に比べて長くなっていくことにある\cite{Baumann2009}。自然単位系 $c=\hbar=1$ で、$H=\dot a/a$ とすると
 \[
  \frac{\lambda_{\mathrm{phys}}}{H^{-1}}
  =\frac{2\pi}{k}aH=\frac{2\pi}{k}\dot a,\qquad
@@ -40,7 +40,7 @@
 単一の正準スカラー場によるインフレーションでは、十分短い波長の量子揺らぎに初期状態を与え、それぞれのモードの運動方程式を解く。第15章では、この計算から原始揺らぎの強さを導く。いまはその結果をどう記録するかに注目しよう。
 
 \lead{二点関数が同じなら、何が同じか}
-一様密度面の曲率摂動を $\zeta$ と書く。密度が同じになるよう時刻を選んでも、空間の幾何には場所による違いが残る。$\zeta$ はその違いを記述するスカラー量である。ある時刻を固定して
+一様密度面の曲率摂動を $\zeta$ と書く\cite[第7節]{MalikWands2009}。密度が同じになるよう時刻を選んでも、空間の幾何には場所による違いが残る。$\zeta$ はその違いを記述するスカラー量である。ある時刻を固定して
 \begin{equation}
  \zeta(\bx)=\int\frac{d^3k}{(2\pi)^3}\,\zeta_{\bk}\,e^{i\bk\cdot\bx}
 \end{equation}
@@ -77,7 +77,7 @@ $\mathcal P_\zeta$ が一定なら、波数が $k$ から $2k$ までの帯域�
  &\qquad=(2\pi)^3\delta^{(3)}(\bk_1+\bk_2+\bk_3)
  B_\zeta(\bk_1,\bk_2,\bk_3).
 \end{aligned}\end{equation}
-残った振幅 $B_\zeta$ をバイスペクトルという。三角形が閉じても、振幅がゼロなら相関は現れない。
+残った振幅 $B_\zeta$ をバイスペクトルという\cite[第4.1節]{Maldacena2003}。三角形が閉じても、振幅がゼロなら相関は現れない。
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[>=Stealth,scale=.95]
@@ -163,7 +163,7 @@ $8$ は実数の絶対値では $8$ だが、2進絶対値では $|8|_2=2^{-3}$ 
 と分ける。例えば一成分の差が $8+1/8$ なら、$8$ に可除性を、$1/8$ に通常の絶対値での小ささを受け持たせられる。テンソル全体では、後者を全成分の絶対値の二乗和の平方根、すなわちFrobeniusノルムで測る。
 
 \lead{正三角形での下界を先取りする}
-原論文の系1.2を先ほどの単位正三角形に限って読もう。
+原論文\cite{OpenAI2026ATG}の系1.2を先ほどの単位正三角形に限って読もう。
 $Y=D_{\{p,q,r\}}(2)$ とし、独立な $n$ ビットを共有する目標を
 \begin{equation}
  Y^{\otimes n}=Z_n+E_{\mathrm{mod},n}+E_{\mathrm{F},n}
@@ -228,7 +228,6 @@ $Y=e_0^{\otimes3}+e_1^{\otimes3}$ とする。$Y^{\otimes n}$ の非零成分を
 \textbf{略解}\quad 各コピーで三地点が共有する値を二通りから選ぶので、値1の成分が $2^n$ 個ある。したがってノルムは $2^{n/2}$ である。絶対誤差が一定でも、相対誤差はゼロへ近づき得る。
 
 \section{文献案内}
-{\small
-膨張と量子揺らぎは D. Baumann, \href{https://arxiv.org/abs/0907.5424}{\emph{TASI Lectures on Inflation}}、曲率摂動の規約は K. A. Malik と D. Wands, \href{https://arxiv.org/abs/0809.4944}{\emph{Cosmological perturbations}} 第7節を参照。三点関数の計算例には J. Maldacena, \href{https://arxiv.org/abs/astro-ph/0210603}{\emph{Non-Gaussian features of primordial fluctuations in single field inflation}} 第4節がある。
+膨張と量子揺らぎの関係を復習するには Baumann の講義録\cite{Baumann2009}、曲率摂動の符号を確認するには Malik と Wands の第7節\cite{MalikWands2009}が役立つ。Fourier 展開から揺らぎの統計に進む読者には Lyth と Liddle の第6章\cite{LythLiddle2009}を勧める。三点関数の振幅を具体的に計算する例は Maldacena の第4.1節\cite{Maldacena2003}にある。
 
-共有添字と二誤差下界は OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{\emph{Arithmetic tensor geometry}} の第1節、特に定理1.1と系1.2による。二点格子の計算は、本書で選択則と共有添字を比較するための例である。}
+共有添字と二誤差下界は文献\cite[定理1.1、系1.2]{OpenAI2026ATG}による。二点格子の計算は、本書で選択則と共有添字を比較するための例である。

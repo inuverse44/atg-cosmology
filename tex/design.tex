@@ -9,7 +9,7 @@
 \usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
 \setlength{\parskip}{0.4em}
 \title{『算術的テンソル幾何学』教科書設計案\\\large 一般相対論・宇宙論的摂動論との対話}
-\author{設計草案 v0.16}
+\author{設計草案 v0.17}
 \date{2026年12月16日}
 \begin{document}
 \maketitle
@@ -181,9 +181,9 @@ E_{\mathrm{mod},n}\in 2^{q_n}\mathbb Z.
 \input{tex/lean-section}
 \clearpage
 \section{TeXの設計}
-本文はLuaLaTeXと\texttt{ltjsbook}、設計書は\texttt{ltjsarticle}を使う。数式は\texttt{amsmath}・\texttt{mathtools}、定理は\texttt{amsthm}、図はTikZ、文献は\texttt{biblatex}とBiberを候補とする。本文構築時に必要なパッケージから順次導入する。
+本文はLuaLaTeXと\texttt{ltjsbook}、設計書は\texttt{ltjsarticle}を使う。数式は\texttt{amsmath}・\texttt{mathtools}、定理は\texttt{amsthm}、図はTikZ、文献はBibTeXで管理する。本文と設計書で同じ文献データを使い、それぞれの引用順に番号を付ける。
 \begin{verbatim}
-tex/main.tex              本文の入口（執筆開始時に作成）
+tex/main.tex              本文の入口
 tex/preamble.tex          記法・定理環境・組版設定
 tex/chapters/             章ごとのファイル
 tex/appendices/           補助知識・技術的証明
@@ -206,11 +206,13 @@ output/                   ビルド成果物
 \end{enumerate}
 第16--18章では、各命題の本文とLeanの型を照合し、物理的仮定がどこで入るかを明示する。
 
-\section{資料案と出典対応}
+\section{資料と出典の対応}
 \begin{description}
-\item[主資料（基準版）] OpenAI, \emph{Arithmetic tensor geometry}。第1--3頁：定理1.1・系1.2、第5頁：構成、第26頁以降：第8節、第75頁以降：第16節。第I--III部の主軸。基準版のSHA-256は台帳に記録する。
-\item[公開版の所在] \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{公開リポジトリ：Arithmetic tensor geometry（2026年12月11日版）}。公開版との逐語照合は未実施。
-\item[宇宙論的摂動論] K. A. Malik and D. Wands, \emph{Cosmological perturbations}, Physics Reports 475 (2009), 1--51, \url{https://arxiv.org/abs/0809.4944}。線形・高次摂動とゲージ不変量の参照候補。第14--15章で使用する式は本文執筆時に原文と照合する。
-\item[テンソルネットワークと幾何の比較] A. Milsted and G. Vidal, \emph{Tensor networks as path integral geometry}, \url{https://arxiv.org/abs/1807.02501}。ネットワークと幾何の関係を考える比較資料。算術的テンソル幾何学から重力理論への適用を保証する資料ではない。
+\item[主資料] 第I--III部は文献\cite{OpenAI2026ATG}を軸とする。基準版の第1--3頁に定理1.1と系1.2、第26頁以降に第8節、第75頁以降に第16節がある。基準版の表紙日付は12月9日、公開日は12月11日で、版の逐語照合は未実施である。
+\item[宇宙論] 第14章の曲率摂動は文献\cite[第7節]{MalikWands2009}、第15章の背景は文献\cite{Baumann2009}を参照する。揺らぎの統計は文献\cite[第6章]{LythLiddle2009}、三点関数は文献\cite[第4.1節]{Maldacena2003}を参照する。
+\item[テンソルネットワークと幾何] 文献\cite{MilstedVidal2018}はネットワークと幾何の関係を考える比較資料として扱う。
 \end{description}
+\renewcommand{\refname}{参考文献}
+\bibliographystyle{unsrt}
+\bibliography{tex/references}
 \end{document}

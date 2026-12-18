@@ -8,3 +8,5 @@ output/*.fdb_latexmk
 output/*.synctex.gz
 .lake/
 .DS_Store
+output/*.bbl
+output/*.blg
