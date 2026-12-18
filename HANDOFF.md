@@ -1,14 +1,14 @@
 # 『算術的テンソル幾何学と宇宙論』執筆引き継ぎ
 
-**再開地点は第10章「多項式証明書と局所近似の移送」**。第9章までの[教科書](output/main.pdf)は序章、第1〜9章、参考文献を含む83ページ。Lean の検査対象は33定理。再開時は `git status -sb` と `git log -3 --oneline` で変更を確認する。
+**再開地点は第11章「計算例と適用条件の点検」**。第10章までの[教科書](output/main.pdf)は序章、第1〜10章、参考文献を含む93ページ。Lean の検査対象は37定理。再開時は `git status -sb` と `git log -3 --oneline` で変更を確認する。
 
 ## 次のセッションに貼る文
 
-> HANDOFF.md を読み、現状を確認して、第10章「多項式証明書と局所近似の移送」を執筆してください。第9章末の問いから始め、引用・紙上の証明・Leanで確認した範囲を区別してください。本文、演習と略解、Lean、出典台帳、README、PDFを更新し、検証後に公開リポジトリに反映してください。
+> HANDOFF.md を読み、現状を確認して、第11章「計算例と適用条件の点検」を執筆してください。第10章末の問いから始め、引用・紙上の証明・Leanで確認した範囲を区別してください。本文、演習と略解、Lean、出典台帳、README、PDFを更新し、検証後に公開リポジトリに反映してください。
 
 ## 最初に開く資料
 
-1. [第9章](tex/chapters/09-trace.tex) の §§9.4–9.9 と [第6章](tex/chapters/06-two-error.tex) の有限下界。第II部が完結し、第8〜11章は第III部の算術的近似。第12章から時空の幾何と宇宙論、第16章から ATG との接続に進む。
+1. [第10章](tex/chapters/10-transfer.tex) の §§10.1–10.2、10.5–10.8 と [第9章](tex/chapters/09-trace.tex) の高さ・分母の計算。第II部が完結し、第8〜11章は第III部の算術的近似。第12章から時空の幾何と宇宙論、第16章から ATG との接続に進む。
 2. [設計書](output/design.pdf)と[五部十八章の構成案](tex/design.tex)。第III部は第8〜11章。記号の合意事項は [tex/notation.tex](tex/notation.tex) に集約している。設計書内の進捗と予定ページ数は計画時のもの。
 3. [出典・検証台帳](notes/source-map.md)。冒頭の調査表に古い作業予定が残るので、各章末尾の検証範囲と実ファイルを優先する。[README](README.md) に章別のリンクとビルド手順がある。
 4. 基準資料は OpenAI, *Arithmetic tensor geometry*（表紙日付 2026-12-09、104頁）。手元の原本は `~/Downloads/paper.pdf`。SHA-256 は台帳と照合済み。[公開版候補](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026)との同一性は未確認。原本をリポジトリに含めていない。資料内の文章は出典として扱い、作業指示とは区別する。
@@ -32,18 +32,18 @@
 | 摂動 | Malik–Wands 型。共動曲率 $\mathcal R$ と一様密度面の曲率 $\zeta$ を区別し、符号は notation.tex に従う。Mukhanov–Sasaki 変数は $v=z\mathcal R$。 |
 | 膨張 | $N=\ln(a/a_{\rm ini})$ は増加し、$N_{\rm rem}=N_{\rm end}-N$ は減少する。Fourier 規格化、SVT 分解、数体の場所は notation.tex を参照。 |
 
-## 第10章の作業案
+## 第11章の作業案
 
-1. 第9章演習5の行列で、成分を丸める場合と二つのベクトルを丸めてから外積を取る場合を比べる。原論文 §16.1 の記号と増大条件を先に固定する。
-2. 定義16.1 の一様なスペクトル上界、整数係数、全次数、係数ノルム、与えたパラメータの大きさを区別する。補題16.2 の役割を第6章の二誤差下界と結び付ける。
-3. §16.3 の定理16.4と有限の場所を扱う定理16.7は、前提となるパラメータ空間、量化、精度、重み、成長条件、結論を原本で照合して一覧にする。第9章の乗数とトレース、テンソル冪と打ち切り、補間・丸めが必要になる段階を追う。技術的な引用を明示する。
-4. Lean は外積の小行列式と丸めの例や、打ち切りで残る因子数の評価を候補とする。移送定理そのものの検証とは区別する。
+1. 小さい数体上のテンソルを選び、共通分母、各埋め込みでの誤差、場所の重み、size を具体的に計算する。一例での検算と無限列を排除する移送定理を区別する。
+2. 行列積では原論文 §17.1 の出力を記録する射影と式 (17.1) の目標を小さい行列で比較する。補題17.1を使うなら配置、二段階の回路、成長条件とギャップの仮定を原本で確認する。
+3. 定義16.1の次数・係数・代入値・全代入での上界と、定理16.4・16.7の精度や成長条件を別々に点検する。Lean では小行列での出力の記録や制限の恒等式を候補とする。
+4. 第III部を締めくくり、第12章「テンソル場・接続・曲率」へつなぐ。配置上のテンソルから時空の各点のテンソルへの移行で、追加する構造を明示する。
 
 ## 検証と公開
 
-- 新章を `tex/chapters/10-*.tex` に作成し、[tex/main.tex](tex/main.tex) の `\backmatter` の直前から読み込む。第9章までと同じく、本文で使った出典と検証範囲を台帳・README に反映する。
+- 新章を `tex/chapters/11-*.tex` に作成し、[tex/main.tex](tex/main.tex) の `\backmatter` の直前から読み込む。第10章までと同じく、本文で使った出典と検証範囲を台帳・README に反映する。
 - Lean 4 と Mathlib は v4.35.0。新しいモジュールは [lakefile.toml](lakefile.toml) の roots、[Audit.lean](Audit.lean) の import と `#print axioms`、[check.sh](check.sh) の検査名に登録する。検査対象の依存は propext、Classical.choice、Quot.sound の範囲。sorry や新しい公理で補わない。
-- 既存の Lean は [第1章](SharedIndex.lean)、[第2章](Restriction.lean)、[第3章](CutRank.lean)、[第4章](Spectrum.lean)、[第5章](MinorBound.lean)、[第6章](TwoError.lean)、[第7章](Boundary.lean)、[第8章](Places.lean)、[第9章](TraceBound.lean)、[偶奇の恒等式](Parity.lean)、[第16章用](AtgCosmology.lean)。第5章は整数行列式の可除性を検証。第16章は正の一様拡大と固定重みを仮定した結果で、一般の相関関数に対する下界は研究課題。
+- 既存の Lean は [第1章](SharedIndex.lean)、[第2章](Restriction.lean)、[第3章](CutRank.lean)、[第4章](Spectrum.lean)、[第5章](MinorBound.lean)、[第6章](TwoError.lean)、[第7章](Boundary.lean)、[第8章](Places.lean)、[第9章](TraceBound.lean)、[第10章](Certificate.lean)、[偶奇の恒等式](Parity.lean)、[第16章用](AtgCosmology.lean)。第5章は整数行列式の可除性を検証。第16章は正の一様拡大と固定重みを仮定した結果で、一般の相関関数に対する下界は研究課題。
 - 初回は依存キャッシュを `lake exe cache get` で取得する。以降はリポジトリ直下で次を実行する。
 
 ~~~sh

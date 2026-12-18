@@ -8,6 +8,11 @@ import TwoError
 import Boundary
 import Places
 import TraceBound
+import Certificate
+#print axioms AtgCosmology.outer_minor
+#print axioms AtgCosmology.rounded_minor
+#print axioms AtgCosmology.retained_cost
+#print axioms AtgCosmology.two_sheets
 #print axioms AtgCosmology.trace_multiple
 #print axioms AtgCosmology.trace_gap
 #print axioms AtgCosmology.trace_split

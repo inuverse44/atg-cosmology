@@ -1,0 +1,391 @@
+\chapter{多項式証明書と局所近似の移送}
+\label{ch:transfer}
+
+第9章の最後で、ランク1の行列を成分ごとに丸めたらランクが2になった。今度は掛け算の前に丸めてみよう。$u=(1,3/5)^{\mathsf T}$ の各成分を最も近い整数に丸めた列を $\widehat u$ とし、同じ操作を行列にも行うと
+\begin{equation}
+ uu^{\mathsf T}=\begin{pmatrix}1&3/5\\3/5&9/25\end{pmatrix},
+ \quad \widehat{uu^{\mathsf T}}=\begin{pmatrix}1&1\\1&0\end{pmatrix},
+ \quad \widehat u\,\widehat u^{\mathsf T}=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+ \label{eq:round-order}
+\end{equation}
+右下の成分に注目しよう。$9/25$ に近いのは0である。ところが、行列を一つの外積で表せるという性質を残すには、ここで1を選ぶ方がよい。
+
+近似したいのは各成分の値である。同時に、作り方から分かるコストの上界も残したい。この二つを両立させるため、何を動かしても上界が保たれるかを先に調べておく。
+
+\section{どの値を代入しても使える上界}
+\label{sec:certificate}
+距離1の二地点を考える。四つの変数を使って
+\begin{equation}
+ \Phi(a,b,c,d)=\begin{pmatrix}ac&ad\\bc&bd\end{pmatrix},
+ \qquad (ac)(bd)-(ad)(bc)=0
+ \label{eq:outer-certificate}
+\end{equation}
+と置く。どの複素数を代入してもランクは高々1で、二地点での $\atgP$ は高々0である。零行列では $\atgP(0)=-\infty$ とする。式\eqref{eq:round-order}の左端と右端は同じ $\Phi$ から得られる。中央は行列式が $-1$ なので得られない。
+
+\lead{多項式証明書}
+一般に、成分が整数係数多項式のテンソル $\Phi$ と、パラメータの複素数値 $z$ の組を考える。上界 $u$ を持つ $V$ の証明書では
+\begin{equation}
+ V=\Phi(z),\qquad
+ \atgP(\Phi(z'))\le u\quad\text{（全ての複素数の組 $z'$）}
+ \label{eq:certificate}
+\end{equation}
+を要求する\cite[定義16.1]{OpenAI2026ATG}。さらに次節の次数と係数と代入値の条件を課す。最初の等式は一つの値で確かめればよい。後の不等式は、丸めた後に使う値や補間のために選ぶ値にも適用する。
+
+例えば固定したワイヤの積から各地点の線形写像で出力を作るとしよう。写像の行列成分を変数に取れば、出力の各成分は、内部の番号を固定した積を足した整数係数多項式になる。写像をどう変えても同じワイヤの積の制限だから、そのコストが一様な上界になる。式\eqref{eq:certificate}が具体的な構成から出てくる例である。
+
+\section{二つの定理に共通する尺度}
+\label{sec:transfer-scales}
+ここから原論文\cite[第16.1、16.2節]{OpenAI2026ATG}の規約を用いる。単独のテンソルから、指標 $J\to\infty$ に沿って目標と精度が変わる問題に移る。$\mathrm{poly}$ は $J$ のある固定多項式で上から抑えられる量を表す。箇所ごとに多項式は異なってよい。固定データへの依存は許す。任意の固定した $a>0$ に対して $P/J^a\to\infty$ となるとき、$P$ は超多項式的に増えるという。
+
+\lead{目標と配置}
+$X$ は空でない共有添字の積、$S$ はその支持集合の合併、$D_X$ は零を含む全成分数とする。
+\begin{equation}
+ 1\le\Delta(S)\le3,\qquad
+ \log_2 D_X\le\mathrm{poly},\qquad w=W(X)=\atgP(X).
+ \label{eq:transfer-target}
+\end{equation}
+$X$ と同じ形とは、同じ地点に同じ次元の空間を用いることをいう。精度を表す斜体の $P$ とスペクトルの上限を表す $\atgP$ を区別する。
+
+\lead{精度と差}
+$P$ は超多項式的に増え、$\log_2 P\le\mathrm{poly}$ とする。目標からの差 $g$ は
+\begin{equation}
+ g>0,\qquad g\to0,\qquad 1/g\le\mathrm{poly}
+ \label{eq:transfer-gap}
+\end{equation}
+を満たす。例えば $P=2^J,\ g=1/J$ ならよい。$Q$ ビットの近似とは誤差のノルムが $2^{-Q}$ 以下であることをいう。複素数上ではフロベニウスノルムを、有限の場所では $\|T\|_v=\max_j|T_j|_v$ を使う。$j$ は全成分を走る。
+
+\lead{数体}
+$K$ も $J$ とともに変わってよい。$r=[K:\mathbb Q]$ として
+\begin{equation}
+ \log_2 r\le\mathrm{poly},\qquad
+ \log_2\bigl(|\operatorname{disc}K|^{1/r}\bigr)\le\mathrm{poly}
+ \label{eq:transfer-field}
+\end{equation}
+とする。場所の重みは式\eqref{eq:place-weight}、全成分の大きさは式\eqref{eq:atg-size}による。前者は共役を数えるとき、後者は分母や誤差の増幅を見積もるときに使う。
+
+\lead{証明書の大きさ}
+$\log^+ x=\log_2\max(1,x)$ と書く。$\Phi_j$ の係数の絶対値の和を $\|\Phi_j\|_1$ とすると、式\eqref{eq:certificate}に加え
+\begin{equation}
+ \deg\Phi_j\le\mathrm{poly},\qquad
+ \log_2(1+\|\Phi_j\|_1)\le\mathrm{poly},\qquad
+ \log^+|z_i|\le2^{\mathrm{poly}}
+ \label{eq:certificate-size}
+\end{equation}
+を全成分 $j$ と全パラメータ $i$ に求める。次数は全次数である。一回の適用で使う全証明書に共通の上界を取る。最後の条件は与えた $z$ だけに課す。式\eqref{eq:certificate}の $z'$ には大きさの制限を付けない。
+
+\section{小さな差をテンソル冪で拡大する}
+\label{sec:transfer-obstruction}
+$w-g$ という上界が得られても、第6章の有限下界には $\Delta(S)\log_2 3$ が残る。$g\to0$ なら、この定数の中に差が隠れてしまう。同じ目標を $t$ 回使えば、目標の値は $tw$、各因子で得た差の合計は $tg$ となる。そこで
+\begin{equation}
+ t=\lceil J^B\rceil,\qquad q=\lfloor P^{1/10}\rfloor
+ \label{eq:transfer-tq}
+\end{equation}
+とする。$B$ は後で十分大きく選ぶ正整数である。
+
+\lead{原論文の補題16.2}
+第\ref{sec:transfer-scales}節の規約のもと、次の分解を考える\cite[補題16.2]{OpenAI2026ATG}。
+\begin{align}
+ X^{\otimes t}&=Z+G+L,\quad G_j\in2^q\mathbb Z,\quad
+ \|L\|_{\mathrm F}=J^{-\omega(1)}, \label{eq:obstruction-split}\\
+ Z&=\sum_{j=1}^m c_j\bigotimes_{i=1}^t V_{ji},\qquad
+ \log_2 m\le tg/100+\mathrm{poly}+O(\log t).
+ \label{eq:obstruction-sum}
+\end{align}
+$J^{-\omega(1)}$ は任意の固定した逆冪より小さくなる上界を表す。各 $V_{ji}$ は $X$ と同じ形で上界 $u_{ji}$ の証明書を持ち、
+\begin{equation}
+ \sum_{i=1}^t u_{ji}\le t(w-g/2)\qquad(1\le j\le m)
+ \label{eq:obstruction-cost}
+\end{equation}
+とする。この補題では $c_j$ と証明書の代入値の絶対値の $\log^+$ は $(1+t)^{O(1)}2^{\mathrm{poly}}$ まで許す。多項式の上界と暗黙の指数は $B$ によらないものとする。
+
+補題の結論は、\textbf{どの固定した $B$ に対しても、その $B$ に応じて十分大きい全ての $J$ でこの分解ができる、ということはない}というものである。小さな $B$ を一つ選んで分解できたとしても矛盾は生じない。なぜ $B$ を後から選ぶ必要があるのか、次に計算で確かめよう。
+
+\section{丸めた後の分母を短くする}
+\label{sec:transfer-round}
+式\eqref{eq:obstruction-sum}の $Z$ は複素成分を持ってよい。このままでは第6章の式\eqref{eq:two-finite}の格子条件を満たさない。原論文の補題16.2の証明を三段階に分けて追う。
+
+\lead{共通の変数を入れる}
+まず式\eqref{eq:obstruction-split}の実部を取る。$X,G$ は変わらず、誤差のノルムは増えない。$\operatorname{Re}Z=(Z+\overline Z)/2$ なので、共役な代入を加えても項数は高々 $2m$ である。整数係数の証明書では、代入値を共役にすれば出力も共役になる。係数 $c_j/2$ も一つの変数とみなして、共役の組を保ちながら各変数の実部と虚部を二進小数に丸める。
+
+小さな例で仕組みを見よう。丸めた二数 $3/4$ と $5/4$ の二進展開で底の2を同じ変数 $z$ に替えると
+\begin{equation}
+ W(z)=(z^{-1}+z^{-2})(1+z^{-2})
+ =z^{-1}+z^{-2}+z^{-3}+z^{-4}.
+ \label{eq:radix-example}
+\end{equation}
+$W(2)=15/16$ である。分母を4までに抑えるため指数が $-2$ より小さい項を捨てると、値は $3/4$ になり、捨てた分は $3/16$ である。各変数の桁数が二桁でも、掛けた後は四桁になっていた。
+
+\lead{負の冪を切る}
+一般の場合、丸める桁数を $s=\lceil 2^{J^C}\rceil$ とする。$C$ は $B$ に依存しない十分大きい定数である。係数も変数に含めた全体の多項式の次数を $d$ とすると、得られるローラン多項式は
+\begin{equation}
+ W(z)=\sum_{j=-ds}^{ds}W_j z^j,\quad
+ b=\lceil P^{1/20}\rceil,\quad
+ Z_0=\sum_{\substack{-ds\le j\le ds\\j\ge-b}}W_j2^j .
+ \label{eq:radix-truncate}
+\end{equation}
+各桁はガウス整数で、共役を合わせた後の係数 $W_j$ は整数成分を持つ。従って $Z_0$ の成分は $2^{-b}\mathbb Z$ に入る。等比級数から
+\begin{equation}
+ \|W(2)-Z_0\|_{\mathrm F}
+ \le\sum_{j<-b}2^j\max_i\|W_i\|_{\mathrm F}
+ =2^{-b}\max_i\|W_i\|_{\mathrm F}.
+ \label{eq:radix-tail}
+\end{equation}
+ここで最大は式\eqref{eq:radix-truncate}の指数範囲で取る。初めの丸め誤差が $J^{-\omega(1)}$ に収まり、係数ノルムの $\log^+$ が $J,t$ の多項式で抑えられることは原論文\cite[補題16.2の証明、77--78頁]{OpenAI2026ATG}の評価を使う。固定した $B$ では $b$ はこの多項式を追い越し、しかも $b/q\to0$ である。
+
+\lead{切る前の値から復元する}
+$Z_0$ 自体が元の多項式への一回の代入で得られる保証はない。しかし $z^{ds}W(z)$ は次数が高々 $2ds$ の多項式である。異なる非零の点 $z_1,\ldots,z_{2ds+1}$ での値から、ラグランジュ補間により全係数が線形に求まる。従って係数を選んで足す操作も
+\begin{equation}
+ Z_0=\sum_{\nu=1}^{2ds+1}\lambda_\nu W(z_\nu)
+ \label{eq:radix-interpolate}
+\end{equation}
+と書ける。$\lambda_\nu$ は成分に依存しない。各 $W(z_\nu)$ では変数の値が変わっても式\eqref{eq:certificate}が使える。非零のスカラー倍は可逆な制限であり、値を変えない。式\eqref{eq:spec-final}から
+\begin{align}
+ \atgP(Z_0)&\le t(w-g/2)+3\log_2\!\bigl(2m(2ds+1)\bigr)\notag\\
+ &\le tw-47tg/100+\mathrm{poly}+O(\log t).
+ \label{eq:radix-upper}
+\end{align}
+$3\log_2 m$ から $3tg/100$ が戻る。$d$ は $J,t$ の多項式で、$\log_2 s$ は $B$ によらない多項式で抑えられる。
+
+一方、$X^{\otimes t}=Z_0+G+L_0$ で $\|L_0\|_{\mathrm F}=J^{-\omega(1)}$ である。$\|X\|_{\mathrm F}\ge1$ なので相対誤差も同じ上界を持ち、$b/q$ も任意の逆冪より小さくなる。式\eqref{eq:two-finite}の誤差係数が掛かる $tw$ と $t\operatorname{diam}(S)\log_2 D_X$ は固定した $B$ で多項式の範囲にある。従って
+\begin{equation}
+ \atgP(Z_0)\ge tw-O(1).
+ \label{eq:radix-lower}
+\end{equation}
+$1/g$ に多項式上界があるから、$B$ を十分大きく選べば $tg$ が式\eqref{eq:radix-upper}の残りの項を上回る。このとき二つの評価は両立しない。
+
+\section{無限の場所での移送}
+\label{sec:transfer-arch}
+\lead{原論文の定理16.4}
+第\ref{sec:transfer-scales}節の仮定と $P\le H\le2^{\mathrm{poly}}$ のもとで、次の条件を全て満たす $K$ 上のテンソル $T$ の列は存在しない\cite[定理16.4]{OpenAI2026ATG}。$T$ は $X$ と同じ形で $\operatorname{size}(T)\le H$ とする。
+\begin{enumerate}
+\item 全ての埋め込み $\sigma:K\hookrightarrow\mathbb C$ で $\sigma(T)$ が上界 $w+1$ の証明書を持つ。
+\item 一つの指定した埋め込み $\iota$ で
+\begin{equation}
+ \|\iota(T)-X\|_{\mathrm F}\le2^{-P^{1/5}} .
+ \label{eq:transfer-special}
+\end{equation}
+\item $\iota$ の場所を除く無限の場所のうち、重みの合計が $\rho>0$ となる集合で、上界 $w-g$ の証明書を持つテンソルによって $T$ を $Q$ ビットまで近似できる。ここで
+\begin{equation}
+ Q\le2^{\mathrm{poly}},\qquad \rho Q\ge H/g^4 .
+ \label{eq:arch-precision}
+\end{equation}
+\end{enumerate}
+条件2は次の条件に替えても同じ結論になる。ある $P\le H_0\le H$ と、上界 $w+1$ の証明書を持つ整数テンソル $Y$ が存在して、式\eqref{eq:transfer-tq}の $q$ に対し
+\begin{equation}
+ Y\equiv X\pmod{2^q},\qquad
+ \|Y\|_{\mathrm F}\le2^{H_0},\qquad
+ \|\iota(T)-Y\|_{\mathrm F}\le2^{-H_0/g^4}
+ \label{eq:arch-congruent}
+\end{equation}
+を満たす。合同条件は各成分に課す。
+
+例えば $\mathbb Q(i)$ には無限の場所が一つしかない。$\iota$ を除いた後、その共役を別の場所として条件3に使うことはできない。$\mathbb Q(\sqrt2)$ で二つの実の場所の一方を指定すれば、他方の重みは $1/2$ だから必要な精度は $Q\ge2H/g^4$ となる。これは条件3の数値の一部を調べたにすぎず、証明書の存在は別に確かめる必要がある。
+
+\lead{なぜ二度打ち切るか}
+以下は文献\cite[第16.3節、79--81頁]{OpenAI2026ATG}の証明の要点である。式\eqref{eq:transfer-special}の場合は $Y=X,\ U=T^{\otimes t}$ と置く。積の因子を一つずつ入れ替えると
+\begin{equation}
+ \|\iota(U)-X^{\otimes t}\|_{\mathrm F}
+ \le t(\|X\|_{\mathrm F}+1)^{t-1}2^{-P^{1/5}} .
+ \label{eq:arch-telescope}
+\end{equation}
+右辺の対数では、固定した $B$ に対して最初の二因子の寄与は多項式であり、$-P^{1/5}$ がそれを上回る大きさで負になる。
+
+式\eqref{eq:arch-congruent}では $\|Y\|_{\mathrm F}$ が大きく、同じ計算では $tH_0$ 程度の増幅に負けるおそれがある。そこで $k=\lfloor g^2t\rfloor$ とし、$[z^j]$ を $z^j$ の係数を取る操作として
+\begin{equation}
+ U=\sum_{j=0}^k[z^j]\bigl(T+z(Y-T)\bigr)^{\otimes t}
+ \label{eq:arch-cut}
+\end{equation}
+と置く。最後まで足せば $z=1$ の値 $Y^{\otimes t}$ になる。捨てた各項には $k+1>g^2t$ 個以上の小さい差が入る。項数は高々 $2^t$、残りの因子のノルムは高々 $2^{H_0+1}$ だから、誤差の上界の指数は
+\begin{equation}
+ t+t(H_0+1)-g^2tH_0/g^4
+ =2t+tH_0-tH_0/g^2 .
+ \label{eq:arch-cut-loss}
+\end{equation}
+これなら $g\to0$ によって最後の負の項が効く。
+
+次に条件3の場所で $\sigma(T)=V+E$、$\|E\|_{\mathrm F}\le2^{-Q}$ と書く。第一の展開の $Y-\sigma(T)$ はそのままにして、残る $\sigma(T)$ を展開し、$E$ が $k$ 個以下の項を取る。これが第二の打ち切りである。残した差を再び展開すれば、一つの積で上界 $w+1$ を必要とする因子は高々 $2k$ 個である。他には $w-g$ が使える。$0<g\le1/5$ なら
+\begin{align}
+ (t-2k)(w-g)+2k(w+1)
+ &=t(w-g)+2k(1+g)\notag\\
+ &\le t(w-g/2).
+ \label{eq:arch-cost}
+\end{align}
+実際、$2k(1+g)\le tg\,2g(1+g)\le tg/2$ である。例外を許しても差の半分が残った。
+
+\lead{乗数を選んで足す}
+第9章の式\eqref{eq:trace-budget}で、選んだ場所の半径を $2^{g^2tQ/3}$、他の無限の場所の半径を $2^{-4tH}$ とする。中心は指定した場所で局所次数の逆数、それ以外で0である。$U$ の有限部分が高々 $tH$ であることを使うと、半径の対数の加重和は
+\begin{equation}
+ -q-5tH+\rho g^2tQ/3\ge -q-5tH+tH/(3g^2)
+ \label{eq:arch-cover}
+\end{equation}
+以上であり、やがて被覆補題の閾値を超える。第二の打ち切りで捨てた誤差の上界は原論文の式(16.7)で $2^{3tH-g^2tQ}$ である。乗数を掛けても指数は $3tH-2g^2tQ/3$ 以下に収まる。
+
+残した近似を $Z_\sigma$ と書く。第9章の式\eqref{eq:trace-signs}と同じ移項を行い、合同な目標を使った場合は差も引くと
+\begin{align}
+ G&=\operatorname{Tr}_{K/\mathbb Q}(\xi U)-(Y^{\otimes t}-X^{\otimes t}),
+ \label{eq:arch-G}\\
+ Z&=-\sum_{\sigma\ \text{選択した場所の上}}\sigma(\xi)Z_\sigma .
+ \label{eq:arch-Z}
+\end{align}
+$Y^{\otimes t}-X^{\otimes t}$ は成分ごとに $2^q$ で割り切れる。従って $G$ の合同条件は保たれる。原論文の項数評価は $\log_2 m\le\log_2 r+o(tg)$ である。以上を任意の固定した $B$ で行うと、第\ref{sec:transfer-obstruction}節の補題が禁じる分解が得られる。
+
+\section{有限の場所で使うパラメータ空間}
+\label{sec:transfer-chart}
+有限の場所で得た近似を、複素数上のスペクトルで直接測ることはできない。そこで同じ多項式の係数を、有限の場所では補正に、複素数上では上界の評価に用いる。この二通りの使い方を結ぶのが補間である。
+
+\lead{平方根が二つある例}
+$b^2=a,\ a\ne0$ とする。$b$ の二乗を $a$ に置き換えていけば、多項式は $U(a)+bV(a)$ の形に戻る。固定した $a$ の上で二つの根 $b,-b$ における値を $W_+,W_-$ と書けば
+\begin{equation}
+ U(a)=\frac{W_++W_-}{2},\qquad
+ V(a)=\frac{W_+-W_-}{2b}.
+ \label{eq:chart-pair}
+\end{equation}
+一方の値だけでは、その点で二つの未知数を決められない。また $b$ が0に近いと差を割るときに誤差が増幅する。全ての枝を使い、重根を避ける理由がここにある。
+
+\lead{固定するデータ}
+原論文\cite[第16.4節、式(16.8)]{OpenAI2026ATG}の仮定を整理する。素数 $p$、指定した $p$ 進埋め込みを持つ数体 $K_0$、その上の幾何学的に整なアフィン多様体とアフィン座標を固定する。幾何学的に整とは、代数閉包に係数を広げても座標環が整域であることをいう。$\mathbb Q_p$ の固定有限拡大に値を取る点 $\theta$ を固定し、$\theta$ での評価が座標環上で単射だとする。これがここでいう一般点の条件である。
+
+稠密な開集合に制限して、独立な座標の組 $a$ とその上で代数的な $b$ を使い
+\begin{equation}
+ F(a,b)=0,\qquad d(a)\ne0
+ \label{eq:chart-fixed}
+\end{equation}
+と書く。$F$ は $b$ について最高次係数が1で、$d$ は零多項式ではない。$d\ne0$ の範囲で $F$ の $b$ に関する判別式は可逆であり、元の座標は $a,b,1/d(a)$ の固定多項式で表される。こうした座標が取れることは原論文から引用する。
+
+$K_0$ の各複素数体への埋め込みについて、対応する $d$ が消えない閉多重円板を $a$ の空間に固定する。これは正の半径の閉円板の直積で、全体の測度を1とするルベーグ測度を入れる。各 $a$ の上の枝とは、係数にその埋め込みを施した $F(a,b)$ の相異なる $\deg_b F$ 個の根である。次元0なら底は質量1の一点である。
+
+\section{有限の素数を経由する移送}
+\label{sec:transfer-finite}
+\lead{原論文の定理16.7}
+第\ref{sec:transfer-scales}節と第\ref{sec:transfer-chart}節の規約を用いる。$K$ は $K_0$ を含み、
+\begin{equation}
+ P\le H\le P\,\mathrm{poly},\qquad
+ Q/P\ \text{は超多項式的に増加},\qquad
+ \log_2 Q\le\mathrm{poly}
+ \label{eq:finite-scale}
+\end{equation}
+とする。以下を全て満たす、$X$ と同じ形の $K$ 上のテンソル $T$ の列は存在しない\cite[定理16.7]{OpenAI2026ATG}。
+\begin{enumerate}
+\item $\operatorname{size}(T)\le H$ であり、指定した埋め込み $\iota$ で式\eqref{eq:transfer-special}を満たす。
+\item $K_0$ の指定した $p$ 進の場所の上に、重みの合計が $1/\mathrm{poly}$ 以上となる $K$ の場所の集合 $\Sigma$ がある。各 $v\in\Sigma$ で、固定した点 $\theta$ を整合する局所埋め込みで $K_v$ に移した点を $\theta_v$ とする。元の座標に関する $K$ 係数の多項式テンソル $F_v$ があり、
+\begin{equation}
+ h_v(T)\le H,\qquad \|T-F_v(\theta_v)\|_v\le2^{-Q}.
+ \label{eq:finite-approx}
+\end{equation}
+$F_v$ の次数は高々 $P$、全係数をまとめた $\operatorname{size}$ は高々 $Q\,\mathrm{poly}$ である。
+\item いくらでも大きな固定定数 $C$ について、$C$ に応じて十分大きい全ての $J$ で次が成り立つ。各 $v\in\Sigma$ と各埋め込み $\sigma:K\hookrightarrow\mathbb C$ に対し、対応する多重円板に相対測度が少なくとも $1/2$ の可測集合がある。その集合の上の\textbf{全ての枝}で $\sigma(F_v)$ を、上界 $w-g$ の証明書を持つテンソルによって $QJ^C$ ビットまで近似できる。集合は $C$ に依存してよい。$F_v$、$g$、証明書に課す全ての上界は $C$ に依存しない。
+\end{enumerate}
+固定した座標の方程式 $F$ と、場所や $J$ によって変わる $F_v$ は役割が異なる。条件3で近似する対象は多項式テンソルの複素数上の値である。定理16.4の条件1をここに追加する必要はない。
+
+\lead{まず可除性を取り戻す}
+以下は原論文\cite[第16.4節、83--85頁]{OpenAI2026ATG}の証明に沿う。$U=T^{\otimes t}$、$m_0=2^q$ と置く。$\Sigma$ では乗数 $\xi$ の絶対値を $2^{Q/3}$ まで許し、他の有限の場所では初めから $\xi U$ が $m_0$ の倍数になるようにする。無限の場所では指定した場所で $1/n_{v_*}$、残りで0を中心に半径 $2^{-4tH}$ を取る。$\Sigma$ の重みと $Q/H$ の増大により被覆補題が使える。すると
+\begin{equation}
+ X^{\otimes t}=\operatorname{Tr}_{K/\mathbb Q}(\xi U)+L,\qquad
+ \|L\|_{\mathrm F}=J^{-\omega(1)}
+ \label{eq:finite-trace}
+\end{equation}
+を得る。ただしこのトレースは $p$ を分母に持ちうる。
+
+$v\in\Sigma$ では式\eqref{eq:finite-approx}から、積の因子を一つずつ入れ替えて
+\begin{equation}
+ \|\xi U-\xi F_v(\theta_v)^{\otimes t}\|_v
+ \le 2^{Q/3-Q+(t-1)H}\le2^{-q}\le|m_0|_v .
+ \label{eq:finite-local}
+\end{equation}
+強い三角不等式によって $t$ 項の最大を取るため、式\eqref{eq:arch-telescope}の先頭の $t$ は現れない。最後の不等式は $p=2$ なら等号、他の素数なら右辺が1である。
+
+\lead{補正するのはスカラー}
+座標の分母を払い、$F(a,b)=0$ を使って $b$ の冪を下げると
+\begin{equation}
+ d(a)^D F_v^{\otimes t}=\sum_\mu c_\mu\,\mu(a,b)
+ \label{eq:finite-monomials}
+\end{equation}
+となる。$D=O(Pt)$、$\mu$ は次数 $O(Pt)$ で $b$ の次数が $\deg_b F$ 未満の単項式、$c_\mu$ は $K$ 上の係数テンソルである。係数の共通分母イデアルを $\mathfrak a_v$ とする。各 $\mu$ で $\xi(\mu/d^D)(\theta_v)$ に近い $u_\mu\in K$ を選び、他の有限の場所では0に近くする。許容する差は各場所で $m_0\mathfrak a_v$ をその局所整数環に延ばしたイデアルの元とする。この同時選択と無限の場所での大きさの評価には原論文の補題16.3と式(16.12)を用いる。
+
+$M_v=\sum_\mu u_\mu c_\mu$ とすれば、分母イデアルの定義と式\eqref{eq:finite-local}から $M_v$ は $v$ で $\xi U$ に、他の有限の場所では0に、それぞれ $m_0$ を法として合同になる。従って $(\xi U-\sum_v M_v)/m_0$ は全ての有限の場所で成分が整数環に入る。式\eqref{eq:place-integrality}と式\eqref{eq:trace-multiple}から
+\begin{align}
+ G&=\operatorname{Tr}_{K/\mathbb Q}\left(\xi U-\sum_{v\in\Sigma}M_v\right)
+ \in m_0\mathbb Z\quad\text{（成分ごと）},\label{eq:finite-G}\\
+ X^{\otimes t}&=G+\sum_{v\in\Sigma}\operatorname{Tr}_{K/\mathbb Q}(M_v)+L .
+ \label{eq:finite-corrected}
+\end{align}
+式\eqref{eq:arch-Z}では選んだ近似を引いた。ここでは先に補正を引いて $G$ を作ったため、補正のトレースを足し戻す。
+
+\lead{同じ係数を複素数上で読む}
+残った $\sigma(c_\mu)$ を求めるには、まず各 $a$ の上で全ての枝の値を使って $b$ の係数を復元する。式\eqref{eq:chart-pair}は二次の場合である。次に $a$ の多項式を補間する。原論文の補題16.6によれば、固定した $n$ 変数の多重円板で相対測度 $\lambda>0$ の集合から高々 $(D_1+1)^n$ 点を選び、次数 $D_1$ 以下の多項式の全係数を評価値の線形結合で復元できる。乗数の絶対値の $\log^+$ は $O((D_1+1)\log_2((D_1+2)/\lambda))$ で抑えられる。
+
+ここで $D_1=O(Pt),\ \lambda\ge1/2$ とする。復元に使う各評価の冪を取る前のテンソルを条件3の近似に替える。係数や項数を含めた全誤差の上界は原論文の評価により
+\begin{equation}
+ 2^{-QJ^C+Q\,\mathrm{poly}\,(1+t)^{O(1)}} .
+ \label{eq:finite-final-error}
+\end{equation}
+固定した $B$ ごとに $C$ を十分大きく選ぶと、これは $J^{-\omega(1)}$ になる。残る各積の上界の和は $t(w-g)$ 以下であり、項数の対数は $\mathrm{poly}+O(\log t)$ である。証明書の上界が $C$ に依存しないので、$B$ を変えても補題16.2に必要な一様性が保たれる。再び同じ補題に矛盾する。
+
+\section{どちらの定理を使うか}
+\label{sec:transfer-compare}
+表\ref{tab:transfer-compare}は適用の入口を整理したものである。両列とも、指定した埋め込みで目標に近いことを要求する。違いは、そこでの寄与を残すために、他のどの場所で大きな乗数を許すかにある。
+
+\begin{table}[htbp]
+\centering
+\caption{二つの移送定理の条件。共通の仮定は第\ref{sec:transfer-scales}節を参照。}
+\label{tab:transfer-compare}
+\small
+\begin{tabular}{@{}lp{.34\linewidth}p{.37\linewidth}@{}}
+\toprule
+ & 定理16.4 & 定理16.7\\
+\midrule
+$H$ の範囲 & $P\le H\le 2^{\mathrm{poly}}$ & $P\le H\le P\,\mathrm{poly}$\\
+指定した場所 & 式\eqref{eq:transfer-special}または\eqref{eq:arch-congruent} & 式\eqref{eq:transfer-special}\\
+大きな乗数 & 他の無限の場所 & 指定した素数の上の場所\\
+精度の条件 & $\rho Q\ge H/g^4$、$\log_2 Q\le\mathrm{poly}$ & $Q/P$ は超多項式的、$\log_2 Q\le\mathrm{poly}$\\
+上界 $w-g$ の対象 & 選んだ場所での $T$ の近似 & 各 $\sigma(F_v)$ の全ての枝での近似（底の半分以上）\\
+合同条件 & 乗数で確保する & 局所補正を引いて確保する\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+例えば $P=2^J,\ H=P,\ g=1/J,\ Q=2PJ^4$ を考えよう。重み $\rho=1/2$ なら式\eqref{eq:arch-precision}はちょうど等号である。一方、$Q/P=2J^4$ は多項式だから、定理16.7の精度条件を満たさない。どちらも精度が増大するという情報だけでは判定できない。
+
+\section{Leanによる形式証明}
+\label{sec:lean-ten}
+\texttt{Certificate.lean} では次の四つの計算を検査した。
+\begin{description}
+\item[\texttt{outer\_minor}] 任意の可換環で式\eqref{eq:outer-certificate}の行列式が0になる。
+\item[\texttt{rounded\_minor}] 有理数 $3/5$ と1、$9/25$ と0の距離がそれぞれ $1/2$ 未満であり、式\eqref{eq:round-order}の中央の行列式が $-1$ になる。
+\item[\texttt{retained\_cost}] 実数 $0\le g\le1/5,\ t\ge0,\ k\le g^2t$ のもとで式\eqref{eq:arch-cost}の不等式を示す。実際に例外が $2k$ 個以下になることは展開を使って紙上で数えた。
+\item[\texttt{two\_sheets}] 標数0の体で $b\ne0$ のとき、$u+bv$ と $u-bv$ から式\eqref{eq:chart-pair}で $u,v$ を取り戻せる。
+\end{description}
+原論文の補題16.2、16.6と定理16.4、16.7は引用である。補間の一般的な係数評価、乗数の構成、漸近的な誤差の制御、移送定理そのものは形式化していない。
+
+\section{演習問題と略解}
+\label{sec:ex-ten}
+\begin{enumerate}
+\item 式\eqref{eq:round-order}で二つの丸め方の誤差のフロベニウスノルムの二乗を求めよ。誤差が小さい方はランクも小さいか。
+\item $W(z)=a_{-1}z^{-1}+a_0+a_1z$ とする。負の冪だけを捨てて $z=2$ とした値を $W(1),W(-1),W(2)$ の線形結合で表せ。
+\item $g=1/J$、式\eqref{eq:radix-upper}の多項式の項が $O(J^5)$ とする。$tg$ がこの項を次数で上回る最小の正整数 $B$ を求めよ。
+\item $a=4$ の上で $b=2,-2$ に対応する値が順に $11,3$ である。式\eqref{eq:chart-pair}で $U(4),V(4)$ を求めよ。両評価の誤差がそれぞれ絶対値 $\varepsilon$ 以下なら、復元誤差はどうなるか。
+\item $P=2^J,\ H=PJ^2,\ Q=2^{2J}$ とする。式\eqref{eq:finite-scale}を確認せよ。条件3で一つの固定した $C$ だけを調べた場合、証明のどこが進まないか。
+\end{enumerate}
+
+\lead{1}
+中央は $2(2/5)^2+(9/25)^2=281/625$、右端は $2(2/5)^2+(16/25)^2=456/625$ である。誤差の小さい中央がランク2である。
+
+\lead{2}
+$W(1)$ と $W(-1)$ の平均が $a_0$、差の半分が $a_{-1}+a_1$ である。これらと $W(2)$ から $a_{-1}$ を消去すると
+\begin{equation}
+ a_0+2a_1=\tfrac43 W(2)-\tfrac12 W(1)+\tfrac16 W(-1).
+ \label{eq:transfer-ex-interp}
+\end{equation}
+各冪の係数を比較しても確認できる。
+
+\lead{3}
+$tg$ は $J^{B-1}$ の次数である。$B-1>5$ が必要なので最小は7である。
+
+\lead{4}
+$U(4)=7,\ V(4)=2$。和と差の誤差は高々 $2\varepsilon$ だから、復元誤差は順に $\varepsilon,\varepsilon/2$ 以下になる。
+
+\lead{5}
+$H/P=J^2$、$Q/P=2^J$、$\log_2 Q=2J$ である。式\eqref{eq:finite-final-error}の正の項は $t=\lceil J^B\rceil$ とともに増える。固定した一つの $C$ だけでは、任意の $B$ で負の項が支配するとは言えない。
+
+\lead{文献と次章への準備}
+本章では文献\cite[第16節]{OpenAI2026ATG}の二つの移送定理を追った。次章では具体的な数体上のテンソルと行列積を使う。数値が近いこと、係数の大きさが制限内にあること、全ての代入で上界が保たれることを、一つずつどう確認すればよいだろうか。
