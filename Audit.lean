@@ -5,6 +5,10 @@ import CutRank
 import Spectrum
 import MinorBound
 import TwoError
+import Boundary
+#print axioms AtgCosmology.shared_read_bijective
+#print axioms AtgCosmology.check_unique
+#print axioms AtgCosmology.sweep_unique
 #print axioms AtgCosmology.copy_bound
 #print axioms AtgCosmology.copy_liminf
 #print axioms AtgCosmology.mix_scale

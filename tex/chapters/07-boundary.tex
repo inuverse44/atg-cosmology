@@ -1,0 +1,332 @@
+\chapter{境界から内部の共有を復元する}
+\label{ch:boundary}
+
+三人がそれぞれ0から4までの番号を一つ持ち、三つの和が5の倍数になると約束した。二人から2と4を聞いたら、残る一人の番号は4と分かる。誰の番号を伏せてもこの計算はできる。では、同じ約束をいくつもつなぎ、一つの計算の答えを次の計算に使うとき、どの番号を最初に聞けばよいだろうか。
+
+第\ref{ch:two-error}章の有限下界には、点の配置から決まる半周長が現れた。本章では、番号を読む順序を平面上の方向で指定する。方向を変えると必要な入力が変わる。その入力がどこにあるかを全方向にわたって積分すると、半周長が現れる。
+
+\section{一つの番号から読めるもの}
+\label{sec:boundary-read}
+単位正三角形の頂点を $a,b,c$ とする。各頂点の番号は $0,\ldots,q-1$ のいずれかとし、$q\ge2$ とする。本章の $q$ は番号の個数である。三つの番号 $i,j,k$ を受け取る二種類のテンソルを用意する。
+\begin{equation}
+ T_{ijk}=\begin{cases}1&i=j=k,\\0&\text{その他},\end{cases}
+ \qquad
+ K_{ijk}=\begin{cases}1&i+j+k\equiv0\pmod q,\\0&\text{その他}.\end{cases}
+ \label{eq:two-local}
+\end{equation}
+$T$ は三地点の共有添字であり、$K$ は一地点に三本の添字を集めて和を検査する。$T$ では一つの番号を読めば残り二つは同じ番号である。$K$ では二つを読めば残り一つが決まる。例えば $q=5$ で二つの検査をつなぐと
+\begin{equation}
+ u=-(2+4)\equiv4,\qquad v=-(u+3)\equiv3\pmod5 .
+ \label{eq:two-checks}
+\end{equation}
+第一の検査で得た $u$ を $T$ で複製すれば、一方を第二の検査に渡し、もう一方を手元に残せる。いずれの計算にも割り算は要らない。
+
+\lead{台と入力}
+テンソル $B$ の成分が零でない番号の組全体を台 $\operatorname{supp}B$ と呼ぶ。外に出た添字を脚と呼び、脚 $j$ の番号の集合を $A_j$、その大きさを $d_j$ とする。脚の一部 $I$ を入力に選ぶとき、次の写像を考える。
+\begin{equation}
+ \rho_I:\operatorname{supp}B\longrightarrow\prod_{j\in I} A_j,
+ \qquad (s_j)_j\longmapsto(s_j)_{j\in I}.
+ \label{eq:read-map}
+\end{equation}
+どの入力にも続きがあることが全射性、続きが二通りないことが単射性である。$T$ では任意の一本、$K$ では任意の二本を選ぶと全単射になる。必要な入力の本数の違いは台の大きさがそれぞれ $q,q^2$ であることにも表れる。
+
+\section{方向を選んで読む}
+\label{sec:boundary-angle}
+単位ベクトル $g$ に対し、$g\cdot x$ が最大の頂点 $x$ を $T$ の入力に選ぶ。二頂点の射影が等しくなる方向は、対応する辺に垂直な二方向である。この有限個の方向を除けば、円周は幾つかの開いた弧に分かれ、各弧で順序は変わらない。
+
+一般に、脚 $j$ を平面の点 $x_j$ に置き、方向ごとに入力の集合 $I_g$ を選ぶ。有限個の例外方向を除き、各弧で $I_g$ が一定で、式\eqref{eq:read-map}が全単射になるとする。$r_j=\log_2 d_j$ と置くと、どの弧でも
+\begin{equation}
+ \sum_{j\in I_g}r_j=\log_2|\operatorname{supp}B|=:a_B .
+ \label{eq:input-bits}
+\end{equation}
+これは全単射の両側の要素数を数えた式である。従って入力の総ビット数からは、どちらの方向を向いたか分からない。そこで位置の射影を掛ける。
+
+\lead{境界の流束}
+$g(\theta)=(\cos\theta,\sin\theta)$ として、原論文の境界流束を平面で書くと
+\begin{equation}
+ F_B=\frac12\int_0^{2\pi}
+ \sum_{j\in I_{g(\theta)}} r_j\,x_j\cdot g(\theta)\,d\theta .
+ \label{eq:boundary-flux}
+\end{equation}
+例外方向の値は積分に影響しない。全点を $u$ だけ平行移動すると被積分関数の和には $a_B u\cdot g$ が加わるが、一周するとその積分は0になる。従って原点は自由に選べる。
+
+係数 $1/2$ は、原点から $(1,0)$ への線分で最大射影を積分した値が1になるように選んだ。実際、$\cos\theta$ が正の半周で積分すると2になる。正三角形の中心を原点とし、頂点 $a$ を角度0に取ろう。中心から頂点までの距離は $1/\sqrt3$ で、$a$ が最大になる範囲は $-\pi/3<\theta<\pi/3$ である。三頂点の寄与は等しいから、二値の共有添字について
+\begin{equation}
+ F_T=\frac{3}{2\sqrt3}\int_{-\pi/3}^{\pi/3}\cos\theta\,d\theta
+ =\frac32 .
+ \label{eq:flux-triangle}
+\end{equation}
+これは第1章で三辺を足して2で割った値である。
+
+\lead{一般の配置}
+有限集合 $P$ の最大射影を $h_P(g)=\max_{x\in P}x\cdot g$ とする。向かい合う方向を組にすると $h_P(g)+h_P(-g)$ は射影の幅になる。凸多角形の辺ベクトルを順に $v_i$ と書く。境界を一周すると射影は最小値から最大値へ進み、最小値に戻る。凸性により、両端を結ぶ二つの境界経路のそれぞれで射影は単調である。従って幅は $\tfrac12\sum_i|v_i\cdot g|$ である。
+\begin{equation}
+ \frac12\int_0^{2\pi}h_P(g(\theta))\,d\theta
+ =\frac14\sum_i\int_0^\pi |v_i\cdot g(\theta)|\,d\theta
+ =\frac12\sum_i\|v_i\|=\Delta(P).
+ \label{eq:flux-perimeter}
+\end{equation}
+線分は往復の二辺とすればよく、一点では積分は0である。独立な共有添字の積なら、それぞれの支持集合 $P_\nu$ で最大の点を一つ選ぶ。読んだ番号を同じ添字の全地点へ戻せば逆写像になる。従って幅 $q_\nu$ の添字ごとに式\eqref{eq:flux-perimeter}を使い、$F_Y=\sum_\nu\Delta(P_\nu)\log_2 q_\nu=W(Y)$ を得る。
+
+\section{箱の境界に残る脚}
+\label{sec:boundary-box}
+次は $T$ を多数並べ、$K$ でつなぐ。式\eqref{eq:two-checks}のように一方向から順に解けることを、方向を変えるたびに同じ配線で実現したい。以下は文献\cite[第8.2節、図1]{OpenAI2026ATG}の構成である。
+
+\lead{格子と平面を分ける}
+三地点 $a,b,c$ に対しては三次元の整数格子を使う。単位ベクトル $e_a,e_b,e_c$ に対し $\pi(e_x)=x$ と定め、線形に延ばす。例えば $\pi(2e_a+e_b)=2a+b$ である。頂点の座標が整数である必要はない。一般には異なる地点の数を $r$ として
+\begin{equation}
+ Q_R=\{1,\ldots,R\}^r,\qquad
+ \pi(o)=\sum_{x\in S}o_x x,\qquad o\in\mathbb Z^r
+ \label{eq:boundary-lattice}
+\end{equation}
+と置く。$\pi$ はここでは格子点の配置を表す。各 $o\in Q_R$ に共有添字の積を一つ置き、これをタイルと呼ぶ。タイルの地点 $x$ の脚は $\pi(o+e_x)/R$ にある。$R$ で割るのは箱の一辺を長くしても配置を有界に保つためである。
+
+一つの共有添字の支持集合を $P$ とし、$|P|\ge2$ とする。検査を置く格子点は
+\begin{equation}
+ C_R(P)=\bigcup_{x\in P}(Q_R+e_x)
+ \label{eq:check-sites}
+\end{equation}
+である。各 $y\in C_R(P)$ に $|P|$ 本の脚を持つ検査を置き、番号の和を法 $q$ で0とする。検査の $x$ 番の脚は、$y-e_x$ が箱の中ならそのタイルの $x$ 番の脚とつなぎ、外なら境界に残す。つないだ二本は同じ平面上の点 $\pi(y)/R$ にある。異なる格子点が平面上で重なっても、どの脚をつなぐかは格子の番号で区別する。
+
+\lead{二地点で箱を数える}
+$P=S=\{a,b\}$、$R=2$ の場合、二つの平行移動した箱は一つの点 $(2,2)$ だけを共有する。従って検査は $4+4-1=7$ 個ある。中央の検査だけは二本とも内部でつながり、残る六つは一本ずつ境界に脚を出す。
+図\ref{fig:check-box}では、例えば $(3,1)$ の検査は $a$ の脚で $(2,1)$ のタイルにつながる。$b$ の脚の相手は $(3,0)$ で、箱の外にある。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=1.1cm]
+ \draw[->] (0.45,0.52)--(3.6,0.52) node[right] {$y_a$};
+ \draw[->] (0.45,0.52)--(0.45,3.6) node[above] {$y_b$};
+ \foreach \i in {1,2,3}{
+  \node[below] at (\i,0.52) {$\i$};
+  \node[left] at (0.45,\i) {$\i$};
+ }
+ \fill[black!10] (0.8,1.8) rectangle (2.2,3.2);
+ \draw (1.8,0.8) rectangle (3.2,2.2);
+ \foreach \x/\y in {2/1,3/1,3/2}{\node at (\x,\y) {$a$};}
+ \foreach \x/\y in {1/2,1/3,2/3}{\node at (\x,\y) {$b$};}
+ \node at (2,2) {$ab$};
+ \node[right,align=left] at (4,2.6) {枠内は $Q_2+e_a$\\灰色は $Q_2+e_b$};
+ \node[right,align=left] at (4,1.35) {$a,b$ は内部につながる脚\\$ab$ は両方が内部につながる検査};
+\end{tikzpicture}
+\caption{格子上の七つの検査。各点に書かれていない方の脚が境界に残る。}
+\label{fig:check-box}
+\end{figure}
+
+\section{内部が一意に決まる理由}
+\label{sec:boundary-sweep}
+$g$ を固定し、$P$ の中で射影が最大の点を $x_*$ とする。検査は $x_*$ 以外の全ての脚を入力とし、その和の負を $x_*$ の脚へ出す。タイルでは逆に $x_*$ の脚から番号を読み、他の脚へ複製する。従って境界に残る脚のうち、検査の $x_*$ 以外の脚が入力になる。
+
+三地点で $g\cdot a>g\cdot b>g\cdot c$ としよう。タイル $o$ の番号を決める検査は $y=o+e_a$ にある。そこへ来る二つの番号の出所は
+\begin{equation}
+ o+e_a-e_b,\qquad o+e_a-e_c
+ \label{eq:previous-tiles}
+\end{equation}
+である。箱の外なら境界の入力をそのまま読める。箱の中なら、いずれも $o$ より射影が大きい。一般にも $x\ne x_*$ に対して
+\begin{equation}
+ g\cdot\pi(y-e_x)-g\cdot\pi(y-e_{x_*})
+ =g\cdot(x_*-x)>0 .
+ \label{eq:sweep-order}
+\end{equation}
+
+そこでタイルを中心の射影が大きい順に並べ、各タイルの直前に必要な検査を計算する。同じ射影のタイル同士には依存関係がない。検査の出力先が箱の外なら、入力がそろったところで境界の出力を計算すればよい。独立な添字が複数あっても、添字ごとに $x_*$ を選べば中心の順序は共通である。
+
+これで任意の境界入力に対し、全ての内部番号と境界出力を構成できた。また別の解があれば、最初に食い違う計算を取れる。その計算の入力は全て一致しているから、合同式の解または複製の結果が二通りあることになり、矛盾する。
+
+\lead{縮約の係数}
+内部の脚を縮約するときは、その番号を全ての可能な値にわたって足す。境界の組を固定すると、検査と複製を全て満たす項だけが1になる。上の一意性から、そのような項は高々一つである。従って境界テンソル $B$ の成分は0か1で、台から境界入力への射影は全単射になる。各脚の番号を独立に置換し、基底ごとに符号を付けても、置換は逆にたどれる。唯一の項の符号が変わりうるだけなので、成分は $0,\pm1$ となる。
+
+\section{境界だけを数えて内部のコストを得る}
+\label{sec:boundary-count}
+検査の数を $M_R(P)=|C_R(P)|$ とする。各検査には $|P|-1$ 本の入力がある。そのうち内部から来るものは、各タイルが出す $|P|-1$ 本ずつである。従って境界入力のビット数は
+\begin{equation}
+ (|P|-1)\bigl(M_R(P)-R^r\bigr)\log_2 q .
+ \label{eq:boundary-size}
+\end{equation}
+図\ref{fig:check-box}では $(7-4)\log_2 q=3\log_2 q$ となる。$R^r\le M_R(P)\le(R+1)^r$ だから、配置と幅を固定すれば境界の入力は $O(R^{r-1})$ ビットで済む。出力も各検査に一本、各タイルが受け取るものが一本なので、同じ次数である。
+
+\lead{引き算で流束を計算する}
+まず全検査の入力が全て境界に出ていると仮定する。一つの検査の入力は全て同じ点にあり、本数も方向によらない。従って式\eqref{eq:boundary-flux}で一周積分すると0になる。ここから実際には内部につながる脚を引く。タイル $o$ の寄与は、$\log_2 q/R$ をくくり出せば
+\begin{align}
+ -\sum_{x\in P\setminus\{x_*\}}(\pi(o)+x)\cdot g
+ &=h_P(g)-\sum_{x\in P}x\cdot g
+   -(|P|-1)\pi(o)\cdot g .
+ \label{eq:flux-subtract}
+\end{align}
+右辺の後ろ二項は $g$ に関して線形なので一周で消える。残る最大射影の積分は式\eqref{eq:flux-perimeter}で計算した。一つのタイルにつき $\Delta(P)\log_2 q/R$ である。全ての共有添字と $R^r$ 個のタイルについて足すと
+\begin{equation}
+ F_B=R^{r-1}W(Y).
+ \label{eq:box-flux}
+\end{equation}
+図\ref{fig:check-box}で二地点間の距離を1、$q=2$ とすれば、境界の入力は3ビットで、流束は2である。位置を重みとして使うことで、異なる量が得られた。
+
+\section{復元できることから下界へ}
+\label{sec:flux-lemma}
+ここまで計算したのは理想的な境界テンソル $B$ の流束である。近似 $B'$ には検査に反する成分が混じりうる。$B'$ の台からも同じ読み出しができると仮定してしまうと、近似で何が失われるかを問う意味がなくなる。
+
+\lead{原論文の補題7.1（平面での形）}
+以下の下界を文献\cite[第7節、補題7.1]{OpenAI2026ATG}から引用する。原論文のいうモジュラー・スペクトル平面の存在を仮定する。これは二進有理数のテンソルについて、原論文の定義5.1の二誤差を伴う漸近比較に対しても単調性を持つ評価を、平面の距離と両立させるための仮定である。存在は原論文の定理5.8による。
+
+尺度 $N\to\infty$ に対し、脚を置く有限点集合と方向の区切りを固定する。全脚のビット数は $O(N)$ とする。$B$ は成分が $0,\pm1$ の非零テンソルで、各弧の入力に対して式\eqref{eq:read-map}が全単射であるとする。$B'$ には一様上界 $M\ge0$ があるとする。すなわち、各地点を完備な通常のスペクトル空間へ、どの二点間の距離も増やさずに写したとき、そこでの $B'$ の値が常に $M$ 以下になることを求める。元の配置だけでの評価より強い条件である。
+
+誤差の条件は次のいずれかである。$\|\cdot\|_\infty$ は成分の絶対値の最大値とする。
+\begin{enumerate}
+\item 任意の固定した $c>0$ に対し、十分大きい $N$ で $\|B-B'\|_\infty\le2^{-cN}$。
+\item 固定した偶数 $D\ge2$、$\lambda_N\to\infty$、非負整数 $h_N$ に対し
+\begin{equation}
+ \begin{gathered}
+ B-B'=G+L,\quad G_J\in D^{\lceil\lambda_N N\rceil}\mathbb Z,\quad
+ \|L\|_\infty\le D^{-\lambda_N N},\\
+ D^{h_N}L_J\in\mathbb Z\quad\text{（全成分 $J$）},\qquad
+ \log_2(2+h_N)=o(N).
+ \end{gathered}
+ \label{eq:boundary-errors}
+\end{equation}
+\end{enumerate}
+このとき
+\begin{equation}
+ \boxed{M\ge F_B-o(N).}
+ \label{eq:boundary-lemma}
+\end{equation}
+第6章で仮定した相対誤差の消失だけから、この補題を直ちに適用することはできない。誤差の精度を上げ、増え続ける境界の位置も固定した有限集合に移す必要がある。
+
+\lead{なぜ全ての方向で読めることが役立つか}
+原論文の証明では、方向を分けた各領域に対応する遠方の点を一つずつ設ける。どの領域でも、届いた入力から台の元を復元し、それに同じ通し番号を付けられる。従って理想的な出力は、全ての遠方の点が $|\operatorname{supp}B|$ 通りの番号を共有する対角テンソルになる。係数が $-1$ のときは一地点だけで同じ符号を掛けて打ち消す。近似に対しても同じ整数係数の写像を使えば、合同条件を保てる。
+
+その費用の差を見よう。遠方の点の元になる集合を $P_0$ とし、$H$ を大きな正数とする。原論文の移動と複製の評価\cite[第7.1、7.2節]{OpenAI2026ATG}によると、戻ってくる補助対角テンソルの値を差し引いた後、準備と追加入力の転送に要する上界の主要項はそれぞれ
+\begin{equation}
+ H\Delta(P_0)a_B+M,\qquad \Delta(P_0)a_B-F_B
+ \label{eq:remote-costs}
+\end{equation}
+となる。出力の対角テンソルは $(H+1)P_0$ にあり、値は $(H+1)\Delta(P_0)a_B$ である。そこから式\eqref{eq:remote-costs}の二項を引くと $F_B-M$ が残る。補助対角テンソルは比較の両側に同じものが現れるために相殺できる。誤差の増幅を制御し、原論文の定理6.1でこの差を抑える部分は引用に含める。上の引き算だけでは補題の証明は完結しない。
+
+\section{発展　有限下界の証明をたどる}
+\label{sec:boundary-advanced}
+第\ref{sec:finite-two}節で引用した有限下界まで、どこにどの仮定が必要かを追おう。以下では定理6.1と同じ平面配置、共有添字の積、式\eqref{eq:two-data}の分解と式\eqref{eq:two-parameters}の係数を用いる。原論文の定理8.1の基数を2に固定し、$L=E_{\mathrm F},\ G=E_{\mathrm{mod}}$ と略記する。$w=W(Y)$ とし、誤差テンソル $V$ の値が目標を超える分を $K_V=\max\{0,\atgP(V)-w\}$ と置く。$K_0=0$ とする。確率の組 $p$ のエントロピーを $h(p)=-\sum_{i:p_i>0}p_i\log_2 p_i$ と書く。原論文の強い形は $\theta=1-\alpha-\beta>0$ のもとで
+\begin{equation}
+ \theta w-\atgP(Z)\le\alpha K_L+\beta K_G+
+ \Delta(S)h(\theta,\alpha,\beta)
+ \label{eq:strong-two}
+\end{equation}
+である\cite[定理8.1]{OpenAI2026ATG}。ここで $\theta$ は三つの比率の一つを表す。第\ref{sec:boundary-angle}節の積分変数とは区別する。
+
+\lead{体積と境界の比}
+原論文の補題8.2では、補助ワイヤを加えて、もとの配置の上界を距離が縮む写像に対しても使えるようにする。補助ワイヤの長さは目標の流束にも加わる。拡大したタイルの重みを $w_*$、地点数を改めて $r$ とする。箱を $t=R^3$ 組並列に使うと、境界の尺度 $N$ とタイルの総数 $n$ は
+\begin{equation}
+ N=tR^{r-1},\qquad n=tR^r=RN,\qquad F_B=Nw_*
+ \label{eq:volume-boundary}
+\end{equation}
+となる。従って $2^{-cn}$ という減衰は、固定した $c>0$ でも境界から見ると $2^{-cRN}$ になる。これが式\eqref{eq:boundary-errors}で係数を無限大まで大きくできる理由である。
+
+\lead{通常の誤差を何個まで残すか}
+$\ell>\alpha,\ u>\beta,\ \ell+u<1$ を選ぶ。まず各タイルを $L$ と $Y-L$ に展開する。$Y-L=Z+G$ をまだ分けないのは、$\|G\|_{\mathrm F}$ に上限がないためである。$\varepsilon=\|L\|_{\mathrm F}/\|Y\|_{\mathrm F}$ とすると $\|Y-L\|_{\mathrm F}/\|Y\|_{\mathrm F}\le1+\varepsilon$ である。
+
+原論文では各脚に独立な無作為の符号付き置換を入れる。境界入力の総ビット数を $A$ とし、$L$ の位置を $j$ 個指定した一項のフロベニウスノルムの二乗平均平方根を
+$2^{A/2}\varepsilon^j(1+\varepsilon)^{n-j}$ 以下に抑える。この確率的評価は文献\cite[第8.2節、29--30頁]{OpenAI2026ATG}から引用する。$j>\ell n$ の項の和について三角不等式を使い、共通因子 $2^{A/2}$ を除くと
+\begin{align}
+ \sum_{j>\ell n}^{n}\binom nj\varepsilon^j(1+\varepsilon)^{n-j}
+ &\le 2^{-\ell n}\sum_{j=0}^n\binom nj(2\varepsilon)^j(1+\varepsilon)^{n-j}
+ \notag\\
+ &=2^{-\ell n}(1+3\varepsilon)^n
+ =2^{-(\ell-\alpha)n}.
+ \label{eq:boundary-tail}
+\end{align}
+最初の不等式では各項に $2^{j-\ell n}>1$ を掛けた。二項定理で $2\varepsilon$ と $1+\varepsilon$ が足され、式\eqref{eq:two-parameters}の3が現れた。平均の評価を満たす置換を一組選べる。$A=O(N)$ なので、共通因子を戻しても指数 $A/2-(\ell-\alpha)RN$ を $N$ で割った値は $-\infty$ に向かう。最大成分もこのノルムで抑えられる。
+
+\lead{合同条件の誤差を何個まで残すか}
+残った $Y-L$ を $Z+G$ に展開する。$G$ が $k$ 個入る項では、他の $n-k$ 個に分母 $2^b$ を許しても、2の指数は少なくとも
+\begin{equation}
+ kq-(n-k)b>n\{u(q+b)-b\}>0\qquad(k>un)
+ \label{eq:boundary-div}
+\end{equation}
+となる。最後の不等式は $u>b/(b+q)=\beta$ による。検査と符号付き置換は整数係数なので、これらの項を足しても共通の2の冪で割り切れる。先に捨てた通常の誤差は $2^{bn}$ を掛ければ整数成分になる。固定した $b$ に対して $\log_2(2+bn)=o(N)$ であり、式\eqref{eq:boundary-errors}の分母条件も満たす。
+
+\lead{和をどこで取るか}
+残した項では $Z,L,G$ の出現比率を $p_Z,p_L,p_G$ とすると $p_L\le\ell,\ p_G\le u$ である。箱全体で一度に並べ方を選ぶと、その番号を遠くまで共有する費用がかかる。そこで各中心の $t$ 枚だけで選ぶ。局所比率 $p$ を固定した並べ方が $m$ 通りなら、それぞれが独立試行で確率 $2^{-t h(p)}$ を持つから $m\le2^{t h(p)}$ である。中心ごとに三種類の個数を指定するための総ビット数は高々
+\begin{equation}
+ 3R^r\log_2(t+1),\qquad
+ \frac{3R^r\log_2(t+1)}{N}=\frac{3\log_2(R^3+1)}{R^2}\to0 .
+ \label{eq:boundary-counts}
+\end{equation}
+
+原論文では、この局所的な和と補助ワイヤの評価を組み合わせる。$d=w-\atgP(Z)$ と書くと、全体の比率 $p$ に対する一枚当たりの上界は、任意に小さく取れる余裕を除き
+\begin{equation}
+ w_*-p_Z d+p_LK_L+p_GK_G+\Delta(S)h(p)
+ \label{eq:boundary-budget}
+\end{equation}
+となる\cite[第8.2節、30--31頁]{OpenAI2026ATG}。式\eqref{eq:strong-two}が破れると $\theta d>\alpha K_L+\beta K_G+\Delta(S)h(\theta,\alpha,\beta)$ となる。右辺の三項を対応する比率で書き直して $p_Z$ で割った量は、$p_L,p_G$ のそれぞれについて非減少である（演習5）。従って $\ell,u$ を $\alpha,\beta$ に十分近く取れば、残る全ての比率で式\eqref{eq:boundary-budget}が $w_*$ を一定量下回る。
+
+距離を $R$ で割ると、この不足は全体で $N$ に比例する。原論文では境界の位置を十分細かい固定格子へ移し、その輸送費と流束の変化をともに不足分の四分の一以下にする。全脚が $O(N)$ ビットなので、一ビット当たりの移動距離を小さくすればよい。式\eqref{eq:boundary-counts}の個数指定の費用も固定格子上で $o(N)$ に収まる。こうして式\eqref{eq:boundary-lemma}と矛盾する。補助ワイヤによる一様評価、縮約に必要な距離を増やさない写像の延長、一地点だけの添字の処理は原論文に依存する。
+
+\lead{第6章の式に戻る}
+最後に $K_V$ を形だけから抑えよう。$o\in S$ に全ての番号を集め、各地点 $x$ へその地点の番号をワイヤで送る。$o$ で係数 $V_J$ を掛ければ任意の $V$ を作れる。地点 $x$ の次元を $d_x$ とすると
+\begin{equation}
+ \atgP(V)\le\sum_{x\in S}\|x-o\|\log_2 d_x
+ \le\operatorname{diam}(S)\log_2 D_Y .
+ \label{eq:boundary-format}
+\end{equation}
+$w\ge0$ だから $K_V$ にも同じ上界が使える。さらに対数の凹性から
+$h(p)\le\log_2\bigl(\sum_{i:p_i>0}p_i/p_i\bigr)\le\log_2 3$
+である。式\eqref{eq:strong-two}にこの二つの評価を入れれば、式\eqref{eq:two-finite}が得られる。
+
+\section{発展　次元に関する帰納}
+\label{sec:boundary-induction}
+平面の存在を仮定して得た下界を、平面の存在証明にも使ってよいのだろうか。原論文では、下界を使う次元と、これから構成する次元を分けている\cite[命題5.7、定理5.8、第9--15節]{OpenAI2026ATG}。以下はその証明の道筋である。
+
+出発点は一次元の直線である。あるモジュラー・スペクトル空間に既にユークリッド $k$ 次元平坦部があるとし、どのモジュラー・スペクトル空間にも $(k+1)$ 次元の平坦部がないと仮定する。原論文の命題5.7により、単位 $(k+1)$ 次元立方体の頂点間距離を任意の精度で再現することもできなくなる。
+
+\lead{圧縮と経路制御}
+この距離の制約を利用して、内部ワイヤの束を全体の幅が小さい束に置き換える。問題は、縮約を計算する際にどの記憶場所から値を読んだかを検査する費用である。原論文の第11節では、番地の並びが置換であり、各値がその番地の入力と一致することを検査する。第12--14節では短い番地の置換に分解し、局所的な距離の検査を使って経路の総費用を抑える。第15節では圧縮した計算を元のネットワークに組み込み、差を取って等号を検査するテンソルを取り出す。
+
+\lead{どこで矛盾するか}
+$k$ 次元の座標軸の両端 $-e_j,e_j$ を結ぶ二値ワイヤを合計 $E$ 本置けば、目標の値は $2E$ である。原論文の構成では、その近似 $C$ の値がある固定した $\delta>0$ に対し $2E-\delta E$ 以下になる。一方、分母の指数を $B$ とし、$\log_2(B+1)=o(E)$、各成分の誤差が $2^{4E}$ の整数倍と絶対値 $2^{-4E}$ 以下の数の和であれば、既存の $k$ 次元での系8.5は
+\begin{equation}
+ \atgP_k(C)\ge 2E-O_k\bigl(1+\log_2(1+B/E)\bigr)=2E-o(E)
+ \label{eq:boundary-frame}
+\end{equation}
+を与える。$\atgP_k$ は全 $k$ 次元空間で整合する系にわたる上限である。両評価は大きい $E$ では両立しない。これで次の次元へ進む。とくに平面を得る段階で必要なのは一次元の下界であり、第\ref{sec:rank-two-errors}節の行列の評価でも足りる。圧縮の構成と精度の保証は原論文からの引用である。
+
+\section{Leanによる形式証明}
+\label{sec:lean-seven}
+\texttt{Boundary.lean} では、境界からの復元を三つの命題に分けた。
+\begin{description}
+\item[\texttt{shared\_read\_bijective}] 添字 $i$ ごとに読み出す脚を一本選ぶ。各添字の全ての脚で値が一致する組から、選んだ脚の値だけを取り出す写像が全単射である。逆写像は同じ値を全ての脚に書き戻す。
+\item[\texttt{check\_unique}] 正の法 $q$ に対し、既知の番号の和を $s$ とすると、$\mathbb Z/q\mathbb Z$ で $z+s=0$ を満たす $z$ がただ一つある。
+\item[\texttt{sweep\_unique}] $n$ 個の計算を $0,\ldots,n-1$ と並べる。各段階 $i$ の規則は、それより前の $i$ 個の値だけを受け取る。この規則に従う長さ $n$ の列がただ一つある。
+\end{description}
+
+最後の定理で \texttt{Fin i.val} は $0$ 以上 $i$ 未満の番号の型である。境界から来る入力は規則を決める時点で固定しておく。存在には小さい番号の答えから順に値を定める再帰を、一意性には同じ順序の帰納法を用いた。実際の格子でこの順序が使えることは式\eqref{eq:sweep-order}で紙上に示した。格子全体の縮約、方向積分、補題7.1と定理8.1、次元帰納は形式化していない。
+
+\section{演習問題と略解}
+\label{sec:ex-seven}
+\begin{enumerate}
+\item 法6で $z+2+5=0$ を解け。検査を $2z+2+4=0$ に替えると一意性は保たれるか。
+\item 図\ref{fig:check-box}で $g\cdot a>g\cdot b$ とする。境界の入力となる三つの検査の座標を挙げよ。方向を逆にするとどうなるか。
+\item 一辺1の正方形の四頂点で幅4の番号を共有する。式\eqref{eq:flux-perimeter}から流束を求めよ。
+\item 二地点の箱で $R$ を任意の正整数とし、検査の総数と境界入力の本数を求めよ。
+\item $x=p_L,\ y=p_G,\ z=1-x-y>0$ とする。$y$ を固定したとき $h(z,x,y)/z$ が $x$ について非減少であることを示せ。
+\end{enumerate}
+
+\lead{1}
+$z\equiv-7\equiv5$。後者では $2z\equiv0$ より $z=0,3$ の二通りとなる。未知数の係数を1にした理由がここにある。
+
+\lead{2}
+$b$ の脚が境界に残るのは $a$ だけが書かれた $(2,1),(3,1),(3,2)$ である。逆方向では $(1,2),(1,3),(2,3)$ に替わる。
+
+\lead{3}
+半周長は2、番号は $\log_2 4=2$ ビットだから流束は4である。
+
+\lead{4}
+二つの箱の重なりは $(R-1)^2$ 点である。検査は $2R^2-(R-1)^2=R^2+2R-1$ 個、境界入力はそこから $R^2$ を引いた $2R-1$ 本である。
+
+\lead{5}
+$x,y>0$ で微分すると
+\begin{equation}
+ z^2\frac{\partial}{\partial x}\frac{h(z,x,y)}{z}
+ =z\log_2(z/x)+h(z,x,y)
+ =-(1-y)\log_2 x-y\log_2 y\ge0 .
+ \label{eq:boundary-derivative}
+\end{equation}
+$x=0$ または $y=0$ には連続性を使う。$x,y$ を交換しても同じ議論ができる。非負の $K_L,K_G$ に対し $(xK_L+yK_G)/z$ もそれぞれの変数について非減少である。
+
+\lead{文献と次章への準備}
+これで第II部を終える。第\ref{sec:boundary-advanced}節では、整数倍であることと絶対値が小さいことを同時に使った。次章では数の範囲を広げる。例えば $\sqrt2$ を含む式で $\sqrt2$ を $-\sqrt2$ に替えると、同じ代数的関係を保ったまま絶対値が変わりうる。実際に $\sqrt2-1$ の絶対値は約0.414だが、$-\sqrt2-1$ の絶対値は約2.414である。両者の積は $-1$ になる。一つの見方で小さい数が、別の見方でどれだけ大きくなるかを知る手掛かりが、この積にある。
