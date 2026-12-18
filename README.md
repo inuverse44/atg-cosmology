@@ -26,6 +26,8 @@ ATGを初めて学ぶ読者のための日本語教科書と Lean 4 による証
 
 本文と設計書で [BibTeX の文献データ](tex/references.bib) を共有します。原稿では `\cite[第3.1節]{OpenAI2026ATG}` のように引用します。下記の latexmk コマンドで BibTeX も実行され、各 PDF の巻末には、その原稿で引用した文献が引用順に並びます。
 
+PDF の濃紺の式番号（`\eqref`）、図表・節番号（`\ref`）、引用番号（`\cite`）から参照先に移動できます。[文献スタイル](tex/linked.bst) は各文献のタイトルを DOI にリンクします。文献を追加するときは `doi` に識別子だけを、DOI がない場合は `url` に公式の公開ページを記入します。arXiv 版も併記する場合は `archivePrefix = {arXiv}` と `eprint` を指定します。
+
 ## 再現手順
 
 Elan と Python 3 を用意し、リポジトリ直下で実行します。Lean と Mathlib は v4.35.0 に固定しています。
