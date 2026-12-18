@@ -2,7 +2,7 @@
 
 ATGを初めて学ぶ読者のための日本語教科書と Lean 4 による証明。各章の冒頭で前提を復習し、手計算と形式証明を対応させます。
 
-**[教科書を読む（PDF）](output/main.pdf)** · [序章の原稿](tex/chapters/00-introduction.tex) · [設計書 PDF](output/design.pdf) · [出典と検証範囲](notes/source-map.md)
+**[教科書を読む（PDF）](output/main.pdf)** · [序章の原稿](tex/chapters/00-introduction.tex) · [設計書 PDF](output/design.pdf) · [執筆引き継ぎ](HANDOFF.md) · [出典と検証範囲](notes/source-map.md)
 
 ## 序章　なぜ算術的テンソル幾何学と宇宙論なのか
 
