@@ -1,0 +1,223 @@
+\chapter{二誤差下界の定理と使い方}
+\label{ch:two-error}
+
+単位正三角形の三頂点で一つのビットを共有する。目標 $Y$ の成分を三桁の二進数で指定すると、$000$ と $111$ の欄だけが1である。ある頂点から残りの二頂点を見れば、行列の行は二本で、ランクは2である。ところが近似のコストを見積もるときには、空いている六つの欄も数えておく必要がある。そこにも誤差が入るからである。
+
+\section{三つの数を区別する}
+\label{sec:three-counts}
+$n$ 個のコピーを並べると、各頂点には長さ $n$ のビット列が来る。三つの列を独立に選べば $2^{3n}$ 通り、全てが一致する選び方は $2^n$ 通りである。一頂点を行に取ると、各行の1は一つずつ異なる列に現れる。従って
+\begin{equation}
+ D_{Y^{\otimes n}}=8^n,\qquad
+ \|Y^{\otimes n}\|_{\mathrm F}^2=2^n,\qquad
+ \operatorname{rank}(Y^{\otimes n}\text{ の行列化})=2^n .
+ \label{eq:three-counts}
+\end{equation}
+左から順に全成分数、成分の絶対値の二乗和、独立な行の数である。後の二つが一致するのは、この例の特徴である。
+
+第\ref{sec:rank-limit}節の式\eqref{eq:rank-limit}は、近似後も各カットでほぼ $2^n$ 本の独立な行が残ると教えてくれる。この情報だけで式\eqref{eq:spec-exact}の左辺の $3n/2$ を回復できるだろうか。式\eqref{eq:cut-u}で $d=2^n$ とした $U$ は全カットでランクがちょうど $2^n$ だが、式\eqref{eq:cut-cost}から
+\begin{equation}
+ \atgP(U)\le\log_2(2^n-1)+\tfrac32\log_2 3
+ < n+\tfrac32\log_2 3 .
+ \label{eq:gap-n}
+\end{equation}
+$n$ で割ると右辺は1に近づく。ここで $U$ が良い近似だとは主張していない。ランクだけを条件にすると、この $U$ まで許してしまうのである。
+
+\section{有限サイズでの二誤差下界}
+\label{sec:finite-two}
+平面の空でない有限集合 $S$ に戻ろう。$Y$ を空でない $I_\nu\subseteq S$ で幅 $d_\nu\ge1$ の添字を独立に共有する積とする。地点 $x$ の次元は $x$ に来る幅の積だから、全成分数は
+\begin{equation}
+ D_Y=\prod_{x\in S}\left(\prod_{\nu:\,x\in I_\nu}d_\nu\right)
+     =\prod_\nu d_\nu^{|I_\nu|}.
+ \label{eq:format-size}
+\end{equation}
+$\operatorname{diam}(S)$ は二地点間の距離の最大値である。$\atgP$ は式\eqref{eq:spec-sup}の通り、平面全体で整合する複素スペクトル汎関数の系にわたる上限を表す。
+
+\lead{定理6.1（原論文の定理1.1後半を引用）}
+同じ形のテンソルを共有添字の標準基底で書き、整数 $b\ge0,\ q\ge1$ に対して
+\begin{equation}
+ Y=Z+E_{\mathrm{mod}}+E_{\mathrm F},\qquad
+ Z_J\in2^{-b}\mathbb Z,\quad
+ (E_{\mathrm{mod}})_J\in2^q\mathbb Z
+ \quad\text{（全成分 $J$）}
+ \label{eq:two-data}
+\end{equation}
+とする。次の二つの無次元量を用いる。
+\begin{equation}
+ \varepsilon_{\mathrm F}=\frac{\|E_{\mathrm F}\|_{\mathrm F}}{\|Y\|_{\mathrm F}},
+ \qquad \alpha=\log_2(1+3\varepsilon_{\mathrm F}),\qquad
+ \beta=\frac{b}{b+q}.
+ \label{eq:two-parameters}
+\end{equation}
+$\alpha+\beta<1$ ならば
+\begin{equation}
+ \boxed{(1-\alpha-\beta)\atgP(Y)-\atgP(Z)
+ \le(\alpha+\beta)\operatorname{diam}(S)\log_2 D_Y+\Delta(S)\log_2 3.}
+ \label{eq:two-finite}
+\end{equation}
+これは文献\cite[定理1.1、式(1.1)]{OpenAI2026ATG}の $G,L$ を順に $E_{\mathrm{mod}},E_{\mathrm F}$ と書いたものである。$E_{\mathrm{mod}}$ のノルムに制限はない。$Y$ が整数成分を持つので、差し引きで決まる $E_{\mathrm F}$ の各成分も $2^{-b}\mathbb Z$ に入る。
+
+\lead{どこまでが引用か}
+式\eqref{eq:two-finite}自体の証明には原論文の定理8.1が必要になる。同定理では二つの誤差に別々の係数が付き、三つの重み $1-\alpha-\beta,\alpha,\beta$ のエントロピーが現れる。両方の誤差に共通の上界 $\operatorname{diam}(S)\log_2 D_Y$ を用い、エントロピーを $\log_2 3$ で抑えたものが原論文の式(8.1)である\cite[第8.4節]{OpenAI2026ATG}。平面でこの結果を使えることも含めて引用し、以下ではその帰結を導く。
+
+\section{一コピーでどれだけ分かるか}
+\label{sec:finite-use}
+まず適用できる範囲を調べよう。$\alpha<1-\beta$ の両辺を2の指数に置くと
+\begin{equation}
+ \varepsilon_{\mathrm F}<\frac{2^{q/(b+q)}-1}{3}.
+ \label{eq:two-threshold}
+\end{equation}
+$b=0$ なら右辺は $1/3$、$b=q$ なら $(\sqrt2-1)/3$ に下がる。等号の場合は定理の範囲外である。条件を満たすときは $Z=0$ も排除される。実際、$\atgP(0)=-\infty$ なので式\eqref{eq:two-finite}の左辺が有限の右辺を超えてしまう。
+
+計算を見通しよくするため、目標と配置だけから決まる三つの数を
+\begin{equation}
+ w=W(Y)=\atgP(Y),\qquad A=\operatorname{diam}(S)\log_2 D_Y,\qquad
+ C=\Delta(S)\log_2 3
+ \label{eq:two-constants}
+\end{equation}
+と置く。最初の等号列には式\eqref{eq:spec-W}を使った。$e=\alpha+\beta$ と書いて式\eqref{eq:two-finite}を移項すると
+\begin{equation}
+ \atgP(Z)\ge w-e(w+A)-C .
+ \label{eq:two-loss}
+\end{equation}
+$ew$ は左辺の目標値に掛かっていた係数から、$eA$ は右辺の全成分数から来る。誤差を小さくしても $C$ は残る。
+
+冒頭の正三角形では直径が1、半周長が $3/2$ なので、$w=3/2,\ A=3,\ C=(3/2)\log_2 3$ である。$b=0$ かつ $E_{\mathrm F}=0$ としても、式\eqref{eq:two-loss}の右辺は約 $-0.88$ である。非零テンソルの値は既に0以上と分かっている。これは共通の上界を使った代償である。実際、この整数合同の場合には、原論文の定理8.1から直接 $\atgP(Z)\ge w$ が得られる\cite[定理8.1]{OpenAI2026ATG}。
+
+では、粗い式\eqref{eq:two-loss}だけを使っても、コピー数を増やせば定数 $C$ の影響を小さくできるだろうか。
+
+\section{固定した目標を繰り返す}
+\label{sec:copy-limit}
+\lead{系6.2（原論文の系1.2前半）}
+$S,Y$ を固定する。各整数 $n\ge1$ で式\eqref{eq:two-data}の目標を $Y^{\otimes n}$ に替え、出力を $Z_n$、誤差を $E_{\mathrm{mod},n},E_{\mathrm F,n}$、整数を $b_n\ge0,\ q_n\ge1$ とする。
+\begin{equation}
+ \frac{b_n}{q_n}\longrightarrow0,\qquad
+ \varepsilon_{\mathrm F,n}=\frac{\|E_{\mathrm F,n}\|_{\mathrm F}}
+ {\|Y\|_{\mathrm F}^{n}}\longrightarrow0
+ \label{eq:two-limits}
+\end{equation}
+ならば
+\begin{equation}
+ \boxed{\displaystyle\liminf_{n\to\infty}\frac{\atgP(Z_n)}{n}\ge W(Y).}
+ \label{eq:copy-liminf}
+\end{equation}
+
+\lead{証明}
+$Z_n$ は $n$ コピーまとめて選んでよい。特に $Z_1^{\otimes n}$ と仮定しない。まず目標の成分番号は元の番号の $n$ 個組であり、各成分は対応する $n$ 個の成分の積である。従って
+\begin{align}
+ D_{Y^{\otimes n}}&=D_Y^n,\qquad
+ \log_2 D_{Y^{\otimes n}}=n\log_2 D_Y, \label{eq:format-power}\\
+ \|Y^{\otimes n}\|_{\mathrm F}^2
+ &=\sum_{J_1,\ldots,J_n}\prod_{i=1}^n |Y_{J_i}|^2
+ =\prod_{i=1}^n\left(\sum_{J_i}|Y_{J_i}|^2\right)
+ =\|Y\|_{\mathrm F}^{2n}.
+ \label{eq:norm-power}
+\end{align}
+各 $J_i$ は零成分を含む全ての欄を走る。正の平方根を取れば式\eqref{eq:two-limits}の分母になる。また式\eqref{eq:spec-sup-product}より $\atgP(Y^{\otimes n})=nw$ である。
+
+次に式\eqref{eq:two-parameters}を各 $n$ で計算する。対数の連続性と $q_n>0$ から
+\begin{equation}
+ \alpha_n=\log_2(1+3\varepsilon_{\mathrm F,n})\to0,\qquad
+ 0\le\beta_n=\frac{b_n}{b_n+q_n}\le\frac{b_n}{q_n}\to0 .
+ \label{eq:two-small}
+\end{equation}
+従って $e_n=\alpha_n+\beta_n$ は0に収束し、ある $N$ 以降は常に $e_n<1$ となる。ここで初めて定理6.1を適用する。配置は変わらないから、式\eqref{eq:two-constants}の $A$ は $nA$ に、$C$ はそのまま $C$ になる。従って
+\begin{align}
+ (1-e_n)nw-\atgP(Z_n)&\le e_n nA+C, \label{eq:copy-finite}\\
+ \frac{\atgP(Z_n)}{n}&\ge w-e_n(w+A)-\frac Cn .
+ \label{eq:copy-normal}
+\end{align}
+二行目では移項して正の $n$ で割った。任意の $\eta>0$ に対し、十分大きい $n$ では $e_n(w+A)$ と $C/n$ がそれぞれ $\eta/2$ 未満になる。従ってその先の全ての値が $w-\eta$ 以上である。これが式\eqref{eq:copy-liminf}の意味であり、上からの評価も列の収束も必要ない。\hfill$\square$
+
+\lead{正三角形に戻る}
+式\eqref{eq:copy-normal}は
+\begin{equation}
+ \frac{\atgP(Z_n)}n\ge\frac32-\frac92 e_n-\frac{3\log_2 3}{2n}
+ \label{eq:copy-triangle}
+\end{equation}
+となる。例えば $n=100$ で $e_n\le0.01$ なら右辺は $1.431$ 以上 である。コピー数を増やすだけで小さくなるのは最後の項である。中央の項を消すには誤差に関する仮定を使った。
+
+具体的に、$n\ge2$ で $Y^{\otimes n}$ の二つの1をそれぞれ $1-2^n$ と $1/2$ に書き換えて $Z_n$ としよう。最初の欄の差 $2^n$ を $E_{\mathrm{mod},n}$ に、次の欄の差 $1/2$ を $E_{\mathrm F,n}$ に入れる。その他の誤差成分は全て0である。$b_n=1,\ q_n=n$ と取れば
+\begin{equation}
+ \beta_n=\frac1{n+1},\qquad
+ \varepsilon_{\mathrm F,n}=\frac{1}{2\sqrt{2^n}} .
+ \label{eq:two-example}
+\end{equation}
+$n=100$ では $\alpha_n=\log_2(1+3\cdot2^{-51})<10^{-12}$ なので、実際に $e_n<0.01$ となる。全体の差のノルムは $2^n$ を超える。それでも、合同条件を満たす部分を分けることで下界が得られた。
+
+\section{どのワイヤ積に下界が付くか}
+\label{sec:wire-maximum}
+\lead{系6.3（原論文の系1.2後半）}
+系6.2の仮定に加え、$S$ 上のワイヤの積 $B_{n,j}$ から各地点の線形写像で $T_{n,j}$ を作り、
+\begin{equation}
+ Z_n=\sum_{j=1}^{m_n}T_{n,j},\qquad
+ T_{n,j}\le B_{n,j},\qquad m_n\ge1,\qquad
+ \frac{\log_2 m_n}{n}\to0
+ \label{eq:copy-sum}
+\end{equation}
+と書けるとする。最後の条件を $m_n=2^{o(n)}$ とも書く。このとき
+\begin{equation}
+ M_n:=\max_{1\le j\le m_n} W(B_{n,j})\ge nW(Y)-o(n).
+ \label{eq:wire-max}
+\end{equation}
+
+\lead{証明}
+項ごとに使う空間を各地点で別のブロックに入れる。各ブロックを共通の出力空間に写し、同じ地点に来たベクトルを足す線形写像を施すと、直和から通常の和が得られる。式\eqref{eq:spec-final}と制限の単調性から
+\begin{align}
+ \atgP(Z_n)&\le\max_{1\le j\le m_n}\atgP(T_{n,j})
+                    +\Delta(S)\log_2 m_n \notag\\
+ &\le M_n+\Delta(S)\log_2 m_n .
+ \label{eq:wire-upper}
+\end{align}
+ここで $\atgP(B_{n,j})=W(B_{n,j})$ を使った。式\eqref{eq:copy-finite}と挟み合わせれば
+\begin{equation}
+ M_n\ge nw-\underbrace{\bigl[ne_n(w+A)+C+\Delta(S)\log_2 m_n\bigr]}_{r_n}.
+ \label{eq:wire-remainder}
+\end{equation}
+実際に $r_n$ を $n$ で割ると、第一項は式\eqref{eq:two-small}により、第二項は $C$ が定数なので、第三項は式\eqref{eq:copy-sum}により0に収束する。従って $r_n=o(n)$ である。\hfill$\square$
+
+最大値を取る番号 $j$ は $n$ ごとに違ってよい。例えばある構成に、幅1のワイヤを零写像で送る項を一つ追加しても、出力は変わらない。その項のコストは0である。従って全項に同じ下界を要求することはできない。
+
+単位正三角形ではどの辺も長さ1だから、一項のコストはその項に使う全ワイヤの幅の二進対数の和である。少なくとも一項で $3n/2-o(n)$ ビットが必要になる。これは必要条件であり、その容量で構成できるかどうかは別の問いである。
+
+\section{Leanによる形式証明}
+\label{sec:lean-six}
+\texttt{TwoError.lean} は式\eqref{eq:copy-finite}以降の実数の計算を二つの定理にまとめている。$p$ を出力の値、$m$ を評価したい量、$s$ を和を取るために加わる上界の項とする。ここでの $m$ は項数とは別の実数である。
+\begin{Verbatim}[fontsize=\small]
+theorem copy_bound {n w a c e p m s : Real} (hn : 0 < n)
+    (h : (1 - e) * (n * w) - p ≤ e * (n * a) + c)
+    (hs : p ≤ m + s) :
+    w - e * (w + a) - c / n - s / n ≤ m / n
+\end{Verbatim}
+\texttt{h} に有限下界を渡す。$a=A,\ c=C,\ e=e_n,\ p=\atgP(Z_n)$ と読み、$m=p,\ s=0$ とすれば式\eqref{eq:copy-normal}になる。$m=M_n,\ s=\Delta(S)\log_2 m_n$ として \texttt{hs} に式\eqref{eq:wire-upper}を渡せば、式\eqref{eq:wire-remainder}を $n$ で割った形になる。
+
+\texttt{copy\_liminf} では $n$ を自然数とし、$e_n\to0$ と $s_n/n\to0$ を仮定する。$n>0$ と $e_n<1$ がいずれも十分先で成り立つことを使い、上の下界が $w$ に収束することから $m_n'/n$ の下極限を評価する。ここで $m_n'$ はコードの \texttt{m n} を表す。下極限には $+\infty$ も扱える拡張実数 \texttt{EReal} を使った。有限下界の適用前に $\atgP(Z_n)=-\infty$ となる番号があれば、その有限個の値を実数の0で補ってよい。下極限は変わらない。
+
+式\eqref{eq:two-small}の対数と分数の極限、テンソル冪の成分計算、直和による評価は紙上で行った。Leanの二定理は原論文の定理1.1を証明するものではない。
+
+\section{演習問題と略解}
+\label{sec:ex-six}
+\begin{enumerate}
+\item 三地点 $x,y,z$ に $Y=D_{\{x,y\}}(2)\otimes D_{\{y,z\}}(3)$ を置く。全成分数、非零成分数、$x$ と残りを分けるカットのランクを求めよ。
+\item $b=1,\ q=2$ のとき、相対誤差 $1/5$ と $1/6$ のどちらに定理6.1を適用できるか。
+\item 正三角形の例で、$Y^{\otimes n}$ の非零成分を一つだけ0にしたものを $Z_n$ とする。$E_{\mathrm{mod},n}=0$ として式\eqref{eq:two-limits}を確かめよ。
+\item 式\eqref{eq:copy-triangle}で $e_n=0$ とする。この式の右辺が初めて1を超えるコピー数を求めよ。
+\item 系6.3の項数を $m_n=n^2$ または $m_n=2^{\lceil n/4\rceil}$ とする。式\eqref{eq:wire-remainder}から得られる $M_n/n$ の下極限の下界をそれぞれ求めよ。
+\end{enumerate}
+
+\lead{1}
+各地点の次元は順に $2,6,3$ なので、全成分数は36。二つの共有番号の組ごとに1が一つあるので非零成分数は6。$x$ 側の二行はそれぞれ三つの1を持ち、位置が重ならないのでランクは2である。
+
+\lead{2}
+条件は $(1+3\varepsilon_{\mathrm F})^3<4$ である。$(8/5)^3=512/125>4$、$(3/2)^3=27/8<4$ なので $1/6$ の場合だけ適用できる。
+
+\lead{3}
+$b_n=0,\ q_n=1$ と取れる。誤差のノルムは常に1だが、式\eqref{eq:three-counts}より相対誤差は $2^{-n/2}$ であり0に収束する。
+
+\lead{4}
+$n>3\log_2 3=\log_2 27$ が条件である。$16<27<32$ より5コピーで初めて超える。
+
+\lead{5}
+前者では $2\log_2 n/n\to0$ なので $W(Y)$。後者では $\lceil n/4\rceil/n\to1/4$ なので $W(Y)-\Delta(S)/4$ が下界となる。項数の仮定を外した影響は、和を直和で抑える段階に現れる。
+
+\lead{文献と次章への準備}
+本章の二つの系は文献\cite[系1.2]{OpenAI2026ATG}の証明を展開した。残る問いは、有限下界の中に幾何学が入る仕組みである。三角形の頂点をある方向に射影し、最も先に来る頂点を一つ選べば、そこで読んだ番号から三頂点の番号を全て復元できる。多数の共有添字を格子に並べたとき、境界で読める番号だけから内部の共有をどこまで復元できるだろうか。

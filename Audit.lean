@@ -4,6 +4,9 @@ import Restriction
 import CutRank
 import Spectrum
 import MinorBound
+import TwoError
+#print axioms AtgCosmology.copy_bound
+#print axioms AtgCosmology.copy_liminf
 #print axioms AtgCosmology.mix_scale
 #print axioms AtgCosmology.mix_vanish
 #print axioms AtgCosmology.minor_dvd
