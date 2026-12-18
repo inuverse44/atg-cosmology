@@ -1,0 +1,327 @@
+\chapter{高さ・トレース・分母}
+\label{ch:trace}
+
+$\sqrt2-1$ と $-\sqrt2-1$ を掛けると $-1$、足すと $-2$ になる。どちらの計算でも $\sqrt2$ は消える。ここで、もとの数を3で割ってみよう。
+\begin{equation}
+ \frac{\sqrt2-1}{3}+\frac{-\sqrt2-1}{3}=-\frac23 .
+ \label{eq:trace-first}
+\end{equation}
+和は有理数になったが、まだ整数の下界は使えない。両項を3倍すれば整数になり、さらに8倍すれば8で割り切れる。ただし、各項に含まれていた近似誤差も24倍になる。
+
+一方の埋め込みで値をほとんど変えず、他方で大きく変えるような数を掛けられないだろうか。この問いを考えるには、分母を払うための条件と、各埋め込みで許せる倍率を分けて書くのがよい。
+
+\section{共役を足す}
+\label{sec:trace-sum}
+次数 $r$ の数体 $K$ の元 $x$ に対し、体の\textbf{トレース}を
+\begin{equation}
+ \operatorname{Tr}_{K/\mathbb Q}(x)
+ =\sum_{\sigma:K\hookrightarrow\mathbb C}\sigma(x)
+ \label{eq:trace-sum}
+\end{equation}
+と書く。和は $r$ 個の埋め込みを一度ずつ走る。以下、体が明らかな場合は $\operatorname{Tr}(x)$ と略記する。第\ref{sec:place-embedding}節で見た掛け算 $y\mapsto xy$ の行列の対角成分の和に等しい\cite[第2章]{MilneANT}。例えば $K=\mathbb Q(\sqrt2)$ なら式\eqref{eq:place-matrix}から
+\begin{equation}
+ \operatorname{Tr}(a+b\sqrt2)=a+a=2a .
+ \label{eq:trace-quadratic}
+\end{equation}
+一般にも有理基底で書いた行列の対角和は有理数である。特に $c\in\mathbb Q$ のとき各埋め込みで同じ $c$ を足すから $\operatorname{Tr}(c)=rc$ となる。
+
+\lead{整数になる条件}
+$x\in\mathcal O_K$ とする。掛け算 $y\mapsto xy$ は整数環をその中に写す。$\mathcal O_K$ は階数 $r$ の自由な $\mathbb Z$ 加群であり、その基底は $K$ の有理基底でもある\cite[第2章]{MilneANT}。この基底で掛け算を書けば各列は整数成分を持つ。従って対角和は整数になる。さらに、各埋め込みが有理数を固定することから
+\begin{equation}
+ x\in\mathcal O_K,\quad c\in\mathbb Z
+ \quad\Longrightarrow\quad
+ \operatorname{Tr}(cx)=c\operatorname{Tr}(x)\in c\mathbb Z .
+ \label{eq:trace-multiple}
+\end{equation}
+これは十分条件である。例えば $\mathbb Q(\sqrt2)$ の $1/2$ は代数的整数ではないが、トレースは1である。
+
+\lead{複素の場所}
+$K=\mathbb Q(i)$ では $2+i$ のトレースは $(2+i)+(2-i)=4$ である。一つの複素の場所にある二つの埋め込みを足すと実部の2倍になる。実の場所と複素の場所で代表の埋め込み $\sigma_v$ を一つずつ選ぶと
+\begin{equation}
+ \operatorname{Tr}(x)=
+ \sum_{v\ \text{実}}\sigma_v(x)
+ +2\sum_{v\ \text{複素}}\operatorname{Re}\sigma_v(x).
+ \label{eq:trace-complex}
+\end{equation}
+式\eqref{eq:place-weight}の重み $d_v$ をこの和にもう一度掛ける必要はない。
+
+\section{分母をまとめて払う}
+\label{sec:trace-den}
+有理数の組 $A=(1/6,5/12,7/18)$ を考える。成分の分母を全部掛けると1296になるが、36を掛ければ $(6,15,14)$ が得られる。なぜ36で足りるのだろうか。素数ごとに欠けている指数を書き出してみよう。
+
+\begin{table}[htbp]
+\centering
+\caption{既約分母に含まれる指数。同じ素数については最大値だけを取る。}
+\label{tab:trace-den}
+\begin{tabular}{ccccc}
+\toprule
+素数 & $1/6$ & $5/12$ & $7/18$ & 必要な指数\\
+\midrule
+2 & 1 & 2 & 1 & 2\\
+3 & 1 & 1 & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表\ref{tab:trace-den}より必要な最小の正整数は $2^2 3^2=36$ である。素数ごとに最大を与える成分は違ってよい。テンソルの全成分に同じ数を掛ける場合にも、この数え方を用いる。
+
+$K$ の元の空でない有限組 $A$ について、全成分を同時に整数環に入れる元を集めた\textbf{分母イデアル}を
+\begin{equation}
+ \mathfrak d(A)=\{u\in\mathcal O_K:ua\in\mathcal O_K
+                       \ \text{が全ての }a\in A\text{ で成り立つ}\}
+ \label{eq:trace-den}
+\end{equation}
+と置く。二つの候補を足しても、候補に代数的整数を掛けても条件は保たれる。整数環の基底に関する全成分の有理係数の分母を払えば、零でない候補が得られる。$\mathbb Q$ の場合は最小公分母 $D$ の倍数全体、すなわち $D\mathbb Z$ である。
+
+一般の数体では第\ref{sec:place-integers}節の素イデアル分解を使う。$\operatorname{ord}_{\mathfrak p}(0)=+\infty$ と約束すれば、必要な指数は
+\begin{equation}
+ k_{\mathfrak p}=\max\{0,-\min_{a\in A}\operatorname{ord}_{\mathfrak p}(a)\},
+ \qquad \mathfrak d(A)=\prod_{\mathfrak p}\mathfrak p^{k_{\mathfrak p}} .
+ \label{eq:trace-deficit}
+\end{equation}
+実際、$u$ と全ての $ua$ が整数環に入る条件は、各 $\mathfrak p$ で $u$ の指数が0以上であり、かつ各 $a$ の指数を足しても0以上になることである。この二つの条件をまとめると $\operatorname{ord}_{\mathfrak p}(u)\ge k_{\mathfrak p}$ になる。
+
+\section{高さと原論文の大きさ}
+\label{sec:trace-height}
+数体の場所 $v$ ごとに、絶対値が1を超える分をビットで測る。
+\begin{equation}
+ h_v(A)=\log_2\max\{1,\max_{a\in A}|a|_v\},\qquad
+ H_{\rm fin}(A)=\sum_{v\nmid\infty}d_v h_v(A).
+ \label{eq:local-height}
+\end{equation}
+有限の場所では式\eqref{eq:place-finite}により、$v$ が $\ell$ の上の $\mathfrak p$ に対応するとき
+\begin{equation}
+ h_v(A)=\frac{k_{\mathfrak p}}{e_v}\log_2\ell,\qquad
+ d_v h_v(A)=\frac{k_{\mathfrak p}}r\log_2(\ell^{f_v}).
+ \label{eq:height-finite}
+\end{equation}
+ここで $d_v=e_v f_v/r$ を使った。イデアルのノルム $\mathrm N\mathfrak a$ は非零整イデアル $\mathfrak a$ に対する剰余環 $\mathcal O_K/\mathfrak a$ の要素数である。$\mathrm N\mathfrak p=\ell^{f_v}$ とノルムの乗法性\cite[第3、4章]{MilneANT}を使って式\eqref{eq:height-finite}を足すと
+\begin{equation}
+ H_{\rm fin}(A)=\frac1r\log_2\mathrm N\mathfrak d(A).
+ \label{eq:height-ideal}
+\end{equation}
+$\mathbb Q$ 上では $\mathrm N(D\mathbb Z)=D$ なので、表\ref{tab:trace-den}の組の有限部分は $\log_2 36$ である。
+
+\lead{無限の場所をどうまとめるか}
+通常の絶対対数的ヴェイユ高さを、先頭に1を加えた射影座標 $[1:a_1:\cdots:a_m]$ に対して用いる\cite{LMFDBHeight}。本書では対数の底を2とする。これと原論文\cite[第16.2節、式(16.4)]{OpenAI2026ATG}の量を並べると
+\begin{align}
+ h(A)&=\sum_{v\mid\infty}d_v h_v(A)+H_{\rm fin}(A),
+ \label{eq:weil-height}\\
+ \operatorname{size}(A)&=\max_{v\mid\infty}h_v(A)+H_{\rm fin}(A).
+ \label{eq:atg-size}
+\end{align}
+式\eqref{eq:place-degree}より無限の場所での重みの和は1だから、加重平均は最大値を超えない。従って $h(A)\le\operatorname{size}(A)$ である。後者なら全ての埋め込み $\sigma$ と全成分 $a$ について $|\sigma(a)|\le2^{\operatorname{size}(A)}$ と直ちに言える。
+
+$\mathbb Q$ 上で $A$ が既約分数 $a/b$ 一つ、$b>0$ なら
+\begin{equation}
+ h(a/b)=\operatorname{size}(a/b)
+ =\log_2\max\{1,|a|/b\}+\log_2 b
+ =\log_2\max\{|a|,b\}.
+ \label{eq:rational-height}
+\end{equation}
+一方、$\mathbb Q(\sqrt2)$ の $x=\sqrt2-1$ は単元で有限部分は0である。二つの実の場所での絶対値は $\sqrt2-1$ と $\sqrt2+1$ だから
+\begin{equation}
+ h(x)=\tfrac12\log_2(\sqrt2+1),\qquad
+ \operatorname{size}(x)=\log_2(\sqrt2+1).
+ \label{eq:unit-height}
+\end{equation}
+小さい方の値から負の寄与を出さない点にも注意しよう。式\eqref{eq:place-product}の対数和では正負が打ち消し合ったが、高さでは各場所で先に0との最大値を取っている。
+
+\section{同じ係数を繰り返し使うとき}
+\label{sec:height-poly}
+$A=(1/6,5/12,7/18)$ の成分を使って何個の二次式を作っても、係数が整数なら $36^2$ が共通の分母になる。次数が低い項には余分な36を分子に掛ければよい。無限の場所も含めた評価を導いておこう。
+
+整数係数の多項式 $P_1,\ldots,P_s$ の全次数が高々 $D$ で、各多項式の係数の絶対値の和が $M\ge1$ 以下だとする。$B=(P_1(A),\ldots,P_s(A))$ に対し
+\begin{equation}
+ \operatorname{size}(B)\le D\operatorname{size}(A)+\log_2 M .
+ \label{eq:height-poly}
+\end{equation}
+実際、各場所で $R_v=2^{h_v(A)}\ge1$ と置く。単項式の変数部分の絶対値は $R_v^D$ 以下である。無限の場所では普通の三角不等式から各 $|P_j(A)|_v$ が $M R_v^D$ 以下になる。有限の場所では整数係数の絶対値が1以下であり、式\eqref{eq:ultrametric}と同じ強い三角不等式で $R_v^D$ 以下になる。各場所で $j$ に関する最大値を取り、式\eqref{eq:atg-size}に代入すればよい\cite[第16.2節]{OpenAI2026ATG}。
+
+例えば $T$ の全成分を $A$ とすれば、$T^{\otimes t}$ の各成分は次数 $t$ の単項式である。従って
+\begin{equation}
+ \operatorname{size}(T^{\otimes t})\le t\operatorname{size}(T).
+ \label{eq:trace-power}
+\end{equation}
+成分の個数は指数関数的に増えても、同じ分母を使えるのでこの上界は $t$ に比例する。ただしノルムを測るときには成分数が再び効く。全成分数を $D_T$ とすると、各埋め込みで $\|\sigma(T)\|_{\mathrm F}\le\sqrt{D_T}\,2^{\operatorname{size}(T)}$ である。
+
+\section{一つの数に対するトレース論法}
+\label{sec:trace-scalar}
+一つの実の埋め込み $\iota$ で $x\in K$ が1に近いとしよう。他の埋め込みでの値も全部小さくできるだろうか。まず $x$ に掛ける元 $\xi\in K$ が与えられたとして、何が言えるかを調べる。
+
+\lead{整数の下界}
+整数 $q\ge1$ に対し $\xi\in2^q\mathfrak d((x))$ とする。ここで $(x)$ は一成分の組を表す。$\xi=2^q u$ と書けば $ux$ は代数的整数なので、式\eqref{eq:trace-multiple}より
+\begin{equation}
+ G=\operatorname{Tr}(\xi x)\in2^q\mathbb Z,\qquad |G-1|\ge1 .
+ \label{eq:trace-gap}
+\end{equation}
+後半を二つの場合に分けて確認する。$G=0$ なら距離は1である。$G\ne0$ なら式\eqref{eq:place-integer}により $|G|\ge2^q$ なので $|G-1|\ge2^q-1\ge1$ となる。$x$ と $\xi$ が非零でもトレースは0になりうる。初めから $G\ne0$ と置くことはできない。
+
+\lead{同じ量の上界}
+式\eqref{eq:trace-sum}で $\iota$ の項だけを取り出す。積の誤差を二つに分けると
+\begin{align}
+ G-1
+ &=\iota(\xi)(\iota(x)-1)+(\iota(\xi)-1)
+   +\sum_{\sigma\ne\iota}\sigma(\xi)\sigma(x), \label{eq:trace-expand}\\
+ 1&\le |\iota(\xi)|\,|\iota(x)-1|+|\iota(\xi)-1|
+ +\sum_{\sigma\ne\iota}|\sigma(\xi)|\,|\sigma(x)| .
+ \label{eq:trace-obstruction}
+\end{align}
+二行目では式\eqref{eq:trace-gap}と三角不等式を使った。例えば $|\iota(\xi)-1|\le1/8$、$|\iota(x)-1|\le1/9$ なら $|\iota(\xi)|\le9/8$ なので、最初の二項の和は高々 $1/4$ である。従って残りの埋め込みの寄与の絶対値の和は少なくとも $3/4$ になる。これが一つの数についての結論である。
+
+\lead{手で選べる乗数}
+$\mathbb Q(\sqrt2)$ で $\iota=\sigma_+$、$x\in\mathbb Z[\sqrt2]$、$q=1$ とする。$\xi=2(9-6\sqrt2)$ は2の倍数であり、
+\begin{equation}
+ \sigma_+(\xi)=18-12\sqrt2\simeq1.0294,\qquad
+ \sigma_-(\xi)=18+12\sqrt2\simeq34.9706 .
+ \label{eq:trace-multiplier}
+\end{equation}
+$\sigma_+(\xi)$ は1に近い。ところがもう一方では誤差も約35倍になる。$|\sigma_+(x)-1|\le1/9$ のとき、上の計算から
+\begin{equation}
+ |\sigma_-(x)|\ge\frac{3}{4(18+12\sqrt2)} .
+ \label{eq:trace-example}
+\end{equation}
+ここでは選んだ乗数でどの程度の下界が出るかを計算した。より強い下界が別の方法で得られることもある（演習4）。
+
+\lead{指定した場所が複素のとき}
+$\iota$ と $\bar\iota$ を一緒に取り出す。$z=\iota(\xi),\ u=\iota(x)$ と書くと、二つの寄与の和と1との差は
+\begin{equation}
+ |2\operatorname{Re}(zu)-1|
+ \le 2|z|\,|u-1|+2|z-\tfrac12| .
+ \label{eq:trace-half}
+\end{equation}
+これは $zu-1/2=z(u-1)+(z-1/2)$ の実部を取った式である。従って式\eqref{eq:trace-obstruction}の最初の二項を式\eqref{eq:trace-half}の右辺に替え、和から両方の埋め込みを除けばよい。実の場所では1に、複素の場所では $1/2$ に乗数を近づける理由が分かる。
+
+\section{乗数を同時に選べる条件}
+\label{sec:trace-cover}
+$\mathbb Q$ 上で分母を払って $2^q$ の倍数にしたければ、乗数を $2^qD$ の倍数から選べばよい。実数直線で隣り合う候補の間隔は $2^qD$ である。任意の中心から最も近い候補までの距離は高々 $2^qD/2$ になる。数体では複数の埋め込みで同時に候補を探すことになる。
+
+\lead{原論文の被覆補題}
+全ての場所 $v$ で、完備化 $K_v$ に中心を持つ半径 $2^{s_v}$ の閉球を指定する。有限の場所では半径を非零元の絶対値から選び、有限個を除き閉球を整数環 $\{z\in K_v:|z|_v\le1\}$ とする。文献\cite[補題16.3]{OpenAI2026ATG}によれば
+\begin{equation}
+ \sum_{v\in M_K}d_v s_v
+ \ge\log_2\!\left(r\,|\operatorname{disc}K|^{1/r}\right)
+ \label{eq:trace-cover}
+\end{equation}
+なら、全ての閉球に同時に入る $\xi\in K$ が存在する。$\operatorname{disc}K$ は整数環の基底 $\omega_1,\ldots,\omega_r$ を使って作る行列 $(\operatorname{Tr}(\omega_i\omega_j))_{i,j=1}^r$ の行列式で、数体の判別式と呼ばれる\cite[第2章]{MilneANT}。この十分条件の証明は原論文に譲る。$\mathbb Q$ では判別式は1であり、一つの実区間について上で得た最良の半径より大きな半径を要求する場合がある。
+
+\lead{有限の場所で使う分}
+有限組 $A$ に対して $\xi\in2^q\mathfrak d(A)$ を求める。$u=\xi/2^q$ と置くと、$u$ と全ての $ua$ が有限の場所で絶対値1以下になる条件は
+\begin{equation}
+ |\xi|_v\le |2^q|_v\,2^{-h_v(A)}
+ \qquad(v\nmid\infty).
+ \label{eq:trace-balls}
+\end{equation}
+実際、$|u|_v\max\{1,\max_{a\in A}|a|_v\}\le1$ を解けばよい。この半径は各場所で実現される絶対値である。式\eqref{eq:place-degree}により2の上の重みの和は1なので、半径の対数の寄与は
+\begin{equation}
+ \sum_{v\nmid\infty}d_v s_v
+ =\sum_{v\nmid\infty}d_v\log_2|2^q|_v-H_{\rm fin}(A)
+ =-q-H_{\rm fin}(A).
+ \label{eq:trace-finite-cost}
+\end{equation}
+分母と合同条件の両方が、無限の場所で必要になる半径を大きくする。
+
+\lead{どこで大きな倍率を許すか}
+指定した無限の場所を $v_*$ とする。それ以外の無限の場所から集合 $V$ を選び、その重みを $\rho=\sum_{v\in V}d_v$ とする。$V$ では原点を中心に半径 $2^L$ まで許す。残る無限の場所では半径を $2^{-B}$ とし、中心を $v_*$ では $1/n_{v_*}$、それ以外では0とする。ここで $B,L\ge0$ である。式\eqref{eq:trace-cover}の十分条件は
+\begin{equation}
+ \rho L-(1-\rho)B-q-H_{\rm fin}(A)
+ \ge\log_2\!\left(r\,|\operatorname{disc}K|^{1/r}\right).
+ \label{eq:trace-budget}
+\end{equation}
+$\rho>0$ なら $L$ を大きくすればこの条件を満たせる。しかし $V$ での近似誤差が $2^{-Q}$ 以下であっても、乗数を掛けた後の上界は $2^{L-Q}$ となる。乗数を選べることと、選んだ後に誤差が小さいことは別々に確かめる必要がある。
+
+\section{成分ごとのトレース}
+\label{sec:trace-tensor}
+数体 $K$ 上のテンソル $T$ を固定した基底で書き、その全成分の組を $A_T$ とする。乗数 $\xi\in2^q\mathfrak d(A_T)$ を一つ選ぶ。各成分に式\eqref{eq:trace-multiple}を使えば
+\begin{equation}
+ G_J=\operatorname{Tr}(\xi T_J)\in2^q\mathbb Z,\qquad
+ G=\sum_{\sigma:K\hookrightarrow\mathbb C}\sigma(\xi)\sigma(T) .
+ \label{eq:trace-tensor}
+\end{equation}
+ここで $\sigma(T)$ は全ての成分に同じ $\sigma$ を作用させた配列である。行列であっても対角成分を足す操作は行わず、出力の形は変わらない。
+
+例えば $K=\mathbb Q(\sqrt2)$ で
+\begin{equation}
+ T=\frac13\begin{pmatrix}1+\sqrt2&\sqrt2\\2&1-\sqrt2\end{pmatrix},
+ \qquad \xi=6,\qquad
+ G=\begin{pmatrix}4&0\\8&4\end{pmatrix}.
+ \label{eq:trace-matrix}
+\end{equation}
+$3T$ が整数環に入るので全成分が偶数になると予測できる。実際には全成分が4で割り切れる。右上の成分は共役を足したときに消えている。
+
+\lead{近似の誤差を足す}
+目標 $Y$ を実成分の共有添字の積とする。$v_*$ に対応する埋め込みの集合を $I_*$、$V$ に対応する埋め込みの集合を $I_V$、残りを $I_0$ と書く。$I_*$ の大きさは $n_{v_*}$ である。各 $\sigma\in I_V$ で $\sigma(T)$ の近似 $V_\sigma$ が与えられたとし、
+\begin{align}
+ A&=\sum_{\sigma\in I_V}\sigma(\xi)V_\sigma ,
+ \label{eq:trace-selected}\\
+ R&=\left(\sum_{\sigma\in I_*}\sigma(\xi)\sigma(T)-Y\right)
+ +\sum_{\sigma\in I_0}\sigma(\xi)\sigma(T)
+ +\sum_{\sigma\in I_V}\sigma(\xi)(\sigma(T)-V_\sigma)
+ \label{eq:trace-rest}
+\end{align}
+とする。$A$ はここから選んだ近似の和を表す。式\eqref{eq:trace-tensor}を三つの集合に分けて足し戻すと $G=Y+A+R$ となる。
+
+$H=\operatorname{size}(A_T)$ とし、$D_T$ を全成分数とする。$I_*$ での誤差のノルムが $\varepsilon$ 以下、$I_V$ では $2^{-Q}$ 以下だとする。前節の半径を使い、$e=n_{v_*}$ と置くと
+\begin{align}
+ \|R\|_{\mathrm F}
+ &\le (1+e2^{-B})\varepsilon+e2^{-B}\|Y\|_{\mathrm F}
+ \notag\\
+ &\quad + |I_0|\,2^{-B}\sqrt{D_T}\,2^H
+       + |I_V|\,2^{L-Q}.
+ \label{eq:trace-rest-bound}
+\end{align}
+第一行を確かめよう。各 $\sigma\in I_*$ で $Y/e$ を引き、
+\begin{equation}
+ \sigma(\xi)\sigma(T)-Y/e
+ =\sigma(\xi)(\sigma(T)-Y)+(\sigma(\xi)-1/e)Y
+ \label{eq:trace-special}
+\end{equation}
+と分ける。$|\sigma(\xi)|\le1/e+2^{-B}$ と $|\sigma(\xi)-1/e|\le2^{-B}$ を使って $e$ 個を足せば第一行になる。第二行には第\ref{sec:height-poly}節のノルム上界と、選んだ場所での誤差の増幅を使った。
+
+\lead{第6章の分解へ}
+$G=Y+A+R$ から $Y=-A+G-R$ を得る。$-A$ に近い二進有理成分のテンソル $Z$ を用意したとすると
+\begin{equation}
+ \boxed{Y=Z+G+E_{\mathrm F},\qquad E_{\mathrm F}=(-A-Z)-R .}
+ \label{eq:trace-signs}
+\end{equation}
+従って $\|E_{\mathrm F}\|_{\mathrm F}\le\|-A-Z\|_{\mathrm F}+\|R\|_{\mathrm F}$ である。$G$ は既に合同条件を満たしている。$Z$ の全成分が $2^{-b}\mathbb Z$ に入れば、式\eqref{eq:two-data}の形がそろう。
+
+残る問題は、$Z$ の分母の指数 $b$ とスペクトルの上界を同時に抑えることである。例えば二地点でランク1の行列を成分ごとに丸めると、ランクが上がることがある。近いというだけでは $\atgP(Z)$ の上界を引き継げない。本節は原論文\cite[第1.3節、第16.3節]{OpenAI2026ATG}のトレースの分解を一つのテンソルで展開したものであり、定理16.4、16.7の移送までは示していない。
+
+\section{Leanによる形式証明}
+\label{sec:lean-nine}
+\texttt{TraceBound.lean} の三つの定理は、トレース論法の異なる箇所を扱う。
+\begin{description}
+\item[\texttt{trace\_multiple}] 任意の数体 $K$ の代数的整数 $a$ と整数 $c$ に対し、$\operatorname{Tr}(ca)=cm$ となる整数 $m$ が存在する。整数環上の掛け算のトレースを $m$ に取り、Mathlibの \texttt{Algebra.coe\_trace\_int} と線形性を使う。
+\item[\texttt{trace\_gap}] $c\ge2$ が整数 $G$ を割るとき $1\le|G-1|$ となる。$G=0$ を先に分け、残りには第5章の \texttt{minor\_abs} を適用した。
+\item[\texttt{trace\_split}] 加法可換群で $G=Y+A+R$ から式\eqref{eq:trace-signs}の等式を導く。符号の確認には係数体やテンソルの構造を必要としない。
+\end{description}
+高さ、分母イデアル、被覆補題、埋め込みごとのノルム評価は形式化していない。特に \texttt{trace\_split} は条件を満たす $Z$ の存在を保証しない。
+
+\section{演習問題と略解}
+\label{sec:ex-nine}
+\begin{enumerate}
+\item $\mathbb Q(i)$ で $x=(2+i)/3$ とする。$\operatorname{Tr}(x)$ と $\operatorname{Tr}(12x)$ を求めよ。後者が4で割り切れることを計算前に説明せよ。
+\item $A=(3/8,7/12,5/6)$ とする。$\mathbb Q$ 上の $\operatorname{size}(A)$ を求めよ。さらに成分2を加えたらどうなるか。
+\item $\mathbb Q(i)$ で $x=1/(2+i)$ の分母イデアルと $H_{\rm fin}((x))$ を求めよ。分母を整数で払う場合の最小の正整数も求めよ。
+\item 第\ref{sec:trace-scalar}節の例で $|\sigma_+(x)-1|\le1/9$ を仮定する。第8章の積公式から式\eqref{eq:trace-example}より強い下界を導け。
+\item 行列 $\left(\begin{smallmatrix}1&3/5\\3/5&9/25\end{smallmatrix}\right)$ の各成分を最も近い整数に丸める。丸める前後のランクを比較せよ。
+\end{enumerate}
+
+\lead{1}
+$3x=2+i$ は代数的整数だから $12x=4(3x)$ に式\eqref{eq:trace-multiple}が使える。共役を足して $\operatorname{Tr}(x)=4/3$、$\operatorname{Tr}(12x)=16$ となる。
+
+\lead{2}
+最小公分母は24で、全成分の絶対値は1以下だから $\log_2 24$。2を加えると有限部分は変わらず、無限の場所で1ビット増えて $\log_2 48$ になる。
+
+\lead{3}
+$ux$ がガウス整数になるのは $u\in(2+i)$ のときである。式\eqref{eq:place-residue}からこのイデアルのノルムは5なので、有限部分は $\tfrac12\log_2 5$。有理整数 $u$ に限ると $u\equiv0\pmod5$ が必要十分だから最小の正整数は5である。
+
+\lead{4}
+$x$ は非零の代数的整数で、$|\sigma_+(x)|\le10/9$。式\eqref{eq:place-balance}から $|\sigma_-(x)|\ge9/10$ となる。
+
+\lead{5}
+もとの行列は $(1,3/5)$ とそれ自身の外積なのでランク1である。丸めた後は右下だけが0、他が1となり、行列式は $-1$ だからランク2になる。
+
+\lead{文献と次章への準備}
+最後の演習では、成分の丸めが行列の積の形を壊した。もし二つのベクトルの成分を先に丸め、その後で外積を取ったらどうだろうか。次章ではこの違いを出発点に、パラメータを変えてもスペクトルの上界を保証する多項式証明書を調べる。

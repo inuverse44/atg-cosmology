@@ -7,6 +7,10 @@ import MinorBound
 import TwoError
 import Boundary
 import Places
+import TraceBound
+#print axioms AtgCosmology.trace_multiple
+#print axioms AtgCosmology.trace_gap
+#print axioms AtgCosmology.trace_split
 #print axioms AtgCosmology.quadratic_pair
 #print axioms AtgCosmology.congruence_norm
 #print axioms AtgCosmology.place_balance
