@@ -1,0 +1,336 @@
+\chapter{計算例と適用条件の点検}
+\label{ch:examples}
+
+次の二つの行列を見比べよう。
+\begin{equation}
+ T_+=\begin{pmatrix}1&0\\0&0.971405\end{pmatrix},
+ \qquad
+ T_-=\begin{pmatrix}1&0\\0&0.028595\end{pmatrix}.
+ \label{eq:worked-decimals}
+\end{equation}
+表示は小数第六位に丸めてある。左は単位行列に近く、右は右下の成分を0にしたランク1の行列に近い。実は同じ行列を二つの実の埋め込みで見たものである。
+
+第10章の定理16.4では、一方で目標に、他方でコストの小さなテンソルに近づく列を、いくつかの条件のもとで排除した。式\eqref{eq:worked-decimals}の精度を上げ続けたら、どの条件が問題になるだろうか。まず分母と誤差を同じ変数で表す。次に行列を掛け合わせる途中で番号を記録し、どのような作り方が証明書を与えるかを調べる。
+
+\section{二つの誤差が一致する行列}
+\label{sec:worked-matrix}
+距離1の二地点に、二値ワイヤ $X=I_2$ を置く。$K=\mathbb Q(\sqrt2)$ とし、
+\begin{equation}
+ x=\frac{3+2\sqrt2}{6},\qquad
+ T=\begin{pmatrix}1&0\\0&x\end{pmatrix},\qquad
+ V=\begin{pmatrix}1&0\\0&0\end{pmatrix}
+ \label{eq:worked-matrix}
+\end{equation}
+と置く。$T_\pm=\sigma_\pm(T)$ は式\eqref{eq:two-embeddings}の埋め込みを使った行列である。$x_\pm=\sigma_\pm(x)$ とすると
+\begin{equation}
+ x_++x_-=1,\qquad x_+x_-=\frac{3^2-2\cdot2^2}{6^2}=\frac1{36}.
+ \label{eq:worked-pair}
+\end{equation}
+両方とも正で、$x_+>1/2$ である。差が現れる成分は一つしかないから
+\begin{equation}
+ \|T_+-X\|_{\mathrm F}=1-x_+=x_-=\|T_--V\|_{\mathrm F}.
+ \label{eq:worked-errors}
+\end{equation}
+この二つは異なる埋め込みでの通常の誤差である。第5章の合同条件の誤差はまだ導入していない。
+
+\lead{何ビットの近似か}
+$2^{-6}<x_-<2^{-5}$ だから、両方で5ビットの近似が得られる。6ビットには届かない。しかも $V$ を別のランク1の行列に替えても、右側の誤差をさらに小さくすることはできない。
+
+実際、ランクが高々1の任意の複素 $2\times2$ 行列 $U$ に対して、$Uu=0$ となる単位ベクトル $u=(u_1,u_2)^{\mathsf T}$ がある。各行にコーシー・シュワルツの不等式を使えば
+\begin{equation}
+ \|T_--U\|_{\mathrm F}^2
+ \ge\|(T_--U)u\|^2
+ =|u_1|^2+x_-^2|u_2|^2\ge x_-^2 .
+ \label{eq:worked-optimal}
+\end{equation}
+式\eqref{eq:worked-errors}でこの下限は達成されている。
+
+\section{分母と証明書を別々に調べる}
+\label{sec:worked-height}
+$3+2\sqrt2$ は逆数 $3-2\sqrt2$ も整数環に入る単元である。従って $u\in\mathcal O_K$ について $ux$ が代数的整数になる条件は $u/6$ が代数的整数になることと同じである。$T$ の他の成分は0と1だから
+\begin{equation}
+ \mathfrak d(T)=6\mathcal O_K,\qquad
+ \mathrm N\mathfrak d(T)=6^2 .
+ \label{eq:worked-den}
+\end{equation}
+第二式は基底 $1,\sqrt2$ の各係数を独立に法6で読めば分かる。ここでは $\mathfrak d(T)$ は全成分の組の分母イデアルを表す。
+
+両方の無限の場所で最大成分の絶対値は1である。従って式\eqref{eq:height-ideal}と式\eqref{eq:atg-size}より
+\begin{equation}
+ \operatorname{size}(T)=\tfrac12\log_2 36=\log_2 6 .
+ \label{eq:worked-size}
+\end{equation}
+$x_-$ が小さくても、その分だけ大きさの評価が減るわけではない。
+
+\lead{全代入での上界}
+距離1の二地点では $\atgP$ は行列ランクの二進対数である。従って $w=\atgP(X)=1$ であり、$0<g<1$ のとき $\atgP(U)\le w-g$ を満たす行列のランクは高々1である。これで式\eqref{eq:worked-optimal}が証明書を持つ全ての候補に使える。
+
+二つの埋め込みでの $T$ には同じ多項式を使える。
+\begin{equation}
+ \Phi(z)=\begin{pmatrix}1&0\\0&z\end{pmatrix},\qquad
+ \Phi(x_\pm)=T_\pm,\qquad \atgP(\Phi(z))\le1\quad(z\in\mathbb C).
+ \label{eq:worked-certificate}
+\end{equation}
+指定した値での等式と全代入での上界を分けて書いた。各成分の全次数は高々1、係数の絶対値の和は高々1、代入値の絶対値も1以下である。従って式\eqref{eq:certificate-size}を満たし、定理16.4の条件1が求める $w+1$ にも余裕がある。
+
+$V$ には定数多項式 $\Psi(z)=V$ を使えば上界は0になる。一方、$\Phi(0)=V$ という等式を使って $\Phi$ 自体を上界0の証明書にすることはできない。$z=1$ を代入すると $X$ に戻るためである。
+
+\section{精度を上げる列を作る}
+\label{sec:worked-sequence}
+単元の冪を使い、整数 $n\ge1$ に対し
+\begin{equation}
+ \lambda=3+2\sqrt2,\qquad
+ \lambda^n=a_n+b_n\sqrt2,\qquad
+ x_n=\frac{a_n+b_n\sqrt2}{2a_n},\qquad T_n=\Phi(x_n)
+ \label{eq:worked-sequence}
+\end{equation}
+とする。$n=1$ が冒頭の例である。$\lambda$ をもう一度掛けると
+\begin{equation}
+ a_{n+1}=3a_n+4b_n,\qquad b_{n+1}=2a_n+3b_n .
+ \label{eq:pell-step}
+\end{equation}
+従って $a_n,b_n$ は正の整数である。共役との積を取れば $a_n^2-2b_n^2=1$ となり、分子はいつも単元である。分母を $D_n=2a_n$ と書くと
+\begin{equation}
+ D_n=\lambda^n+\lambda^{-n},\quad H_n=\operatorname{size}(T_n)=\log_2 D_n,\quad
+ \delta_n=\sigma_-(x_n)=\frac{\lambda^{-n}}{D_n}.
+ \label{eq:worked-delta}
+\end{equation}
+$D_n$ はここでは整数の分母である。全成分数 $D_X=4$ は変わらない。
+
+\begin{table}[htbp]
+\centering
+\caption{同じ列での分母と精度。$Q_n^*=-\log_2\delta_n$ は丸める前のビット数。}
+\label{tab:pell-precision}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $a_n$ & $b_n$ & $D_n$ & $H_n$ & $Q_n^*$\\
+\midrule
+1 & 3 & 2 & 6 & 2.585 & 5.128\\
+2 & 17 & 12 & 34 & 5.087 & 10.174\\
+3 & 99 & 70 & 198 & 7.629 & 15.259\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表\ref{tab:pell-precision}で精度は分母のビット数のおよそ二倍に見える。実際、式\eqref{eq:worked-pair}と同じ計算で $\sigma_+(x_n)\delta_n=D_n^{-2}$ となる。$1/2<\sigma_+(x_n)<1$ を使えば
+\begin{equation}
+ D_n^{-2}<\delta_n<2D_n^{-2},\qquad
+ 2H_n-1<Q_n^*<2H_n .
+ \label{eq:worked-bits}
+\end{equation}
+式\eqref{eq:worked-optimal}は全ての $n$ に使えるから、この上限は近似の選び方を変えても超えられない。
+
+\lead{定理16.4のどこで止まるか}
+正整数 $J\ge2$ に対して $P=2^J,\ n=P,\ g=1/J,\ H=H_n$ とする。$K$ と配置は固定され、$\Delta(S)=1$ である。$H_n=n\log_2\lambda+\log_2(1+\lambda^{-2n})$ なので $P\le H\le2^{\mathrm{poly}}$ である。式\eqref{eq:worked-bits}から $Q_n^*>P^{1/5}$ であり、指定した埋め込み $\sigma_+$ で式\eqref{eq:transfer-special}は満たされる。
+
+残る実の場所は一つで、その重みは $\rho=1/2$ である。式\eqref{eq:arch-precision}が必要とする精度と、達成できる精度を比べると
+\begin{equation}
+ Q\ge 2HJ^4,\qquad Q\le Q_n^*<2H .
+ \label{eq:worked-failure}
+\end{equation}
+二つを同時に満たす $Q$ はない。近似はいくらでも良くなるが、そのために分母も増えている。$H$ を実際の大きさより大きく申告すれば、必要な精度はさらに高くなる。
+
+この計算は定理の結論を使わずに条件3の失敗を示している。また、ここで選んだ $\sigma_-$ は無限の場所である。有限の場所の集合や多項式族 $F_v$ を与えていないので、定理16.7についての検算にはなっていない。
+
+\section{行列積の途中で番号を記録する}
+\label{sec:worked-record}
+ここからは原論文\cite[第17.1節]{OpenAI2026ATG}の行列積を調べる。二次体の例では近似精度が足りなかった。今度は証明書の側に目を向け、そもそも $w$ より小さい上界をどう作るかを考える。
+
+一ビットの記憶を基底 $e_0,e_1$ で表す。番号が $x$ である成分だけを残す射影を $P(x)$ と書こう。
+\begin{equation}
+ P(0)=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ P(1)=\begin{pmatrix}0&0\\0&1\end{pmatrix},\qquad
+ P(0)+P(1)=I_2 .
+ \label{eq:worked-proj}
+\end{equation}
+行列 $M$ を作用させる前に $x$、後に $y$ を記録する。記録を固定したときに残る行列を切片と呼ぶ。行が出力、列が入力である。
+\begin{equation}
+ V_{xy}=P(y)MP(x),\qquad
+ (V_{xy})_{ij}=\begin{cases}
+ M_{ij}&i=y,\ j=x,\\
+ 0&\text{その他}.
+ \end{cases}
+ \label{eq:worked-entry}
+\end{equation}
+例えば $M=\left(\begin{smallmatrix}1&2\\3&4\end{smallmatrix}\right)$ なら、$x=0,\ y=1$ は左下の3だけを残す。記録を全て足し合わせると
+\begin{equation}
+ \sum_{y=0}^1\sum_{x=0}^1 V_{xy}
+ =\bigl(P(0)+P(1)\bigr)M\bigl(P(0)+P(1)\bigr)=M .
+ \label{eq:worked-forget}
+\end{equation}
+切片を足す操作と、記録を別の脚に保持する操作を区別しよう。$M=I_2$ なら、記録を保持したテンソルは両端と二つの出力で一つの番号を共有する。記録を足し合わせた後に残るのは二地点のワイヤである。
+
+\lead{一般の行列積}
+記憶の空間を複数の因子のテンソル積とし、積基底を固定する。$P_j(y_j)$ は第 $j$ 回に読む因子の番号を $y_j$ に限る射影で、他の因子には恒等写像として作用する。出力と次の出力の間の行列を掛け合わせたものを $M_j$ とし、両端に線形写像を置く。$r$ 回の出力を固定した切片は
+\begin{equation}
+ V_y=L_{\rm out}P_r(y_r)M_r\cdots P_1(y_1)M_1 L_{\rm in}.
+ \label{eq:worked-circuit}
+\end{equation}
+本節以降の $r$ は出力の回数である。右から順に作用させる。各 $y_j$ について射影を足すと恒等写像になるため、全ての記録を足せば $L_{\rm out}M_r\cdots M_1 L_{\rm in}$ に戻る。
+
+\section{独立な二ビットと同じビットの二回読み出し}
+\label{sec:worked-target}
+両端の基底を $e_{h,x}$ とする。$x=(x_1,\ldots,x_r)$ は各出力に現れるべき番号の列であり、$h$ は両端だけで共有する番号である。目標は
+\begin{equation}
+ X_y e_{h,x}=\mathbf 1_{\{x=y\}}e_{h,x}
+ \label{eq:worked-target}
+\end{equation}
+である\cite[式(17.1)]{OpenAI2026ATG}。各 $x_j$ を両端と第 $j$ 出力の三地点で独立に共有すれば、この式になる。
+
+$h$ は一通り、$x$ は二ビットとし、基底を $00,01,10,11$ の順に並べる。途中の行列も両端の写像も恒等写像とする。第一ビットを読んでから第二ビットを読めば、目標の各切片には対角成分が一つだけ残る。第一ビットを二度読むと何が変わるだろうか。
+
+\begin{table}[htbp]
+\centering
+\caption{記録 $y$ を固定した切片で、対角成分が1になる基底番号。}
+\label{tab:worked-records}
+\begin{tabular}{ccc}
+\toprule
+$y$ & 第一、第二の順に読む $X_y$ & 第一を二度読む $V_y$\\
+\midrule
+$00$ & $00$ & $00,\ 01$\\
+$01$ & $01$ & なし\\
+$10$ & $10$ & なし\\
+$11$ & $11$ & $10,\ 11$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表\ref{tab:worked-records}のどちらでも切片を足せば $I_4$ である。だが出力を残したままなら、入力が $01$ と $10$ のとき記録が異なる。各入力で一つの1が別の欄に移るので、差には $+1$ と $-1$ が一つずつ生じる。従って
+\begin{equation}
+ \|X-V\|_{\mathrm F}^2=4,\qquad
+ \|X\|_{\mathrm F}^2=4,\qquad
+ \frac{\|X-V\|_{\mathrm F}}{\|X\|_{\mathrm F}}=1 .
+ \label{eq:worked-record-error}
+\end{equation}
+両端だけを調べたときの完全な一致が、記録まで含めた近似の良さを保証しない。
+
+\lead{配置を与える}
+両端を $O=(0,0),\ T=(1,0)$、二つの出力を $A=(0,1),\ B=(1,1)$ に置く。ここで $T$ は右端の地点である。$X$ には直角二等辺三角形での共有が二つあり、$V$ では第一ビットを正方形の四頂点で共有し、第二ビットは両端だけで共有する。式\eqref{eq:spec-W}から
+\begin{align}
+ \atgP(X)&=2\cdot\frac{1+1+\sqrt2}{2}=2+\sqrt2,\notag\\
+ \atgP(V)&=\frac42+1=3 .
+ \label{eq:worked-square}
+\end{align}
+差は $\sqrt2-1$ である。この例では二つとも共有添字の積だから、上限を求めるための最適化は要らない。$V$ の成分をそのまま定数多項式にすれば、全ての代入で上界3を持つ証明書にもなる。式\eqref{eq:worked-record-error}も併せて見ると、小さなコストと小さな誤差が別の要求であることが分かる。
+
+\section{行列のどの成分を変数にするか}
+\label{sec:worked-variables}
+固定した一つの出力列だけでなく、全ての切片を同じ変数の組から作る必要がある。式\eqref{eq:worked-circuit}で射影は固定し、$L_{\rm in},M_1,\ldots,M_r,L_{\rm out}$ の各行列成分を独立の変数とする。記憶の次元を $2^N$ とする。$N$ は次元の二進対数である。
+
+一つの成分を計算するには、$L_{\rm in}$ の直後と各 $M_j$ の直後の記憶の番号を選ぶ。選び方は高々 $(2^N)^{r+1}$ 通りで、出力に一致しないものを射影が消す。残る各項では両端と途中の行列から一成分ずつを掛ける。従って成分多項式 $\Phi_i$ は
+\begin{equation}
+ \deg\Phi_i\le r+2,\qquad
+ \log_2(1+\|\Phi_i\|_1)\le 1+(r+1)N
+ \label{eq:worked-paths}
+\end{equation}
+を満たす。同じ単項式にまとまる項があっても、係数の絶対値の和は経路の総数を超えない。
+
+各出力点を順に通る折れ線の長さを $\mathcal L$ としよう。区間ごとに記憶全体を幅 $2^N$ のワイヤで渡す。各点で行列を作用させ、指定した基底番号を出力にも写す。この構成は行列にどの値を入れても使えるから
+\begin{equation}
+ \atgP(\Phi(z'))\le N\mathcal L\qquad\text{（全ての $z'$）}.
+ \label{eq:worked-wire}
+\end{equation}
+式\eqref{eq:worked-square}の正方形で $O,A,B,T$ の順に進むと、$N=2,\ \mathcal L=3$ なので上界は6である。先ほど得た3とは開きがある。任意の行列を許すと、第二ビットを途中で全く読まないという構造が失われる。構造を残したいなら、第二ビットには恒等写像だけを許し、第一ビットに作用する行列の成分だけを変数にする方法がある。この場合、第二ビットは長さ1のワイヤで直送でき、上界は $1+3=4$ まで下がる。これでも目標の $2+\sqrt2$ より大きい。どの上界で目的が達成されたか、数値で比較する必要がある。
+
+\section{発展　二段階の回路の仮定を点検する}
+\label{sec:worked-phase}
+正方形の例は原論文の補題17.1が指定する配置とは違う。ここでは同補題が明記する、後半の段階Bだけを使い、従属する番号の群を持たない場合に限って、仮定を満たす列を作る\cite[第17.1節、補題17.1]{OpenAI2026ATG}。この場合の読み出しは、記憶の二つの番号 $C,D$ を変えず、補助因子に作用する行列が $C$ だけに依存してよい。$D$ の値を見て行列を変えることはできない。
+
+\lead{地点と記憶}
+$J$ を十分大きい正整数とする。原論文の $s=J^\epsilon$ で $\epsilon=1$ を選び、
+\begin{equation}
+ s=J,\qquad N=J^2,\qquad r=N,\qquad
+ \eta^2=s^{-50}/N
+ \label{eq:worked-phase-scale}
+\end{equation}
+とする。$\eta>0$ はここでは直線の傾きの絶対値である。両端を $O=(0,0),T=(1,0)$ とし、出力点を
+\begin{equation}
+ A_j=(u_j,\eta(1-u_j)),\qquad
+ u_j=\frac23+\frac{j}{N+1}s^{-3}\quad(1\le j\le N)
+ \label{eq:worked-phase-points}
+\end{equation}
+に取る。出力は全て段階Bの長さ $s^{-3}$ の区間にある。両端の余白も隣り合う点の間隔も $s^{-3}/(N+1)\ge s^{-9}$ となり、出力数は $s^5$ 以下である。
+
+記憶は $N$ ビットとし、$C$ は一通り、$D$ は $N-1$ ビット、補助因子は一ビットとする。全ての行列を恒等行列にし、毎回同じ補助ビットを出力する。目標の両端では $h$ を一通り、$x$ を独立な $N$ ビットとする。従って両端の番号の大きさはちょうど $N$ ビットであり、指定範囲 $[N-s^{-60},N]$ に入る。目標の全成分数の対数は $3N$ である。
+
+\lead{補題の数値条件}
+段階Aは空であり、出力のビット数は $b_A=0,\ b_B=N$ となる。従属する番号がないので、原論文の記号で $n_E=n_F=m=0$ である。この特別な場合には $0<c<1$ を任意に固定できる。例えば $c=1/2$ とし、補題の定数 $M=1$ を選ぶ。式(17.3)、(17.4)の点検は次の通りである。
+\begin{align}
+ n_{\rm aux}&=1=N/s^2,\qquad n_D=N-1\ge N/s,\qquad n_F=0\le M n_D,
+ \label{eq:worked-read-size}\\
+ (1+m)\log_2 J&=\log_2 J=o(N-1),\notag\\
+ b_A&=0\ge n_E+n_F-cn_D,\qquad b_A+b_B=N\ge N-cn_D .
+ \label{eq:worked-read-output}
+\end{align}
+番号の個数の素因数は2だけである。行列の個数と次元の対数は多項式で抑えられ、恒等行列の作用素ノルムは1である。各 $M_j$ は許された読み出しそのもので、補正行列を零に取れる。従って射影前の補正行列のランクを $2^N$ で割った相対ランクは $0\le s^{-3000}$ である。補題17.1により、十分大きい $J$ でこの回路のテンソルに上界 $w-s^{-52}$ の証明書が存在する。
+
+\lead{この例での直接の検算}
+記録が全て同じビットになることを利用して、上の結論を半周長だけで確認してみよう。$A=(u,\eta(1-u))$ として三角形の半周長が1を超える分を
+\begin{equation}
+ d(u)=\frac{\sqrt{u^2+\eta^2(1-u)^2}+
+                  (1-u)\sqrt{1+\eta^2}-1}{2}
+ \label{eq:worked-detour}
+\end{equation}
+と書く。$A_1,\ldots,A_N,T$ は一直線に並ぶので、全地点の凸包は三角形 $OA_1T$ である。目標では $N$ 個の独立な番号がそれぞれ三地点に行く。一方、回路では $N-1$ 個が両端だけにあり、一つだけが全地点に行く。従って
+\begin{equation}
+ w=N+\sum_{j=1}^N d(u_j),\qquad
+ \atgP(V)=N+d(u_1),\qquad
+ w-\atgP(V)=\sum_{j=2}^N d(u_j).
+ \label{eq:worked-phase-gap}
+\end{equation}
+十分大きい $J$ で $u_j\le3/4,\ \eta\le1$ である。最初の平方根を $u$ で下から抑え、次の平方根の差を有理化すると
+\begin{equation}
+ d(u_j)\ge\frac{1-u_j}{2}\frac{\eta^2}{\sqrt{1+\eta^2}+1}
+ \ge\frac{\eta^2}{24}.
+ \label{eq:worked-detour-bound}
+\end{equation}
+よって差は $(N-1)s^{-52}/24$ 以上で、$N\ge25$ なら $s^{-52}$ 以上になる。この $V$ は成分が0か1なので定数多項式で証明書を作れる。一般の補題では読み出し行列が変わり、低ランクの補正も入るため、この直接計算だけでは足りない。
+
+ここで得たのは証明書の上界である。$V$ がある数体上のテンソルを必要な精度まで近似するかは別に調べる必要がある。第\ref{sec:worked-sequence}節の列に対する近似として、形の違うこの $V$ を使うこともできない。
+
+\section{Leanによる形式証明}
+\label{sec:lean-eleven}
+\texttt{WorkedExamples.lean} の前半は二次体の例で使った等式、後半は記録を残す操作を扱う。
+\begin{description}
+\item[\texttt{pell\_step}] 式\eqref{eq:pell-step}の更新で整数 $a^2-2b^2$ が変わらないことを展開して示した。
+\item[\texttt{conjugate\_error}] $a^2-2b^2=1$ のもとで、二つの実数 $(a\pm b\sqrt2)/(2a)$ の積が $1/(2a)^2$ になる。第8章の \texttt{quadratic\_pair} を使う。
+\item[\texttt{recorded\_entry}] 有限の基底番号と可換環上の正方行列について、左右から一つずつ射影した行列の成分を計算する。
+\item[\texttt{forget\_record}] 全ての記録を足すと元の行列になることを、各成分について証明する。
+\end{description}
+後半の \texttt{recordAt R x} は基底番号 $x$ の対角成分だけが1である行列を表す。式\eqref{eq:worked-entry}と式\eqref{eq:worked-forget}を任意の有限サイズに広げた。複数の因子の一部だけを読む一般の回路、分母イデアル、漸近的な精度比較、補題17.1は形式化していない。
+
+\section{演習問題と略解}
+\label{sec:ex-eleven}
+\begin{enumerate}
+\item 式\eqref{eq:pell-step}で $n=4$ の $a_n,b_n,D_n$ を求め、式\eqref{eq:worked-bits}だけから保証できる整数の精度を求めよ。
+\item 式\eqref{eq:worked-certificate}の $\Phi(z)$ に $z=0$ を代入した値を、上界0の別の一次式の証明書で表せ。定数多項式は使わないものとする。
+\item $M=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ の前後で一ビットを記録する。零でない切片を全て書け。
+\item 表\ref{tab:worked-records}で第一ビットを二度読む代わりに第二ビットを二度読む。目標との誤差と正方形でのコストはどうなるか。
+\item 第\ref{sec:worked-phase}節の例で、$N$ ビットの独立な出力を目標とし、実際には一ビットを $N$ 回記録する。目標と記録が一致する入力の個数と、相対誤差の二乗を求めよ。
+\end{enumerate}
+
+\lead{1}
+$a_4=3\cdot99+4\cdot70=577$、$b_4=2\cdot99+3\cdot70=408$、$D_4=1154$。$2\log_2 1154-1\simeq19.34$ より19ビットを保証できる。20ビットに届くかどうかはこの上下界だけでは決まらない。
+
+\lead{2}
+$\Psi(z)=\operatorname{diag}(z,0)$ とし、$z=1$ を代入する。全ての代入でランクが高々1なので条件を満たす。
+
+\lead{3}
+$V_{01}=e_1e_0^{\mathsf T}$、$V_{10}=e_0e_1^{\mathsf T}$ の二つである。番号が必ず反転するため $V_{00}=V_{11}=0$ となる。
+
+\lead{4}
+一致しない入力は再び $01,10$ であり相対誤差は1である。二つのビットの役割が入れ替わるだけなのでコストは3のままである。
+
+\lead{5}
+一致するのは全て0と全て1の二通りである。他の入力では二つの欄に差が出る。従って
+\begin{equation}
+ \frac{\|X-V\|_{\mathrm F}^2}{\|X\|_{\mathrm F}^2}
+ =\frac{2(2^N-2)}{2^N}=2-2^{2-N}.
+ \label{eq:worked-many-error}
+\end{equation}
+$N=2$ では式\eqref{eq:worked-record-error}に戻る。ビット数を増やしても相対誤差は0に近づかない。
+
+\lead{第III部の終わりに}
+一つ目の例では二つの埋め込みで近似が良くなる速さを、分母の増え方と比べた。二つ目では記録を残したまま、どの番号がどの地点に届くかを調べた。近似精度とコストの差を同じ対象で確かめることが、移送定理を使う出発点になる。
+
+次章からは時空を考える。これまでの行列 $M$ には、入力と出力にどのベクトル空間を使うかを初めから指定した。時空上の速度ベクトルは、その出来事における接空間に属する。隣り合う二つの出来事で速度の差を取ろうとすると、二つの接空間をどう比較するかが問題になる。平面上のワイヤに与えた長さだけからはこの比較法は決まらない。第12章では、まず一つの点でテンソルの成分が座標変換に伴ってどう変わるかを調べ、次に異なる点の間で微分を定めるための接続を導入する。

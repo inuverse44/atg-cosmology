@@ -9,6 +9,11 @@ import Boundary
 import Places
 import TraceBound
 import Certificate
+import WorkedExamples
+#print axioms AtgCosmology.pell_step
+#print axioms AtgCosmology.conjugate_error
+#print axioms AtgCosmology.recorded_entry
+#print axioms AtgCosmology.forget_record
 #print axioms AtgCosmology.outer_minor
 #print axioms AtgCosmology.rounded_minor
 #print axioms AtgCosmology.retained_cost
