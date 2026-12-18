@@ -1,0 +1,277 @@
+\chapter{通常の小ささと合同式の小ささ}
+\label{ch:errors}
+
+ある計算の答えは1のはずだが、手元の値は $-7$ だった。差は8である。数直線の上では遠い。ところが、求めていたのが整数を8で割った余りなら、答えは正しい。この二つの採点法を同時に使うとき、行列のランクについて何が言えるだろうか。
+
+第4章の最後では、目標のテンソルを正確に作ることを仮定した。ここでは出力と目標の差を二つに分ける。一方には絶対値の大きさを問わず、他方には割り切れることを求めない。それでも出力のランクに下限を付けられる。証明の鍵は、一つの非零の小行列式を二つの方法で評価することである。
+
+\section{二進小数と合同式}
+\label{sec:dyadic}
+整数 $b\ge0$ を固定する。
+\begin{equation}
+ 2^{-b}\mathbb Z=\{m/2^b:m\in\mathbb Z\}
+ \label{eq:dyadic-grid}
+\end{equation}
+は数直線上で間隔 $2^{-b}$ の格子をなす。例えば $b=2$ のとき $-7=-28/4$、$-1/4$、$3/2=6/4$ は全てこの集合に属する。$1/8$ は属さない。$b$ は小数点以下に使える二進の桁数の上限であり、分子の絶対値には制限がない。
+
+整数 $u,v$ に対して
+\[
+ u\equiv v\pmod{2^q}\quad\Longleftrightarrow\quad
+ u-v\in 2^q\mathbb Z
+\]
+と書く。以下 $q\ge1$ は整数とする。$q=3$ なら $8$、$-16$、$8000$ は全て法8で0である。$q$ を1だけ増やすたびに、許される差の集合は半分の密度になる。例えば8は法16では0にならない。
+
+二進小数を含むときは、差がどの集合に属するかを直接書く方が安全である。$u,v\in 2^{-b}\mathbb Z$ なら
+\begin{equation}
+ u-v\in2^q\mathbb Z
+ \quad\Longleftrightarrow\quad
+ 2^b u\equiv 2^b v\pmod{2^{q+b}} .
+ \label{eq:clear-bits}
+\end{equation}
+両辺の差に $2^b$ を掛けたので、法にも同じ数が掛かる。後で現れる $q+b$ はここから来る。
+
+\section{誤差を二つに分ける}
+\label{sec:error-split}
+目標を共有添字の積 $Y$、近似に使うテンソルを $Z$ とする。基底は共有添字を定義した標準基底に固定する。全成分をまとめた添字を $J$ と書き、
+\begin{align}
+ Y&=Z+E_{\mathrm{mod}}+E_{\mathrm F},
+ \label{eq:two-errors}\\
+ Z_J&\in 2^{-b}\mathbb Z,\qquad
+ (E_{\mathrm{mod}})_J\in 2^q\mathbb Z
+ \label{eq:two-lattices}
+\end{align}
+と分ける。残りの誤差は、式\eqref{eq:cut-frob}のフロベニウスノルムを使って
+\begin{equation}
+ \varepsilon_{\mathrm F}=\frac{\|E_{\mathrm F}\|_{\mathrm F}}{\|Y\|_{\mathrm F}},
+ \qquad \|T\|_{\mathrm F}^2=\sum_J|T_J|^2
+ \label{eq:relative-F}
+\end{equation}
+と測る。$Y$ の成分は整数なので、$E_{\mathrm F}$ の成分も自動的に $2^{-b}\mathbb Z$ に属する。ただし $2^q$ の倍数である必要はない。
+
+\lead{例5.1}
+$b=2,\ q=3$ とし、二地点の二値ワイヤを近似しよう。
+\[
+ Y=I_2,\qquad Z=\begin{pmatrix}-7&-1/4\\0&1\end{pmatrix},
+ \qquad Y-Z=\begin{pmatrix}8&1/4\\0&0\end{pmatrix}.
+\]
+左上の8を合同条件の側に移すと
+\begin{equation}
+ E_{\mathrm{mod}}=\begin{pmatrix}8&0\\0&0\end{pmatrix},\qquad
+ E_{\mathrm F}=\begin{pmatrix}0&1/4\\0&0\end{pmatrix},\qquad
+ \varepsilon_{\mathrm F}=\frac1{4\sqrt2}.
+ \label{eq:split-example}
+\end{equation}
+ここで分母の $\sqrt2$ は $I_2$ の二つの1から来る。$E_{\mathrm{mod}}=0$ という分解も許されるが、その場合には左上の8も二乗和に入り、相対誤差は1を超える。
+
+$Y,Z,q$ を固定して相対誤差を最小にしたければ、各成分で $(Y-Z)_J$ に最も近い $2^q$ の倍数を選べばよい。二乗和の各項を独立に小さくできるためである。ちょうど中点にある成分では二通りの選び方がある。
+
+\section{片方の誤差だけならどうなるか}
+\label{sec:single-error}
+まず $Y=I_r$ とする。$E_{\mathrm{mod}}=0$ なら、$Z$ の核に属する単位ベクトル $v$ について
+\[
+ E_{\mathrm F}v=(I_r-Z)v=v
+\]
+である。失われた方向一つにつき、誤差の二乗が少なくとも1ずつ必要になる。実際、核の正規直交基底を全空間の正規直交基底 $v_1,\ldots,v_r$ に延ばすと
+\begin{equation}
+ r-\operatorname{rank}Z\le\sum_{i=1}^r\|E_{\mathrm F}v_i\|^2
+ =\|E_{\mathrm F}\|_{\mathrm F}^2=\varepsilon_{\mathrm F}^2 r .
+ \label{eq:kernel-loss}
+\end{equation}
+中央の等号は、列に $v_i$ を並べたユニタリ行列を右から掛けてもフロベニウスノルムが変わらないことによる。対角成分を $k$ 個だけ0に置き換える例では等号が成立する。
+
+反対に $E_{\mathrm F}=0$ なら、$Z=I_r-E_{\mathrm{mod}}$ は整数行列であり、法2で単位行列に一致する。行列式は成分の整数係数多項式だから $\det Z\equiv1\pmod2$。従って $\det Z\ne0$ で、ランクは $r$ である。これは $b$ がいくつでも成り立つ。
+
+両方の誤差があると、この二つの証明はそのままではつながらない。式\eqref{eq:kernel-loss}を使えるのは $Z+E_{\mathrm{mod}}$ であり、知りたいのは $Z$ のランクである。しかも $E_{\mathrm{mod}}=2^q I_r$ のように、合同条件の側だけで全ランクを持つこともできる。
+
+\section{二行二列の行列式で試す}
+\label{sec:minor-two}
+$B=Z+E_{\mathrm{mod}}=I_2-E_{\mathrm F}$ とし、$B$ は可逆、$Z$ のランクは1と仮定しよう。分母を払って
+\[
+ A=2^b Z,\qquad G=2^{-q}E_{\mathrm{mod}},\qquad
+ c=2^{q+b},\qquad 2^bB=A+cG
+\]
+と置く。$A,G$ は整数行列である。それぞれの行を $a_1,a_2$ と $g_1,g_2$ とし、二行を並べた行列式を $[a_1,a_2]$ と書く。行についての線形性から
+\begin{equation}
+ 2^{2b}\det B=[a_1,a_2]+c[g_1,a_2]+c[a_1,g_2]+c^2[g_1,g_2].
+ \label{eq:minor-expand-two}
+\end{equation}
+第一項はランクの仮定で0になり、残りは全て $c$ で割り切れる。左辺は非零の整数だから絶対値は少なくとも $c$。従って
+\begin{equation}
+ |\det B|\ge 2^{-2b}c=2^{q-b}.
+ \label{eq:minor-two-low}
+\end{equation}
+例5.1の $B$ は上三角で対角成分がともに1である。もし $Z$ のランクが1なら $|\det B|\ge 2^{3-2}=2$ が必要だが、実際は1である。ランク0でも式\eqref{eq:minor-expand-two}の第一項は消えるので同じ矛盾が出る。従って $Z$ はランク2である。
+
+この議論では $G$ が大きいか小さいかは一度も調べていない。非零の整数が $c$ で割り切れるとき、絶対値が $c$ より小さくはなれない。ここで合同条件が通常の絶対値に関する情報に変わった。
+
+\section{行列化の中から単位行列を選ぶ}
+\label{sec:block-choice}
+一般の共有添字の積に戻る。カットを一つ固定し、$Y,Z$ の行列化のランクをそれぞれ $r,R$ とする。ランクは複素数体上で計算する。目標の $r$ は式\eqref{eq:cut-bits}で求められる。
+
+例として、左側の二地点だけで幅2の番号 $i$ を共有し、左右にまたがって幅3の番号 $j$ を共有する場合を考える。同じ側で $i$ の二つのコピーが食い違う行は全成分が0なので落としてよい。残った行を $(i,j)$、列を右側の $j$ で並べると
+\[
+ M_Y=\begin{pmatrix}I_3\\ I_3\end{pmatrix},\qquad
+ \|Y\|_{\mathrm F}^2=6 .
+\]
+二つのブロックの誤差の二乗和が合わせて $6\varepsilon_{\mathrm F}^2$ 以下なら、少なくとも一方の二乗和は $3\varepsilon_{\mathrm F}^2$ 以下である。
+
+一般にも、各側の内部だけで共有する番号を全て固定する。残る行番号と列番号は、カットを横切る番号の組である。左右の組が一致したときだけ成分が1になるので、各ブロックは $I_r$ である。内部の番号の選び方が左右合わせて $N$ 通りなら、成分の位置が重ならない $N$ 個の単位行列があり、$\|Y\|_{\mathrm F}^2=Nr$ となる。
+
+以下、$\varepsilon=\varepsilon_{\mathrm F}<1$ と略記する。各ブロックに制限した $E_{\mathrm F}$ のノルムの二乗を足しても、全体の $\varepsilon^2 Nr$ を超えない。平均以下のブロックを一つ選び、その上での $Z,E_{\mathrm{mod}},E_{\mathrm F}$ を $Z_0,G_0,F_0$ と書く。すると
+\begin{equation}
+ B=Z_0+G_0=I_r-F_0,\qquad \|F_0\|_{\mathrm F}^2\le\varepsilon^2r .
+ \label{eq:good-block}
+\end{equation}
+$B$ のランクを $s$ とすると、式\eqref{eq:kernel-loss}を $B$ に適用して
+\begin{equation}
+ s\ge(1-\varepsilon^2)r>0 .
+ \label{eq:rank-s}
+\end{equation}
+これで少なくとも一つ、$B$ の中に行列式が0でない $s$ 次正方部分行列がある。そのような部分行列を $C$、その行列式を $D$ とする。選んだ行番号と列番号の集合が一致する必要はない。
+
+\section{同じ小行列式を上下から評価する}
+\label{sec:minor-bounds}
+\lead{可除性からの下界}
+$C$ に対応する $Z_0,G_0$ の部分行列をそれぞれ $Z_*,G_*$ とし、
+\[
+ A=2^b Z_*,\qquad G=2^{-q}G_*,\qquad c=2^{q+b}
+\]
+と置く。$A,G$ は整数行列であり、$\operatorname{rank}A\le R$ である。まず $R\le s$ の場合を考える。
+\begin{equation}
+ 2^{bs}D=\det(A+cG).
+ \label{eq:minor-clear}
+\end{equation}
+右辺を行について展開する。各行で $A$ から取るか $cG$ から取るかを決めると一項が定まる。$A$ から $R$ 本を超えて取れば、その行だけで既に線形従属なので、残りの行をどう選んでも行列式は0になる。従って非零の項は $cG$ から少なくとも $s-R$ 本を取る。各行から $c$ が一つずつくくり出せるので、
+\[
+ c^{s-R}\mid 2^{bs}D .
+\]
+左辺も右辺も整数である。$D\ne0$ をここで使い、分母を戻すと
+\begin{equation}
+ |D|\ge 2^{-bs}2^{(q+b)(s-R)}
+       =2^{q(s-R)-bR}.
+ \label{eq:minor-lower}
+\end{equation}
+最後の指数が負でも構わない。整数の可除性を使ったのは式\eqref{eq:minor-clear}の段階である。
+
+\lead{特異値からの上界}
+今度は式\eqref{eq:good-block}の右側を使う。$C$ に対応する $I_r$ の部分行列には、各行に高々一つしか1がない。従ってそのノルムは $\sqrt{s}$ 以下であり、三角不等式より
+\begin{equation}
+ \|C\|_{\mathrm F}\le\sqrt{s}+\varepsilon\sqrt r .
+ \label{eq:minor-norm}
+\end{equation}
+$C$ の特異値を $\sigma_1,\ldots,\sigma_s$ とする。$\det(CC^\dagger)=|D|^2$ は固有値 $\sigma_i^2$ の積である。これらに相加平均と相乗平均の不等式を適用すれば
+\begin{align}
+ |D|^{2/s}
+ &=\left(\prod_{i=1}^s\sigma_i^2\right)^{1/s}
+ \le\frac1s\sum_{i=1}^s\sigma_i^2
+ =\frac{\|C\|_{\mathrm F}^2}{s},\notag\\
+ |D|&\le\left(1+\varepsilon\sqrt{r/s}\right)^s .
+ \label{eq:minor-upper}
+\end{align}
+可除性の側では $C=Z_*+G_*$、ノルムの側では $C$ を $I_r-F_0$ の部分行列として読んだ。両方で同じ行と列を選んでいるから、二つの評価を比較できる。
+
+\section{二つの誤差のもとでのランク下界}
+\label{sec:rank-two-errors}
+\lead{定理5.1（原論文の定理2.1）}
+共有添字の積 $Y$ が式\eqref{eq:two-errors}、\eqref{eq:two-lattices}を満たし、$b\ge0$、$q\ge1$ は整数、$0\le\varepsilon=\varepsilon_{\mathrm F}<1$ とする。任意のカットを固定し、$Y,Z$ の行列化のランクを $r,R$ とすると
+\begin{equation}
+ \boxed{\displaystyle
+ R\ge (1-\varepsilon^2)r\,
+ \frac{q-\log_2\!\left(1+\varepsilon/\sqrt{1-\varepsilon^2}\right)}{q+b}.}
+ \label{eq:rank-two-errors}
+\end{equation}
+
+\lead{証明の仕上げ}
+第\ref{sec:block-choice}節で選んだ $s$ を用いる。$R>s$ なら式\eqref{eq:rank-s}だけで十分である。実際、枠内の分数は1以下である。$R\le s$ なら式\eqref{eq:minor-lower}と式\eqref{eq:minor-upper}の二進対数を比較して
+\begin{align}
+ qs-(q+b)R&\le s\log_2(1+\varepsilon\sqrt{r/s}),\notag\\
+ R&\ge \frac{s}{q+b}
+ \left[q-\log_2(1+\varepsilon\sqrt{r/s})\right].
+ \label{eq:rank-pre}
+\end{align}
+式\eqref{eq:rank-s}より $\sqrt{r/s}\le 1/\sqrt{1-\varepsilon^2}$ である。これを対数の中に代入すると、角括弧の下界が得られる。その下界が正なら、外側の $s$ も $(1-\varepsilon^2)r$ に置き換えてよい。非正なら定理の右辺は0以下なので $R\ge0$ で十分である。\hfill$\square$
+
+\lead{数値を入れて読む}
+$r=16,\ b=1,\ q=3,\ \varepsilon=1/\sqrt2$ としよう。式\eqref{eq:rank-s}は $s\ge8$ を与える。対数の中は $1+1=2$ となるので、
+\[
+ R\ge 8\cdot\frac{3-1}{3+1}=4 .
+\]
+8は合同条件の誤差を足した後の行列 $B$ に対する保証である。4は実際にランクを調べたかった $Z$ に対する保証である。
+
+$\varepsilon=0$ とすると、定理は $R\ge rq/(q+b)$ を与える。しかし第\ref{sec:single-error}節の法2の議論を一つの単位行列ブロックに使えば $R\ge r$ まで言える。従ってこの定理が常に最良の下界を与えるわけではない。
+
+\section{コピー数を増やすとどうなるか}
+\label{sec:rank-limit}
+同じカットで $Y^{\otimes n}$ のランクは $r^n$ になる。第 $n$ 番目の近似を $Z_n$、その行列化のランクを $R_n$ とする。$q_n\ge1$ のもとで
+\begin{equation}
+ \frac{b_n}{q_n}\longrightarrow0,\qquad
+ \varepsilon_{\mathrm F,n}=
+ \frac{\|E_{\mathrm F,n}\|_{\mathrm F}}{\|Y\|_{\mathrm F}^n}
+ \longrightarrow0
+ \label{eq:rank-limits}
+\end{equation}
+と仮定する。分母はテンソル積で成分の二乗和が掛け合わされることによる。式\eqref{eq:rank-two-errors}を $r^n$ で割り、分数の分母と分子をさらに $q_n$ で割ると、対数の項は $q_n\ge1$ なので0に収束する。従って
+\begin{equation}
+ \liminf_{n\to\infty}\frac{R_n}{r^n}\ge1 .
+ \label{eq:rank-limit}
+\end{equation}
+近似でランクが増えることはあるので、ここで比の極限が1と断定することはできない。
+
+これで一つのカットについては、二つの誤差を許してもランクの大部分が残ると分かった。では全てのカットについて式\eqref{eq:rank-limit}を並べれば、第4章の式\eqref{eq:spec-exact}に相当する結論が得られるだろうか。第\ref{sec:cut-gap}節の $Y$ と $U$ を思い出そう。全てのカットランクが一致しても、幾何学的コストには大きな差がありうる。一般の近似 $Z_n$ を評価するには、カットランクだけでは足りない。
+
+\section{Leanによる形式証明}
+\label{sec:lean-five}
+\texttt{MinorBound.lean} では、式\eqref{eq:minor-clear}で分母を払った後の整数行列を扱う。証明の中心は次の命題である。
+\begin{equation}
+ c^{\,s-\operatorname{rank}A}\mid\det(cG+A)
+ \qquad(A,G\in\mathbb Z^{s\times s},\ c\in\mathbb Z).
+ \label{eq:lean-minor}
+\end{equation}
+整数行列のランクは有理数体に移したときのランクと一致する。整数ベクトルの有理係数の一次関係は分母を払えば整数係数の関係になるためである。
+
+$G$ から取る行番号の集合を $t$ と書く。残りは $A$ の行を取る。この行列を作る関数が \texttt{mixRows} である。
+\begin{description}
+\item[\texttt{mix\_scale}] $G$ を $cG$ に置き換えると、選んだ行数だけ因子 $c$ が出る。
+\item[\texttt{mix\_vanish}] $|t|<s-\operatorname{rank}A$ なら混合した行列の行列式は0になる。
+\item[\texttt{minor\_dvd}] 行ごとの展開を全ての $t$ について足し、式\eqref{eq:lean-minor}を得る。
+\item[\texttt{minor\_abs}] 非零の整数の絶対値は、それを割り切る整数の絶対値以上になる。
+\end{description}
+
+二つ目の証明では、$t$ に含まれない行だけを取り出す行列 $P$ を使う。混合した行列を $M$ とすれば $PM=PA$ である。もし $\det M\ne0$ なら
+\[
+ s-|t|=\operatorname{rank}P=\operatorname{rank}(PM)
+ =\operatorname{rank}(PA)\le\operatorname{rank}A
+\]
+となり、仮定と矛盾する。ここで $P$ の各行は相異なる標準基底の転置なので、$PP^{\mathsf T}=I$ である。Leanでもこの等式を使って $P$ のランクを確かめている。
+
+この四定理が扱うのは可除性と絶対値の関係である。単位行列ブロックの選択、体を移したときのランクの一致、特異値による上界、極限の議論は本文で扱った。
+
+\section{演習問題と略解}
+\label{sec:ex-five}
+\begin{enumerate}
+\item $b=2,\ q=3$ とする。$u=9/4,\ v=1/4$ は、両方を4倍して法8で比較すると一致する。式\eqref{eq:clear-bits}の条件は満たすか。
+\item $q=3$ で差が $-15/2,4,17$ の三成分からなる。各成分から8の倍数を引き、残差のノルムの最小値を求めよ。
+\item $I_{25}$ の対角成分を四つだけ0にする。合同条件の誤差を0として相対誤差を求め、式\eqref{eq:kernel-loss}を確認せよ。
+\item $s=4,\ R=2,\ b=1,\ q=3$ とする。式\eqref{eq:minor-clear}の右辺は少なくともいくつの2を因子に持つか。$|D|$ の下界を求めよ。
+\item $r=16,\ b=1,\ q=3$ とし、$\varepsilon$ を $1/\sqrt2$ から $3/5$ に下げる。定理5.1が保証する整数ランクの下限を求めよ。
+\end{enumerate}
+
+\lead{1}
+差は2であり、8の倍数ではない。4倍した後の法は $2^{3+2}=32$ である。$9-1=8$ は32で割り切れない。
+
+\lead{2}
+残差は $(1/2,\pm4,1)$。最小値は $\sqrt{69}/2$ である。中央の成分では0と8のどちらを引いてもよい。
+
+\lead{3}
+$\varepsilon_{\mathrm F}=\sqrt4/\sqrt{25}=2/5$。ランクは21で、$(1-4/25)25=21$ に一致する。
+
+\lead{4}
+$c=2^4$ であり $c^{s-R}=2^8$ が因子になる。$2^{bs}=2^4$ で割り戻すと $|D|\ge 2^4=16$ である。
+
+\lead{5}
+$\sqrt{1-\varepsilon^2}=4/5$ なので、下界は
+$(16/25)\cdot16\cdot(3-\log_2(7/4))/4\simeq5.61$。
+ランクは整数だから少なくとも6である。
+
+\lead{文献と次章への準備}
+本章の定理と証明は文献\cite[第2節、定理2.1]{OpenAI2026ATG}に従った。原論文の同節の $G,E$ を本書では $E_{\mathrm{mod}},E_{\mathrm F}$ と書いた。次章では、一つのカットのランクから平面全体のスペクトル汎関数へ評価対象を移し、近似に必要なワイヤの総コストを調べる。

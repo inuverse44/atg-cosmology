@@ -3,6 +3,11 @@ import SharedIndex
 import Restriction
 import CutRank
 import Spectrum
+import MinorBound
+#print axioms AtgCosmology.mix_scale
+#print axioms AtgCosmology.mix_vanish
+#print axioms AtgCosmology.minor_dvd
+#print axioms AtgCosmology.minor_abs
 #print axioms AtgCosmology.score_mul
 #print axioms AtgCosmology.score_pow
 #print axioms AtgCosmology.score_sum_bound

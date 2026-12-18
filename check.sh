@@ -5,7 +5,8 @@ python3 - <<'PY'
 import re
 from pathlib import Path
 report = Path('.lake/audit.txt').read_text()
-for name in ['score_mul', 'score_pow', 'score_sum_bound',
+for name in ['mix_scale', 'mix_vanish', 'minor_dvd', 'minor_abs',
+             'score_mul', 'score_pow', 'score_sum_bound',
              'rank_mono_make', 'diag_cut_rank', 'cw_cut_rank',
              'make_refl', 'make_trans', 'no_split_match',
              'match_diagonal', 'wire_le_triangle', 'unit_triangle',
