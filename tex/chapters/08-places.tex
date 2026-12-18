@@ -1,0 +1,330 @@
+\chapter{数体と場所}
+\label{ch:places}
+
+$\sqrt2-1$ を10回掛けると約 $0.000149$ になる。同じ式で $\sqrt2$ を $-\sqrt2$ に替えてから10回掛けると、今度は約6726になる。二つの値を掛けてみよう。丸める前なら答えはちょうど1である。
+\begin{equation}
+ (\sqrt2-1)^{10}(-\sqrt2-1)^{10}
+ =\bigl((\sqrt2-1)(-\sqrt2-1)\bigr)^{10}=(-1)^{10}.
+ \label{eq:places-opening}
+\end{equation}
+一方が小さくなった分だけ他方が大きくなった。では、$\sqrt2-1$ の代わりに有理数 $1/8$ を使ったらどうだろう。有理数は $\sqrt2$ の符号を替えても動かない。今度はどこに大きな値が現れるのか。
+
+第III部では、同じ数をいくつもの絶対値で測る。まず数を一つだけ取り、その大きさの間に成り立つ積の関係を調べる。最後に第5章の二つの誤差へ戻り、テンソルの成分ごとに何が言えるかを確かめよう。
+
+\section{二つの埋め込み}
+\label{sec:place-embedding}
+有理数に $\sqrt2$ を加えて四則演算を許すと、得られる数は
+\begin{equation}
+ K=\mathbb Q(\sqrt2)=\{a+b\sqrt2:a,b\in\mathbb Q\}
+ \label{eq:quadratic-field}
+\end{equation}
+の形に尽きる。和と積が同じ形に戻るのは $\left(\sqrt2\right)^2=2$ による。逆数については
+\begin{equation}
+ (a+b\sqrt2)(a-b\sqrt2)=a^2-2b^2,\qquad
+ \frac1{a+b\sqrt2}=\frac{a-b\sqrt2}{a^2-2b^2}
+ \label{eq:quadratic-pair}
+\end{equation}
+を使う。第二式では $a+b\sqrt2\ne0$ とした。もし分母が0で $b\ne0$ なら有理数 $a/b$ の二乗が2になる。これは $\sqrt2$ の無理性に反する。$b=0$ なら $a=0$ となってしまう。
+
+$\mathbb Q$ 上有限次元の拡大体を\textbf{数体}といい、次元 $r=[K:\mathbb Q]$ を次数という。式\eqref{eq:quadratic-field}では $1,\sqrt2$ が基底をなすから $r=2$ である。数体の\textbf{埋め込み} $\sigma:K\hookrightarrow\mathbb C$ は、和、積、1を保つ単射である。1を固定すれば整数が固定され、商を取れば有理数も固定される。従って $\sigma(\sqrt2)^2=2$ であり、可能性は二つある。
+\begin{equation}
+ \sigma_+(a+b\sqrt2)=a+b\sqrt2,\qquad
+ \sigma_-(a+b\sqrt2)=a-b\sqrt2 .
+ \label{eq:two-embeddings}
+\end{equation}
+どちらも実際に和と積を保つ。$x=\sqrt2-1$ とすると、式\eqref{eq:places-opening}の二つの数は同じ元 $x^{10}$ をこの二通りで読んだ値である。
+
+一般に次数 $r$ の数体から複素数体への埋め込みは $r$ 個ある。同じ元が複数の埋め込みで同じ値を取っても、埋め込みを一つずつ数えて
+\begin{equation}
+ N_{K/\mathbb Q}(x)=\prod_{\sigma:K\hookrightarrow\mathbb C}\sigma(x)
+ \label{eq:place-field-norm}
+\end{equation}
+と置く。これが\textbf{体のノルム}である。$K$ 上の掛け算 $y\mapsto xy$ を有理ベクトル空間の線形写像と見たときの行列式に等しく、値は有理数になる\cite[第2章]{MilneANT}。式\eqref{eq:quadratic-field}の基底でこの行列を書くと
+\begin{equation}
+ \begin{pmatrix}a&2b\\ b&a\end{pmatrix},
+ \qquad \det=a^2-2b^2 .
+ \label{eq:place-matrix}
+\end{equation}
+第一列は $x\cdot1$、第二列は $x\cdot\sqrt2$ の係数である。$x=\sqrt2-1$ のノルムは $-1$ だから、体のノルムには負の値もある。
+
+\section{有理数のどこに分母が見えるか}
+\label{sec:place-rational}
+$1/8$ の分母に素数2が三つあることを、大きさとして表してみよう。素数 $\ell$ を固定する。零でない有理数 $x$ は
+\begin{equation}
+ x=\ell^k\frac{m}{n},\qquad k\in\mathbb Z,\quad
+ m,n\in\mathbb Z,\quad \ell\nmid m,\quad\ell\nmid n
+ \label{eq:ell-factor}
+\end{equation}
+と書ける。素因数分解の一意性により $k$ は一意に決まる。この指数を\textbf{付値}といい、$\operatorname{ord}_\ell(x)=k$ と書く。$\ell$ 進絶対値を
+\begin{equation}
+ |x|_\ell=\ell^{-\operatorname{ord}_\ell(x)}\quad(x\ne0),
+ \qquad |0|_\ell=0
+ \label{eq:ell-abs}
+\end{equation}
+と定める。通常の絶対値には添字 $\infty$ を付ける。分母の2は負の指数で入るため、$|1/8|_2=8$ となる。冒頭で探していた大きな値である。
+
+\begin{table}[htbp]
+\centering
+\caption{同じ有理数を異なる絶対値で測る。表にない素数での値は全て1。}
+\label{tab:rational-places}
+\begin{tabular}{ccccc}
+\toprule
+$x$ & $|x|_\infty$ & $|x|_2$ & $|x|_3$ & $|x|_5$\\
+\midrule
+$8$ & $8$ & $1/8$ & $1$ & $1$\\
+$1/8$ & $1/8$ & $8$ & $1$ & $1$\\
+$-45/8$ & $45/8$ & $8$ & $1/9$ & $1/5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lead{積と和}
+積では指数が加わる。和では、二つの数に共通する $\ell$ の冪をくくり出せる。例えば $k\le k'$ のとき、$x=\ell^k u,\ y=\ell^{k'}u'$ と書けば、$x+y=\ell^k(u+\ell^{k'-k}u')$ で、括弧の中の分母に $\ell$ はない。従って
+\begin{equation}
+ |xy|_\ell=|x|_\ell|y|_\ell,\qquad
+ |x+y|_\ell\le\max\{|x|_\ell,|y|_\ell\}.
+ \label{eq:ultrametric}
+\end{equation}
+和が0なら第二式は自明である。この強い三角不等式を満たす絶対値を非アルキメデス的という。$k<k'$ なら括弧の中の分子も $\ell$ で割れず、第二式は等号になる。$k=k'$ では打ち消しが起こることがある。例えば $|1|_2=|7|_2=1$ だが $|1+7|_2=1/8$ である。
+
+\lead{合同式は距離の条件になる}
+整数 $m,n$ と非負整数 $q$ について、差が0の場合も含めて
+\begin{equation}
+ m\equiv n\pmod{\ell^q}
+ \quad\Longleftrightarrow\quad
+ \ell^q\mid m-n
+ \quad\Longleftrightarrow\quad
+ |m-n|_\ell\le\ell^{-q}.
+ \label{eq:congruence-norm}
+\end{equation}
+第5章の $-7$ と1は通常の距離で8だけ離れ、2進距離では $1/8$ だけ離れている。$q$ を増やして合同条件を強めることは、許される2進距離を小さくすることに当たる。
+
+\section{有理数の積公式}
+\label{sec:rational-product}
+表\ref{tab:rational-places}の各行で四つの絶対値を掛けると1になる。この計算は任意の $x\in\mathbb Q^\times$ に拡張できる。ここで $\mathbb Q^\times$ は零を除いた有理数全体である。素因数分解によって
+\begin{equation}
+ |x|_\infty=\prod_{\ell\ \text{素数}}\ell^{\operatorname{ord}_\ell(x)},
+ \qquad
+ \boxed{|x|_\infty\prod_{\ell\ \text{素数}}|x|_\ell=1.}
+ \label{eq:rational-product}
+\end{equation}
+分子か分母を割る素数以外では指数は0なので、実際に掛ける因子は有限個で済む。右の式を有理数の\textbf{積公式}という。通常の絶対値が符号を取り除き、素数ごとの因子が残りをちょうど打ち消す。
+
+零でない整数 $m$ が $2^q$ で割り切れるとき、2以外の全ての素数で $|m|_\ell\le1$ である。従って
+\begin{equation}
+ 1=|m|_\infty |m|_2\prod_{\ell\ne2}|m|_\ell
+ \le |m|_\infty\,2^{-q},\qquad |m|_\infty\ge2^q .
+ \label{eq:place-integer}
+\end{equation}
+第5章で小行列式に使った整数の下界が再び得られた。有理数では最後の推論に注意が要る。$m=8/9$ は $|m|_2=1/8$ を満たすが、$|m|_3=9$ なので通常の絶対値は8に届かない。
+
+\section{埋め込みと場所の数え方}
+\label{sec:place-count}
+絶対値が決まれば距離 $|x-y|$ が決まる。同じ位相を定める非自明な絶対値を一つにまとめた同値類を\textbf{場所}という。非自明とは、零でない元の絶対値が全て1になる場合を除くという意味である。数体 $K$ の場所全体を $M_K$ と書く。数の大きさを測る場所 $v$ と、テンソルの脚を置く地点 $x\in S$ は別の変数である。
+
+有理数体の場所は通常の絶対値と各素数 $\ell$ に対する $\ell$ 進絶対値で尽くされる。数体では通常の絶対値の上にある場所を無限の場所、素数 $\ell$ の上にある場所を有限の場所という\cite[第7、8章]{MilneANT}。「上にある」とは、$K$ の絶対値を $\mathbb Q$ に制限して得る場所が指定したものになるという意味である。
+
+\lead{無限の場所}
+埋め込み $\sigma$ ごとに $|x|_v=|\sigma(x)|$ とする。像が実数に入る埋め込みはそれぞれ一つの実の場所を定める。像が実数に収まらない埋め込みとその複素共役は、どの $x$ に対しても同じ絶対値を与え、二つで一つの複素の場所を定める。実の場所の数を $r_1$、複素の場所の数を $r_2$ とすれば
+\begin{equation}
+ r_1+2r_2=r,\qquad
+ \#\{v\in M_K:v\mid\infty\}=r_1+r_2 .
+ \label{eq:place-signature}
+\end{equation}
+
+$\mathbb Q(\sqrt2)$ の二つの埋め込みはどちらも実であり、$\sqrt2-1$ で異なる絶対値を与える。一方 $\mathbb Q(i)$ では $i$ を $i$ と $-i$ に送る二つの埋め込みがあり、$2+i$ はどちらでも絶対値 $\sqrt5$ を持つ。無限の場所は一つだが、式\eqref{eq:place-field-norm}の積には両方が現れ、$(2+i)(2-i)=5$ となる。
+
+\lead{完備化}
+一つの場所 $v$ を固定し、その距離についてコーシー列の極限を補った体を $K_v$ と書く。例えば $\mathbb Q_\infty=\mathbb R$ である。2進距離では $s_n=1+2+\cdots+2^{n-1}$ がどこに近づくか見てみよう。
+\begin{equation}
+ s_n=2^n-1,\qquad |s_n-(-1)|_2=2^{-n}\longrightarrow0 .
+ \label{eq:place-limit}
+\end{equation}
+同じ列は実数としては無限に大きくなる。どの列を収束するものとして扱うかが、場所の選択で変わる。
+
+\section{整数環と有限の場所}
+\label{sec:place-integers}
+有理数では分子と分母を素因数分解した。数体では何を整数と呼び、何の指数を数えればよいだろうか。
+
+\lead{代数的整数}
+係数が全て整数で、最高次係数が1である多項式の根を代数的整数という。$K$ の中の代数的整数全体は環をなし、これを整数環 $\mathcal O_K$ と書く\cite[第2章]{MilneANT}。例えば $\sqrt2-1$ は $X^2+2X-1$ の根なので代数的整数である。逆数 $\sqrt2+1$ も $X^2-2X-1$ の根である。このように逆数も整数環に入る元を単元という。
+
+有理数の場合を確かめる。既約分数 $a/b$、$b>0$ が次数 $s$ のこのような多項式の根なら、分母を払って
+\begin{equation}
+ a^s+c_{s-1}a^{s-1}b+\cdots+c_0 b^s=0,\qquad c_j\in\mathbb Z .
+ \label{eq:place-integral}
+\end{equation}
+従って $b\mid a^s$ となり、互いに素だから $b=1$ である。逆に整数 $a$ は $X-a$ の根であり、$\mathcal O_{\mathbb Q}=\mathbb Z$ を得る。
+
+二次体では表示に分母があっても代数的整数になることがある。例えば $(1+\sqrt5)/2$ は $X^2-X-1$ の根である。本章で使う二つの二次体の整数環は
+\begin{equation}
+ \mathcal O_{\mathbb Q(\sqrt2)}=\mathbb Z[\sqrt2],\qquad
+ \mathcal O_{\mathbb Q(i)}=\mathbb Z[i]
+ \label{eq:place-rings}
+\end{equation}
+である\cite[第2章、整数環の決定]{MilneANT}。角括弧は指定した元を整数に加えて生成した環を表す。
+
+\lead{素数の代わりに何を数えるか}
+$\mathcal O_K$ のイデアルとは、加減に閉じ、環の任意の元を掛けてもその中にとどまる加法部分群である。例えば $(x)=x\mathcal O_K$ は $x$ の倍数の集合である。真のイデアル $\mathfrak p$ で、$ab\in\mathfrak p$ なら $a$ または $b$ が $\mathfrak p$ に入るものを素イデアルという。
+
+ここで整数環の基本定理を使う。非零イデアルは非零素イデアルの積に一意に分解する\cite[第3章]{MilneANT}。イデアルの積は両者から一元ずつ取った積の有限和全体である。$x\in\mathcal O_K\setminus\{0\}$ に対して
+\begin{equation}
+ (x)=\prod_{\mathfrak p}\mathfrak p^{\operatorname{ord}_{\mathfrak p}(x)}
+ \label{eq:place-factor}
+\end{equation}
+と書く。右辺は非零素イデアルを走り、有限個を除き指数は0である。商 $x=a/b$ には分子と分母の指数の差を使う。$a/b=c/d$ なら $ad=bc$ なので、指数の加法性からこの差は表示によらない。全ての指数が非負なら $(a)\subseteq(b)$、すなわち $x\in\mathcal O_K$ である。
+
+有限の場所 $v$ は非零素イデアル $\mathfrak p$ と一対一に対応する。$\mathfrak p$ が素数 $\ell$ の上にあれば、$\ell$ 自身の指数を $e_v=\operatorname{ord}_{\mathfrak p}(\ell)$ と書く。これを分岐指数という。$\ell$ の絶対値を $1/\ell$ にするには
+\begin{equation}
+ |x|_v=\ell^{-\operatorname{ord}_{\mathfrak p}(x)/e_v}
+ \quad(x\ne0),\qquad |0|_v=0
+ \label{eq:place-finite}
+\end{equation}
+とすればよい。$\ell$ と互いに素な整数の指数は0だから、有理数に制限すると式\eqref{eq:ell-abs}に戻る。以上から $x\in K$ について
+\begin{equation}
+ x\in\mathcal O_K\quad\Longleftrightarrow\quad
+ |x|_v\le1\quad\text{（全ての有限の場所 $v$）}
+ \label{eq:place-integrality}
+\end{equation}
+となる。単元なら $x$ と $x^{-1}$ の両方にこれを使えるので、全ての有限の場所で $|x|_v=1$ である。
+
+\section{一つの素数の上にある場所}
+\label{sec:place-split}
+$\mathbb Z[i]$ では $5=(2+i)(2-i)$ である。二つの因子を区別するため、$a+bi$ を法5で読む二つの写像を作ろう。$2^2\equiv(-2)^2\equiv-1\pmod5$ なので、$i$ に $-2$ と2のどちらを代入しても積が保たれる。
+\begin{equation}
+ a+bi\longmapsto a-2b\pmod5,\qquad
+ a+bi\longmapsto a+2b\pmod5 .
+ \label{eq:place-residue}
+\end{equation}
+第一の写像で0になる元はちょうど $(2+i)$ に入る。実際、$a-2b=5k$ なら $a+bi=5k+b(2+i)$ であり、逆も明らかである。同様に第二の核は $(2-i)$ である。どちらの写像も体 $\mathbb Z/5\mathbb Z$ への全射だから、核は素イデアルになる。$2+i$ を第二の写像で読むと4になるので、二つの核は異なる。
+
+従って $(5)=\mathfrak p_+\mathfrak p_-$、$\mathfrak p_\pm=(2\pm i)$ であり、各指数は1である。$v_\pm$ を対応する場所とすると
+\begin{equation}
+ |2+i|_{v_+}=\frac15,\qquad |2+i|_{v_-}=1 .
+ \label{eq:place-split-five}
+\end{equation}
+有理数5はどちらの場所でも絶対値 $1/5$ を持つのに、$2+i$ は一方でしか小さくならない。
+
+素数2では別のことが起こる。$2=-i(1+i)^2$ で $-i$ は単元だから、$(2)=(1+i)^2$ である。$a+bi\mapsto a+b\bmod 2$ の核は $(1+i)$ であり、これは素イデアルである。従って2の上には一つの場所 $v$ があり、分岐指数は2になる。式\eqref{eq:place-finite}より
+\begin{equation}
+ |1+i|_v=2^{-1/2},\qquad |2|_v=2^{-2/2}=\tfrac12 .
+ \label{eq:place-ramified}
+\end{equation}
+指数を $e_v$ で割らなければ、もとの有理数2の大きさまで変わってしまう。
+
+\section{局所次数を重みにする}
+\label{sec:place-weight}
+有理数の場所 $v_0$ の上にある $K$ の場所を $v\mid v_0$ と書く。原論文\cite[第16.2節冒頭]{OpenAI2026ATG}に合わせて、絶対値を有理数体の標準絶対値の延長とし、局所次数 $n_v$ と重み $d_v$ を
+\begin{equation}
+ n_v=[K_v:\mathbb Q_{v_0}],\qquad d_v=\frac{n_v}{r},
+ \qquad r=[K:\mathbb Q]
+ \label{eq:place-weight}
+\end{equation}
+で定める。実の場所では $K_v=\mathbb R$ なので $n_v=1$、複素の場所では $K_v=\mathbb C$ なので $n_v=2$ である。有限の場所では剰余体 $\mathcal O_K/\mathfrak p$ の要素数を $\ell^{f_v}$ と書けば $n_v=e_v f_v$ である。各 $v_0$ について成り立つ次数公式は
+\begin{equation}
+ \sum_{v\mid v_0} n_v=r,\qquad \sum_{v\mid v_0}d_v=1
+ \label{eq:place-degree}
+\end{equation}
+である\cite[第7、8章]{MilneANT}。重みの和が1になるのは、下にある一つの場所を固定したときである。
+
+例えば $\mathbb Q(i)$ では $r=2$ である。式\eqref{eq:place-residue}の二つの剰余体はどちらも5元なので $f_{v_\pm}=1$、重みはそれぞれ $1/2$ である。2の上の場所では $e_v=2,\ f_v=1$ だから重みは1になる。無限の場所も一つで、重みは1である。
+
+\lead{数体の積公式}
+$x\in K^\times$ に対して
+\begin{equation}
+ \boxed{\prod_{v\in M_K}|x|_v^{d_v}=1},
+ \qquad
+ \sum_{v\in M_K}d_v\log_2|x|_v=0 .
+ \label{eq:place-product}
+\end{equation}
+有限の場所のうち $|x|_v\ne1$ となるのは式\eqref{eq:place-factor}の分子か分母に現れるものだけである。
+
+\lead{規約の換算と証明}
+文献\cite[補題8.6、命題8.7、定理8.8]{MilneANT}の局所的な積の公式を本書の記号で書くと
+\begin{equation}
+ \prod_{v\mid v_0}|x|_v^{n_v}
+ =|N_{K/\mathbb Q}(x)|_{v_0}.
+ \label{eq:place-local}
+\end{equation}
+左辺の各因子が同文献の規格化した値である。無限の場所では、複素共役を一組ずつまとめると $|\sigma(x)|^2$ になり、式\eqref{eq:place-field-norm}から直接分かる。有限の場所では式\eqref{eq:place-finite}と $n_v=e_v f_v$ から、その因子は $\ell^{-f_v\operatorname{ord}_{\mathfrak p}(x)}$ となる。これらの積と体のノルムの関係には上記の命題を用いた。
+
+式\eqref{eq:place-local}を全ての $v_0$ について掛ける。右辺は零でない有理数 $N_{K/\mathbb Q}(x)$ に対する式\eqref{eq:rational-product}により1になる。左辺の正の $r$ 乗根を取れば式\eqref{eq:place-product}を得る。さらに対数を取ると第二式になる。\hfill$\square$
+
+\section{積公式を使ってみる}
+\label{sec:place-use}
+$\mathbb Q(i)$ で $x=2+i$ とする。表\ref{tab:gauss-places}では逆数も一緒に計算した。他の有限の場所での絶対値は全て1である。
+\begin{table}[htbp]
+\centering
+\caption{$\mathbb Q(i)$ での絶対値と重み。右の二列では重みを指数に使った。}
+\label{tab:gauss-places}
+\begin{tabular}{ccccc}
+\toprule
+場所 & $d_v$ & $|x|_v$ & $|x|_v^{d_v}$ & $|1/x|_v^{d_v}$\\
+\midrule
+複素の場所 & $1$ & $\sqrt5$ & $\sqrt5$ & $1/\sqrt5$\\
+$v_+$ & $1/2$ & $1/5$ & $1/\sqrt5$ & $\sqrt5$\\
+$v_-$ & $1/2$ & $1$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+逆数 $1/(2+i)=(2-i)/5$ は表示上の分母が5でも、$v_-$ では分子が分母を打ち消す。分母による増大が残るのは $v_+$ だけである。
+
+\lead{一つの埋め込みで小さい代数的整数}
+$x\in\mathcal O_K$ が零でなければ、式\eqref{eq:place-integrality}と式\eqref{eq:place-product}より
+\begin{equation}
+ \prod_{v\mid\infty}|x|_v^{d_v}
+ =\left(\prod_{v\nmid\infty}|x|_v^{d_v}\right)^{-1}\ge1 .
+ \label{eq:place-balance}
+\end{equation}
+$\mathbb Q(\sqrt2)$ では実の場所の重みがともに $1/2$ だから、両辺を二乗して
+$|\sigma_-(x)|\ge1/|\sigma_+(x)|$ となる。冒頭の $x=(\sqrt2-1)^{10}$ は単元なので等号になる。$x=1/(2+i)$ の例のように整数環を出れば、有限の場所でも大きさを補える。
+
+\lead{テンソルに戻る}
+第\ref{sec:finite-two}節の $Y-Z=E_{\mathrm{mod}}+E_{\mathrm F}$ を成分ごとに見る。$(E_{\mathrm{mod}})_J$ は整数で、式\eqref{eq:congruence-norm}から2進絶対値は $2^{-q}$ 以下である。一方 $(E_{\mathrm F})_J$ の通常の絶対値は $\|E_{\mathrm F}\|_{\mathrm F}$ 以下である。同じ成分番号でも、二つの上界を受ける数は違う。例えば
+\begin{equation}
+ 8+\tfrac18=\tfrac{65}8,\qquad
+ |8|_2=\tfrac18,\qquad
+ |\tfrac18|_\infty=\tfrac18,\qquad
+ |\tfrac{65}8|_2=8 .
+ \label{eq:place-two-errors}
+\end{equation}
+和にはどちらの小ささも残らない。積公式は一つの非零の数に適用する式である。二つの誤差の別々の評価を掛けたり、成分の絶対値をそのままスペクトルの値に置き換えたりする根拠にはならない。
+
+\section{Leanによる形式証明}
+\label{sec:lean-eight}
+\texttt{Places.lean} では三つの命題を検査した。
+\begin{description}
+\item[\texttt{quadratic\_pair}] 式\eqref{eq:quadratic-pair}の第一式を実数 $a,b$ について証明する。二乗の差に直し、$(\sqrt2)^2=2$ を使う。埋め込みの分類や行列式との同一視は紙上の説明である。
+\item[\texttt{congruence\_norm}] Mathlibの \texttt{padicNorm.dvd\_iff\_norm\_le} を使い、整数の差の可除性を $\ell$ 進絶対値で表した。差が0のときにも適用できる。
+\item[\texttt{place\_balance}] 任意の数体の非零元について、無限の場所の積が有限の場所の積の逆数に等しいことを、Mathlibの \texttt{NumberField.prod\_abs\_eq\_one} から導いた。
+\end{description}
+
+最後の定理の積は式\eqref{eq:place-balance}の等式を $r$ 乗した規約に対応する。無限の場所ではコードの \texttt{w.mult} が実なら1、複素なら2になる。有限の場所では局所次数を既に含む値を使う。Leanで確認したのはこの規約での等式である。本書の絶対値への換算、整数性からの不等式、具体的な素イデアル分解は紙上で扱った。
+
+\section{演習問題と略解}
+\label{sec:ex-eight}
+\begin{enumerate}
+\item $x=12/25$ で $|x|_\infty,|x|_2,|x|_3,|x|_5$ を求め、積公式を確かめよ。
+\item $x=3+2\sqrt2$ の体のノルムと逆数を求め、有限の場所での絶対値を全て答えよ。
+\item $a+bi\mapsto a+b\bmod2$ の核が $(1+i)$ であることを示せ。
+\item $\mathbb Q(i)$ で $x=(1+i)/(2+i)$ とする。積公式で1以外の因子を全て求めよ。
+\item $x\in\mathbb Z[\sqrt2]$ とする。$|\sigma_+(x)|<2^{-10}$ かつ $|\sigma_-(x)|\le2^{10}$ なら $x=0$ であることを示せ。最初の不等号を等号付きに替えた場合、同じ積の議論だけで結論できるか。
+\end{enumerate}
+
+\lead{1}
+順に $12/25,1/4,1/3,25$ である。他の素数での値は1なので積は1になる。
+
+\lead{2}
+$3^2-2\cdot2^2=1$ なので逆数は $3-2\sqrt2$。これも代数的整数だから $x$ は単元であり、全ての有限の場所で絶対値は1である。
+
+\lead{3}
+$(a+bi)/(1+i)=((a+b)+(b-a)i)/2$。$a+b$ が偶数なら $b-a$ も偶数であり、商はガウス整数になる。逆に商がガウス整数なら $a+b$ は偶数である。
+
+\lead{4}
+複素の場所で $\sqrt{2/5}$、2の上で $1/\sqrt2$、$v_+$ で $\sqrt5$ が重みを入れた因子である。積は1になる。$v_-$ での因子は1である。
+
+\lead{5}
+$x\ne0$ なら式\eqref{eq:place-balance}から二つの絶対値の積は1以上だが、仮定からは1未満になる。等号を許すと積が1の場合が残り、この比較だけでは結論できない。
+
+\lead{文献と次章への準備}
+本章の積公式は文献\cite[第8章]{MilneANT}を原論文\cite[第16.2節]{OpenAI2026ATG}の規約で書いた。次章では全ての埋め込みでの値を足す。$\sqrt2-1$ と $-\sqrt2-1$ を足すと $-2$ となり、無理数の部分が消える。分母をどう払えば、この和を第5章で使った整数の下界に結び付けられるだろうか。

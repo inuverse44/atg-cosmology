@@ -6,6 +6,10 @@ import Spectrum
 import MinorBound
 import TwoError
 import Boundary
+import Places
+#print axioms AtgCosmology.quadratic_pair
+#print axioms AtgCosmology.congruence_norm
+#print axioms AtgCosmology.place_balance
 #print axioms AtgCosmology.shared_read_bijective
 #print axioms AtgCosmology.check_unique
 #print axioms AtgCosmology.sweep_unique
